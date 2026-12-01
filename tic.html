@@ -1,299 +1,474 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ro">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>TIC · Calculatorul, pe înțeles</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ce se întâmplă în laptop când joci Roblox</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Lexend:wght@400;500;600&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-/* Lecție TIC în două părți, din lecțiile prof. Dăncăneț (folderul TIC). O coloană, max 640px. */
-:root{
-  --bg:#eef1f6; --surface:#fff; --ink:#152033; --muted:#5a6578; --line:#d6dce6;
-  --accent:#2747d0; --accent-ink:#fff; --soft:#e7ecfb;
-  --ok:#1d8655; --ok-bg:#e3f4ec; --notyet:#b8640f; --notyet-bg:#fbefe0;
-  --in:#2f63d8; --out:#c2410c; --both:#7c3aed;
-  --display:"Bricolage Grotesque",system-ui,sans-serif; --body:"Lexend",system-ui,sans-serif;
-}
-@media (prefers-color-scheme: dark){:root{
-  --bg:#0e131b; --surface:#171f2b; --ink:#e7ecf4; --muted:#9aa6b8; --line:#2a3546;
-  --accent:#8099ff; --accent-ink:#0e131b; --soft:#1e2840;
-  --ok:#52c690; --ok-bg:#16301f; --notyet:#f0a35a; --notyet-bg:#33240f;
-  --in:#7ea2ff; --out:#fb923c; --both:#b794f6; color-scheme:dark}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;padding:20px 16px 56px}
-.wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
-h1{font-family:var(--display);font-weight:800;font-size:1.6rem;margin:0;letter-spacing:-.01em}
-h1 small{display:block;font-family:var(--body);font-weight:500;font-size:.85rem;color:var(--muted)}
-h2{font-family:var(--display);font-weight:800;font-size:1.25rem;margin:0 0 6px}
-p{margin:0 0 10px}
-.tabs{display:flex;gap:8px}
-.tab{flex:1;font:inherit;font-weight:600;padding:10px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
-.tab[aria-selected="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.tab .done{font-size:.8rem;font-weight:500}
-.dots{display:flex;gap:6px;justify-content:center}
-.dot{width:9px;height:9px;border-radius:50%;background:var(--line)}
-.dot.on{background:var(--accent)}
-.dot.past{background:var(--ok)}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
-.muted{color:var(--muted);font-size:.9rem}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
-.tile{border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--bg)}
-.tile b{display:block}
-.tile .big{font-size:1.6rem;line-height:1}
-.tile span{font-size:.85rem;color:var(--muted)}
-.flow{display:flex;flex-direction:column;gap:6px;margin:10px 0}
-.flow div{border-radius:10px;padding:8px 12px;background:var(--soft)}
-.keep{border-left:4px solid var(--accent);background:var(--soft);padding:10px 12px;border-radius:8px;margin-top:8px}
-.btn{font:inherit;font-weight:600;padding:12px 18px;border-radius:12px;border:0;background:var(--accent);color:var(--accent-ink);cursor:pointer;width:100%}
-.btn.sec{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
+/* VOICE calm, matur: o investigație pe laptopul propriu, nu un joc pentru copii mici
+   IDEA firul roșu = drumul unei apăsări de tastă prin laptop; fiecare piesă de TIC își are locul pe drum
+   PICTURE scheme curate, tehnice, cu un fir roșu care le leagă
+   COLOUR fond alb, bandă bleumarin; albastru = intrare, violet = procesare, chihlimbar = memorie/stocare, verde = ieșire, petrol = sistemul de operare, roșu = firul
+   TYPE Space Grotesk pentru titluri, Inter pentru text, JetBrains Mono pentru cifre
+   LAYOUT laptop: bandă cu titlu + desen, apoi trei coloane de zile; telefon: totul pe o coloană */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#111318);--ink:light-dark(#16181d,#ebecef);--mut:light-dark(#575b66,#a6aab5);
+--navy:light-dark(#15233f,#1a2a4a);--card:light-dark(#f3f5f9,#1b1e26);--line:light-dark(#d5d9e2,#2e3340);
+--in:light-dark(#1f63c9,#6aa6ff);--proc:light-dark(#7a3fc2,#b98cf0);--mem:light-dark(#a8620a,#f0b04a);--out:light-dark(#18804a,#5fd394);
+--so:light-dark(#0b6f80,#4cc3d4);--red:light-dark(#c62f2f,#ff6b6b);--acc:light-dark(#c62f2f,#ff6b6b);
+--ok:light-dark(#1b7443,#62d293);--soft:light-dark(#fff4d6,#3a3220);--scr:light-dark(#dbe8fb,#22324f);--dev:light-dark(#3b3f4a,#8a8f9c);--pcb:light-dark(#2f7d4f,#2f6b48)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.1;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.6vw,46px)}
+h2{font-size:clamp(23px,3.2vw,30px);margin-bottom:12px}
+h3{font-size:20px}
+p{margin:0 0 12px;max-width:66ch}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--mem);outline-offset:2px}
+svg{display:block;width:100%;height:auto}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+kbd{font:600 14px "JetBrains Mono",monospace;background:var(--card);border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:1px 7px;white-space:nowrap}
+.band{padding:clamp(22px,4vw,48px) max(5vw,16px)}
+.hero{background:var(--navy);color:#fff}
+.hero a{color:#fff}
+.hubl{display:inline-block;margin-bottom:14px;font-size:15px;opacity:.9}
+.hero p{color:#dbe3f5;margin-top:10px}
+.heroin{max-width:1180px;margin:0 auto;display:grid;gap:22px}
+@media(min-width:860px){.heroin{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center}}
+.heropic{background:#eef2f8;border-radius:14px;overflow:hidden}
+.days{max-width:1180px;margin:0 auto;display:grid;gap:28px}
+@media(min-width:900px){.days{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.dayh{margin-bottom:6px}
+.dayh span{display:block;color:var(--mut);font-size:15px;margin-top:4px}
+.folder{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:center;width:100%;text-align:left;background:color-mix(in srgb,var(--c) 9%,var(--bg));border:1.5px solid color-mix(in srgb,var(--c) 45%,var(--bg));border-left:6px solid var(--c);border-radius:12px;padding:12px 14px;margin:12px 0 0;min-height:64px}
+.folder:hover{background:color-mix(in srgb,var(--c) 16%,var(--bg))}
+.folder b{display:block;font-size:17px}
+.folder small{color:var(--mut);font-size:14px;display:block}
+.folder .chip{margin-top:6px;display:inline-block}
+.sym{width:44px;height:44px;color:var(--c)}
+.chip{font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line);white-space:nowrap}
+.chip.d{background:color-mix(in srgb,var(--ok) 15%,var(--bg));border-color:var(--ok);color:var(--ok)}
+.chip.w{border-color:var(--mem)}
+.note{color:var(--mut);font-size:15px;margin-top:14px}
+.view{max-width:800px;margin:0 auto;padding:16px max(4vw,16px) 40px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.top .tt{flex:1;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:20px;color:var(--c)}
+.btn{min-height:44px;padding:10px 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-weight:600}
+.btn.p{background:var(--c,var(--navy));border-color:var(--c,var(--navy));color:#fff}
+.btn.q{border-color:var(--c)}
 .btn:disabled{opacity:.45;cursor:default}
-.row{display:flex;gap:8px;margin-top:12px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.chip{font:inherit;font-size:.92rem;padding:8px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
-.chip.sel{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
-.chip.ok{background:var(--ok-bg);border-color:var(--ok)}
-.chip.ny{background:var(--notyet-bg);border-color:var(--notyet)}
-.cols{display:grid;gap:8px}
-.col{border:1.5px dashed var(--line);border-radius:12px;padding:8px;min-height:56px;cursor:pointer;background:var(--bg)}
-.col h3{margin:0 0 4px;font-size:.85rem;font-weight:600}
-.col .chips{margin:4px 0 0}
-.opt{display:block;width:100%;text-align:left;font:inherit;padding:12px 14px;margin:8px 0 0;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
-.opt.ok{background:var(--ok-bg);border-color:var(--ok)}
-.opt.ny{background:var(--notyet-bg);border-color:var(--notyet)}
-.fb{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:.95rem}
-.fb.ok{background:var(--ok-bg)}
-.fb.ny{background:var(--notyet-bg)}
-.seq{display:flex;flex-direction:column;gap:6px;margin:10px 0;min-height:20px}
-.seq div{padding:8px 12px;border-radius:10px;background:var(--soft)}
-input.num{font:inherit;font-size:1.1rem;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);width:160px}
-.qn{font-weight:600;margin:14px 0 0}
-.end{text-align:center}
-.end .big{font-size:2.4rem}
+.dots{display:flex;gap:6px;flex-wrap:wrap;list-style:none;padding:0;margin:0 0 16px}
+.dots button{min-height:32px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:13px;color:var(--mut)}
+.dots button.on{background:var(--c);border-color:var(--c);color:#fff}
+.dots button.seen{color:var(--ink)}
+.card{background:var(--bg);border:1.5px solid color-mix(in srgb,var(--c) 40%,var(--line));border-radius:16px;padding:clamp(16px,3.5vw,28px);border-top:8px solid var(--c)}
+.kind{font-size:14px;font-weight:600;color:var(--c);margin-bottom:6px}
+.pic{margin:4px 0 16px;border-radius:12px;overflow:hidden;background:var(--card)}
+.rule{background:color-mix(in srgb,var(--c) 9%,var(--bg));border:1.5px dashed var(--c);border-radius:12px;padding:12px 14px;margin:12px 0}
+.thread{background:color-mix(in srgb,var(--red) 8%,var(--bg));border:2px solid var(--red);border-radius:12px;padding:12px 14px;margin:12px 0}
+.thread b{color:var(--red)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.mm{display:grid;gap:12px}
+.mmc{justify-self:center;background:var(--c);color:#fff;font:700 20px "Space Grotesk",sans-serif;padding:12px 22px;border-radius:99px;text-align:center}
+.mmg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:520px){.mmg{grid-template-columns:minmax(0,1fr)}}
+.br{border:1.5px solid var(--c);border-radius:12px;padding:10px 14px;background:color-mix(in srgb,var(--c) 8%,var(--bg));animation:pop .35s ease-out}
+.br b{display:block;color:var(--c);font-size:14px}
+.br.hid{border-style:dashed;background:var(--card);color:var(--mut);animation:none}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.br,.ch{animation:none}}
+.chain{display:grid;gap:0;margin:8px 0 14px}
+.ch{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--card);animation:pop .35s ease-out;border-left:5px solid var(--e,var(--c))}
+.ch span{width:40px;height:40px;border-radius:50%;background:var(--e,var(--c));color:#fff;display:grid;place-items:center;font-weight:700}
+.ch small{display:block;color:var(--mut);font-size:15px}
+.link{width:3px;height:14px;background:var(--red);margin-left:31px}
+.tl{position:relative;margin:8px 0 16px 8px;padding-left:22px;border-left:3px solid var(--line)}
+.ev{position:relative;padding:8px 0}
+.ev::before{content:"";position:absolute;left:-31px;top:14px;width:15px;height:15px;border-radius:50%;background:var(--c)}
+.ev b{color:var(--c)}
+.ev.now::before{background:var(--red)}
+.qq{font-weight:700;font-size:18px;margin:4px 0 14px}
+.qn{color:var(--mut);font-size:14px;margin-bottom:2px}
+.opts{display:grid;gap:10px}
+.opt{min-height:48px;text-align:left;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card)}
+.opt:hover{border-color:var(--c)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.opt.no{opacity:.6}
+.opt .tag{float:right;font-size:13px;font-weight:600;color:var(--mut)}
+.fb{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--soft)}
+.fb.y{background:color-mix(in srgb,var(--ok) 12%,var(--bg))}
+.fb .btn{margin-top:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+input.tx,textarea{font:16px Inter,sans-serif;width:100%;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:110px}
+.mg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.mg .opt.sel{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--bg))}
+.seq{display:grid;gap:6px;margin-bottom:12px}
+.seq div{padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--c) 12%,var(--bg))}
+.lbr{display:grid;gap:6px;padding:10px 0;border-top:1px solid var(--line)}
+.lbr>b{font-size:16px}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{min-height:40px;padding:6px 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-size:15px}
+.pill.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 16%,var(--bg));font-weight:600}
+.pill.no{border-style:dashed}
+.pill.okp{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.lab{display:grid;gap:8px;margin:8px 0 14px}
+.labr{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:10px;align-items:center;padding:8px 12px;border-radius:12px;background:var(--card)}
+.labr input{font:500 17px "JetBrains Mono",monospace;width:100%;padding:8px 10px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);text-align:right}
+.labr small{display:block;color:var(--mut);font-size:14px}
+.res{display:grid;gap:10px;margin:8px 0 14px}
+.resr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.bar{height:14px;border-radius:7px;background:var(--mem);margin-top:4px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:16px;z-index:5}
+.ovb{background:var(--bg);border-radius:16px;padding:22px;max-width:440px}
+.ret{position:fixed;right:16px;bottom:16px;z-index:4;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.end{text-align:center;padding:20px 0}
+.end svg{max-width:120px;margin:0 auto 12px}
+.end p{margin-left:auto;margin-right:auto}
+.lt{font:600 13px Inter,sans-serif;fill:var(--ink)}
+.ls{font:500 12px Inter,sans-serif;fill:var(--mut)}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <a href="./" style="color:var(--muted);font-size:.9rem;text-decoration:none">← înapoi în hub</a>
-    <h1>Calculatorul, pe înțeles<small>TIC · clasa a V-a · după lecțiile de la oră</small></h1>
-  </header>
-  <div class="tabs" role="tablist">
-    <button class="tab" role="tab" id="t0" onclick="return openPart(0)">Partea 1<br><span class="done" id="d0">componente și periferice</span></button>
-    <button class="tab" role="tab" id="t1" onclick="return openPart(1)">Partea 2<br><span class="done" id="d1">stocare, istorie, sistem de operare</span></button>
-  </div>
-  <div class="dots" id="dots"></div>
-  <main id="stage"></main>
-</div>
+<div id="app"></div>
 <script>
-"use strict";
-/* ---------- Conținutul: din cele 5 prezentări din folderul TIC ---------- */
-var PARTS=[
- {title:"Partea 1", steps:[
-  {kind:"card", html:
-   "<h2>Calculatorul e o bucătărie</h2>"+
-   "<p>Toate piesele calculatorului au câte o treabă. Ca să le ții minte, gândește-te la o bucătărie de restaurant.</p>"+
-   "<div class='grid2'>"+
-   "<div class='tile'><div class='big'>👨‍🍳</div><b>Procesorul (CPU)</b><span>bucătarul: face toate calculele și coordonează totul</span></div>"+
-   "<div class='tile'><div class='big'>🍽️</div><b>Memoria RAM</b><span>masa de lucru: ține ce folosești acum; seara se strânge tot</span></div>"+
-   "<div class='tile'><div class='big'>🗄️</div><b>Stocarea (HDD, SSD)</b><span>dulapul: păstrează lucrurile și peste noapte</span></div>"+
-   "<div class='tile'><div class='big'>🛤️</div><b>Placa de bază</b><span>holurile: leagă toate piesele prin trasee numite magistrale</span></div>"+
-   "<div class='tile'><div class='big'>🔌</div><b>Sursa de alimentare</b><span>ia curentul din priză și dă energie fiecărei piese</span></div>"+
-   "<div class='tile'><div class='big'>🌀</div><b>Sistemul de răcire</b><span>hota: ventilatoarele și radiatoarele scot căldura</span></div>"+
-   "</div>"+
-   "<div class='keep'><b>Ține minte:</b> RAM-ul e <b>volatil</b>: se golește când oprești calculatorul. De aceea o poveste nesalvată dispare la o pană de curent, iar un joc salvat pe SSD rămâne.</div>"},
-  {kind:"quiz", title:"Verifici bucătăria", qs:[
-   {q:"Cine face calculele și coordonează calculatorul?", o:["procesorul (CPU)","memoria RAM","placa de bază"], c:0, r:"Procesorul e bucătarul: el lucrează, ceilalți îl ajută."},
-   {q:"Se ia curentul. Ce se pierde?", o:["ce era doar în RAM, nesalvat","jocurile salvate pe SSD","tot ce e pe hard disk"], c:0, r:"RAM-ul e masa de lucru și se golește. Dulapul (HDD, SSD) păstrează."},
-   {q:"Ce face placa de bază?", o:["leagă toate componentele","transformă curentul din priză","răcește procesorul"], c:0, r:"Placa de bază leagă piesele prin magistrale. Curentul îl transformă sursa."}
-  ]},
-  {kind:"card", html:
-   "<h2>Drumul datelor</h2>"+
-   "<p>Orice faci pe calculator trece prin aceleași patru etape. Exemplu: apeși tasta <b>A</b> într-un document.</p>"+
-   "<div class='flow'>"+
-   "<div><b>1. Introducere</b> · apeși tasta (tastatura)</div>"+
-   "<div><b>2. Procesare</b> · procesorul înțelege ce ai apăsat</div>"+
-   "<div><b>3. Stocare / memorie</b> · litera stă în RAM; când salvezi, ajunge pe SSD</div>"+
-   "<div><b>4. Ieșire</b> · litera A apare pe monitor</div>"+
-   "</div>"+
-   "<p class='muted'>Prescurtat: intră → se lucrează → se păstrează → iese.</p>"},
-  {kind:"order", title:"Pune etapele în ordine", hint:"Atinge-le pe rând, de la prima la ultima.",
-   items:["Introducere","Procesare","Stocare / memorie","Ieșire"], r:"Ordinea e: intră → se lucrează → se păstrează → iese."},
-  {kind:"card", html:
-   "<h2>Perifericele = ușile bucătăriei</h2>"+
-   "<p>„Periferic” vine din greacă și înseamnă <b>ce se află în jur</b>. Sunt dispozitivele legate la unitatea centrală, cu fir sau fără fir.</p>"+
-   "<div class='flow'>"+
-   "<div style='border-left:4px solid var(--in)'><b>Intrare</b> · informația merge de la om spre calculator<br><span class='muted'>tastatură, mouse, microfon, scanner, cameră web</span></div>"+
-   "<div style='border-left:4px solid var(--out)'><b>Ieșire</b> · de la calculator spre om<br><span class='muted'>monitor, boxe, căști, imprimantă, videoproiector</span></div>"+
-   "<div style='border-left:4px solid var(--both)'><b>Intrare / ieșire</b> · în ambele sensuri<br><span class='muted'>ecran tactil, stick USB, imprimantă multifuncțională</span></div>"+
-   "</div>"+
-   "<div class='keep'><b>Truc:</b> întreabă-te „ce face omul cu el?”. Dacă dă comenzi → intrare. Dacă primește ceva (vede, aude, ține foaia în mână) → ieșire. Dacă le face pe amândouă → ambele.</div>"},
-  {kind:"sort", title:"Sortează perifericele", hint:"Atinge un dispozitiv, apoi coloana lui. Trei merg la „ambele”.",
-   cols:["Intrare","Ieșire","Intrare / ieșire"],
-   items:[["tastatură",0],["boxe",1],["ecran tactil",2],["microfon",0],["imprimantă",1],["stick USB",2],["cameră web",0],["videoproiector",1],["imprimantă multifuncțională",2]],
-   r:{"ecran tactil":"Arată imagini (ieșire) și preia atingeri (intrare).","stick USB":"Pe stick se scrie și de pe el se citește.","imprimantă multifuncțională":"Are scanner (intrare) și imprimantă (ieșire).","microfon":"Microfonul preia vocea, deci duce spre calculator.","cameră web":"Camera trimite imaginea spre calculator.","boxe":"Boxele redau sunetul spre om.","videoproiector":"Proiectează imaginea spre om.","imprimantă":"Tipărește pe hârtie ce vine din calculator.","tastatură":"Prin ea dai comenzi."}},
-  {kind:"end", html:"<div class='big'>✅</div><h2>Partea 1, gata</h2><p>Mâine: partea 2 (unde se păstrează datele, cum au evoluat calculatoarele și ce face sistemul de operare).</p>"}
- ]},
- {title:"Partea 2", steps:[
-  {kind:"card", html:
-   "<h2>Dulapurile: dispozitivele de stocare</h2>"+
-   "<p>Textele, pozele, muzica și jocurile sunt <b>date</b>. Le păstrăm pe un dispozitiv de stocare. Diferă prin <b>cum</b> scriu datele:</p>"+
-   "<div class='flow'>"+
-   "<div><b>🧲 Magnetic</b> · discuri care se rotesc<br><span class='muted'>HDD (hard disk): încape mult, e ieftin</span></div>"+
-   "<div><b>💿 Optic</b> · o rază laser citește discul<br><span class='muted'>CD, DVD, Blu-ray</span></div>"+
-   "<div><b>⚡ Electronic (flash)</b> · cipuri, fără piese care se mișcă<br><span class='muted'>SSD (mult mai rapid decât HDD), stick USB, card de memorie</span></div>"+
-   "</div>"+
-   "<p class='muted'>Mai există și stocarea în cloud: datele stau pe servere și ajungi la ele prin internet.</p>"},
-  {kind:"sort", title:"Cum păstrează datele?", hint:"Atinge un dispozitiv, apoi coloana lui.",
-   cols:["Magnetic","Optic","Flash"],
-   items:[["HDD",0],["DVD",1],["SSD",2],["CD",1],["stick USB",2],["Blu-ray",1],["card de memorie",2]],
-   r:{"HDD":"Hard disk-ul are discuri care se rotesc: magnetic.","SSD":"SSD-ul are cipuri, nimic nu se rotește: flash.","DVD":"Discurile se citesc cu laser: optic.","CD":"Discurile se citesc cu laser: optic.","Blu-ray":"Discurile se citesc cu laser: optic.","stick USB":"Stick-ul are cipuri: flash.","card de memorie":"Cardul are cipuri: flash."}},
-  {kind:"card", html:
-   "<h2>Scara unităților</h2>"+
-   "<p>Cea mai mică unitate e <b>bitul</b>: 0 sau 1. Opt biți fac un <b>byte</b> (octet), cât încape o literă.</p>"+
-   "<div class='flow'><div style='text-align:center'><b>bit → B → KB → MB → GB → TB → PB</b></div></div>"+
-   "<p>1 B = 8 biți. De la byte în sus, fiecare treaptă e de <b>1024</b> de ori mai mare.</p>"+
-   "<div class='keep'><b>Urci</b> pe scară (de la MB la GB) → <b>împarți</b> la 1024.<br><b>Cobori</b> (de la GB la MB) → <b>înmulțești</b> cu 1024.</div>"+
-   "<p class='muted' style='margin-top:10px'>Ca să-ți faci o idee: o literă ≈ 1 B, o pagină de text ≈ 2 KB, o melodie MP3 ≈ 4 MB, un film HD: câțiva GB.</p>"},
-  {kind:"quiz", title:"Urci sau cobori?", qs:[
-   {q:"2 GB = ? MB", num:"2048", r:"Cobori de la GB la MB, deci înmulțești: 2 · 1024 = 2048."},
-   {q:"3 B = ? biți", num:"24", r:"1 B = 8 biți, deci 3 · 8 = 24."},
-   {q:"Care e mai mare?", o:["1 TB","900 GB","2000 MB"], c:0, r:"1 TB = 1024 GB, mai mult decât 900 GB. 2000 MB sunt sub 2 GB."}
-  ]},
-  {kind:"card", html:
-   "<h2>Din săli întregi, în buzunar</h2>"+
-   "<p>Cele șase momente din lecție, de la cel mai vechi:</p>"+
-   "<div class='flow'>"+
-   "<div><b>1. Abacul</b> · antichitate · bile mutate cu mâna, fără curent</div>"+
-   "<div><b>2. Pascalina</b> · în jurul anului 1642 · roți dințate, tot fără curent</div>"+
-   "<div><b>3. Tuburile electronice</b> · anii 1940 · primele calculatoare electronice, cât o cameră</div>"+
-   "<div><b>4. Tranzistorii și circuitele integrate</b> · anii 1950–1960 · piese mult mai mici</div>"+
-   "<div><b>5. Microprocesorul și PC-ul</b> · anii 1970–1980 · un cip face calculele, calculatorul ajunge acasă</div>"+
-   "<div><b>6. Internetul și telefonul</b> · din anii 1990 · totul în rețea, telefonul e un calculator</div>"+
-   "</div>"+
-   "<p class='muted'>Firul roșu: piesele se micșorează, calculatoarele devin mai rapide, mai ieftine și ajung la tot mai mulți oameni.</p>"},
-  {kind:"order", title:"Așază pe axa timpului", hint:"De la cel mai vechi la cel mai nou.",
-   items:["Abacul","Pascalina","Tuburile electronice","Tranzistorii","Microprocesorul și PC-ul","Internetul și telefonul"], r:"Firul roșu: fără curent → electronic și mare → tot mai mic și mai rapid."},
-  {kind:"card", html:
-   "<h2>Sistemul de operare: dirijorul</h2>"+
-   "<p>Un calculator fără sistem de operare e ca o orchestră fără dirijor: instrumentele sunt acolo, dar nimeni nu le spune când să cânte.</p>"+
-   "<div class='flow'>"+
-   "<div><b>Tu</b> · la tastatură și mouse</div>"+
-   "<div><b>Aplicațiile</b> · Paint, Word, browserul, jocurile</div>"+
-   "<div style='border-left:4px solid var(--accent)'><b>Sistemul de operare</b> · face legătura dintre aplicații și hardware</div>"+
-   "<div><b>Hardware-ul</b> · procesor, memorie, disc, ecran</div>"+
-   "</div>"+
-   "<p>Pornește calculatorul, coordonează piesele, pornește și închide aplicațiile, ține datele în <b>fișiere</b> și <b>foldere</b> și protejează calculatorul (conturi, parole).</p>"+
-   "<p class='muted'>Pe calculatoare: Windows, macOS, Linux. Pe telefoane și tablete: Android, iOS.</p>"+
-   "<div class='keep'>Pe ecran: <b>desktopul</b> (fundalul), <b>pictogramele</b>, butonul <b>Start</b>, <b>bara de activități</b> și zona cu ceasul.</div>"},
-  {kind:"quiz", title:"Ultima verificare", qs:[
-   {q:"Fără sistem de operare…", o:["nicio aplicație nu ar porni","calculatorul ar merge mai repede","s-ar pierde doar internetul"], c:0, r:"Sistemul de operare e programul principal. Restul pornesc prin el."},
-   {q:"Android este:", o:["un sistem de operare pentru telefoane","o aplicație de desenat","un dispozitiv de stocare"], c:0, r:"Android și iOS sunt sisteme de operare pentru telefoane și tablete."},
-   {q:"Unde e mai rapid să ții jocurile?", o:["pe un SSD","pe un HDD","pe un DVD"], c:0, r:"SSD-ul are cipuri, fără piese care se rotesc, deci e mult mai rapid."}
-  ]},
-  {kind:"end", html:"<div class='big'>✅</div><h2>Partea 2, gata</h2><p>Ai trecut prin toate cele cinci lecții de la oră. Pasul următor e fișa pe hârtie, din memorie.</p>"}
- ]}
+{
+/* ---------- desene ---------- */
+const T=(t,x,y,a='middle',cls='lt')=>`<text class="${cls}" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
+const ARR=(x1,y1,x2,y2,c='var(--red)',w=3)=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<path d="M${x1},${y1} L${x2},${y2}" stroke="${c}" stroke-width="${w}" fill="none"/><path d="M${x2},${y2} L${(x2-h*Math.cos(a-.45)).toFixed(1)},${(y2-h*Math.sin(a-.45)).toFixed(1)} L${(x2-h*Math.cos(a+.45)).toFixed(1)},${(y2-h*Math.sin(a+.45)).toFixed(1)}Z" fill="${c}"/>`;};
+const KEY_=(x,y,l,hl)=>`<rect x="${x}" y="${y}" width="22" height="20" rx="4" fill="${hl?'var(--red)':'var(--card)'}" stroke="var(--dev)" stroke-width="1.2"/>${l?`<text x="${x+11}" y="${y+15}" text-anchor="middle" style="font:700 12px Inter;fill:${hl?'#fff':'var(--ink)'}">${l}</text>`:''}`;
+const BLOCKS=(x,y,w,h)=>{let o=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#bfe0ff"/>`;const gy=y+h*.62;o+=`<rect x="${x}" y="${gy}" width="${w}" height="${y+h-gy}" fill="#6db25a"/>`;for(let i=0;i<6;i++)o+=`<rect x="${x+8+i*w/6.2}" y="${gy-10-(i%3)*8}" width="${w/7}" height="${10+(i%3)*8}" fill="${['#9c7a52','#8d8d95','#6db25a'][i%3]}" stroke="#00000022"/>`;o+=`<rect x="${x+w*.46}" y="${gy-26}" width="14" height="14" fill="#f2c14e" stroke="#7a5a10"/><rect x="${x+w*.46+2}" y="${gy-12}" width="10" height="12" fill="#3d6fd1"/>`;return o;};
+const LAPTOP=(o={})=>`<rect x="70" y="14" width="260" height="150" rx="10" fill="var(--dev)"/><rect x="80" y="24" width="240" height="130" rx="4" fill="#000"/>${BLOCKS(82,26,236,126)}
+  <path d="M40,170 L360,170 L380,214 L20,214Z" fill="var(--dev)" opacity=".85"/>
+  ${['Q','W','E','R','T','Y'].map((k,i)=>KEY_(96+i*28,176,k,o.hl&&k==='W')).join('')}${['A','S','D','F','G','H'].map((k,i)=>KEY_(104+i*28,198,k,false)).join('')}`;
+const CHIP=(x,y,s,c,lbl)=>`<rect x="${x}" y="${y}" width="${s}" height="${s}" rx="5" fill="${c}"/>${[0,1,2,3].map(i=>`<path d="M${x+6+i*(s-12)/3},${y} l0,-5 M${x+6+i*(s-12)/3},${y+s} l0,5 M${x},${y+6+i*(s-12)/3} l-5,0 M${x+s},${y+6+i*(s-12)/3} l5,0" stroke="${c}" stroke-width="2"/>`).join('')}${lbl?`<text x="${x+s/2}" y="${y+s/2+5}" text-anchor="middle" style="font:700 13px Inter;fill:#fff">${lbl}</text>`:''}`;
+const RAMS=(x,y,w,c='var(--mem)',fill=1)=>`<rect x="${x}" y="${y}" width="${w}" height="26" rx="3" fill="${c}"/>${Array.from({length:Math.floor(w/18)},(_,i)=>`<rect x="${x+5+i*18}" y="${y+5}" width="12" height="11" fill="${i/Math.floor(w/18)<fill?'#3a2a10':'#ffffff55'}"/>`).join('')}${Array.from({length:Math.floor(w/6)},(_,i)=>`<rect x="${x+2+i*6}" y="${y+26}" width="3" height="5" fill="#d9b13a"/>`).join('')}`;
+const SSD=(x,y,w=70,lbl='SSD')=>`<rect x="${x}" y="${y}" width="${w}" height="30" rx="3" fill="#1f2a3a"/><rect x="${x+6}" y="${y+7}" width="${w*.35}" height="16" fill="#3c4a60"/><rect x="${x+w*.5}" y="${y+7}" width="${w*.18}" height="16" fill="#3c4a60"/>${T(lbl,x+w/2,y+48)}`;
+const MON=(x,y,w=70,h=48)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="var(--dev)"/><rect x="${x+4}" y="${y+4}" width="${w-8}" height="${h-8}" fill="var(--scr)"/><rect x="${x+w/2-6}" y="${y+h}" width="12" height="10" fill="var(--dev)"/><rect x="${x+w/2-18}" y="${y+h+10}" width="36" height="4" rx="2" fill="var(--dev)"/>`;
+const ICON={
+ kbd:(x,y)=>`<rect x="${x}" y="${y}" width="56" height="24" rx="4" fill="var(--dev)"/>${[0,1,2,3,4,5].map(i=>`<rect x="${x+4+i*8.5}" y="${y+4}" width="6" height="6" fill="#fff" opacity=".8"/><rect x="${x+6+i*8}" y="${y+13}" width="6" height="6" fill="#fff" opacity=".8"/>`).join('')}`,
+ mouse:(x,y)=>`<rect x="${x}" y="${y}" width="22" height="34" rx="11" fill="var(--dev)"/><path d="M${x+11},${y} L${x+11},${y+12}" stroke="#fff" stroke-width="1.5"/>`,
+ mic:(x,y)=>`<rect x="${x}" y="${y}" width="14" height="24" rx="7" fill="var(--dev)"/><path d="M${x-5},${y+14} Q${x+7},${y+34} ${x+19},${y+14} M${x+7},${y+30} L${x+7},${y+38}" stroke="var(--dev)" stroke-width="2.5" fill="none"/>`,
+ cam:(x,y)=>`<rect x="${x}" y="${y}" width="34" height="22" rx="11" fill="var(--dev)"/><circle cx="${x+17}" cy="${y+11}" r="6" fill="#9cc0ff"/><path d="M${x+17},${y+22} L${x+17},${y+32}" stroke="var(--dev)" stroke-width="3"/>`,
+ mon:(x,y)=>MON(x,y,50,34),
+ spk:(x,y)=>`<rect x="${x}" y="${y}" width="22" height="34" rx="4" fill="var(--dev)"/><circle cx="${x+11}" cy="${y+22}" r="7" fill="#aaa"/><circle cx="${x+11}" cy="${y+8}" r="3" fill="#aaa"/>`,
+ head:(x,y)=>`<path d="M${x},${y+26} Q${x},${y} ${x+18},${y} Q${x+36},${y} ${x+36},${y+26}" stroke="var(--dev)" stroke-width="4" fill="none"/><rect x="${x-4}" y="${y+20}" width="10" height="16" rx="3" fill="var(--dev)"/><rect x="${x+30}" y="${y+20}" width="10" height="16" rx="3" fill="var(--dev)"/>`,
+ prn:(x,y)=>`<rect x="${x}" y="${y+10}" width="50" height="22" rx="4" fill="var(--dev)"/><rect x="${x+10}" y="${y}" width="30" height="12" fill="#fff" stroke="var(--dev)"/><rect x="${x+10}" y="${y+28}" width="30" height="12" fill="#fff" stroke="var(--dev)"/>`,
+ touch:(x,y)=>`<rect x="${x}" y="${y}" width="28" height="46" rx="5" fill="var(--dev)"/><rect x="${x+3}" y="${y+5}" width="22" height="34" fill="var(--scr)"/><circle cx="${x+14}" cy="${y+22}" r="6" fill="none" stroke="var(--red)" stroke-width="2"/>`,
+ usb:(x,y)=>`<rect x="${x}" y="${y+8}" width="34" height="18" rx="4" fill="var(--dev)"/><rect x="${x+34}" y="${y+11}" width="12" height="12" fill="#c9ccd3" stroke="var(--dev)"/>`,
+ proj:(x,y)=>`<rect x="${x}" y="${y+8}" width="40" height="20" rx="5" fill="var(--dev)"/><circle cx="${x+32}" cy="${y+18}" r="6" fill="#9cc0ff"/>`
+};
+const PIC={
+ game:`<svg viewBox="0 0 400 244" role="img" aria-label="Un laptop cu un joc pe ecran și tasta W apăsată">${LAPTOP({hl:1})}
+  <path d="M135,176 C70,186 20,150 30,100 C40,50 150,40 190,76" stroke="var(--red)" stroke-width="3" fill="none" stroke-dasharray="7 5"/><circle cx="192" cy="78" r="5" fill="var(--red)"/>
+  ${T('apeși W → personajul face un pas',200,236)}</svg>`,
+ flow:`<svg viewBox="0 0 400 170" role="img" aria-label="Cele patru etape: introducere, procesare, memorie, ieșire">
+  ${[['in','1. Introducere','tastatura'],['proc','2. Procesare','procesorul'],['mem','3. Memorie','RAM, SSD'],['out','4. Ieșire','monitorul']].map((e,i)=>{const x=8+i*99;return `<rect x="${x}" y="30" width="86" height="92" rx="12" fill="color-mix(in srgb,var(--${e[0]}) 14%,var(--bg))" stroke="var(--${e[0]})" stroke-width="2"/>
+   ${i===0?ICON.kbd(x+15,52):i===1?CHIP(x+25,46,36,'var(--proc)','CPU'):i===2?RAMS(x+10,52,66):MON(x+18,44,50,32)}
+   <text x="${x+43}" y="146" text-anchor="middle" style="font:700 13px Inter;fill:var(--${e[0]})">${e[1]}</text>${T(e[2],x+43,162,'middle','ls')}${i<3?ARR(x+88,76,x+106,76):''}`;}).join('')}
+  </svg>`,
+ laptopParts:`<svg viewBox="-110 0 620 232" role="img" aria-label="Perifericele lipite de laptop">${LAPTOP()}
+  <rect x="150" y="216" width="100" height="12" rx="3" fill="var(--dev)" opacity=".6"/>
+  ${[['cameră web',196,19,-100,24],['microfon',206,19,500,24],['ecran',290,70,500,80],['tastatură',150,186,-100,150],['boxe',356,200,500,190],['touchpad',200,222,-100,222]].map(([t,x,y,tx,ty])=>`<path d="M${x},${y} L${tx<0?tx+90:tx-80},${ty}" stroke="var(--mut)" stroke-width="1.2"/><circle cx="${x}" cy="${y}" r="4" fill="var(--red)"/><text x="${tx}" y="${ty+7}" text-anchor="${tx<0?'start':'end'}" style="font:600 20px Inter;fill:var(--ink)">${t}</text>`).join('')}</svg>`,
+ sense:`<svg viewBox="0 0 400 210" role="img" aria-label="Trei categorii de periferice">
+  ${[['in','INTRARE','om → calculator'],['out','IEȘIRE','calculator → om'],['so','INTRARE / IEȘIRE','în ambele sensuri']].map((e,i)=>{const x=6+i*133;return `<rect x="${x}" y="8" width="124" height="194" rx="12" fill="color-mix(in srgb,var(--${e[0]}) 10%,var(--bg))" stroke="var(--${e[0]})" stroke-width="2"/>
+   <text x="${x+62}" y="30" text-anchor="middle" style="font:700 13px Inter;fill:var(--${e[0]})">${e[1]}</text>${T(e[2],x+62,47,'middle','ls')}`;}).join('')}
+  ${ICON.kbd(22,64)}${ICON.mouse(90,60)}${ICON.mic(30,118)}${ICON.cam(72,124)}
+  ${ICON.mon(146,62)}${ICON.spk(210,62)}${ICON.head(150,122)}${ICON.prn(204,130)}
+  ${ICON.touch(296,58)}${ICON.usb(338,62)}${T('ecran tactil',312,122,'middle','ls')}${T('stick USB',358,104,'middle','ls')}
+  <rect x="290" y="142" width="80" height="22" rx="4" fill="var(--dev)"/><rect x="304" y="132" width="52" height="12" fill="#fff" stroke="var(--dev)"/>${T('multifuncțională',330,182,'middle','ls')}</svg>`,
+ phone:`<svg viewBox="0 0 450 200" role="img" aria-label="Telefon cu ecran tactil și căști cu microfon">
+  <rect x="60" y="14" width="96" height="172" rx="14" fill="var(--dev)"/><rect x="66" y="28" width="84" height="142" fill="#000"/>${BLOCKS(66,28,84,142)}
+  <circle cx="96" cy="140" r="12" fill="none" stroke="var(--red)" stroke-width="3"/><path d="M96,152 Q100,176 120,186" stroke="var(--ink)" stroke-width="7" stroke-linecap="round" fill="none"/>
+  ${ARR(170,70,210,70,'var(--in)')}${ARR(210,96,170,96,'var(--out)')}${T('atingi = intrare',214,74,'start')}${T('vezi = ieșire',214,100,'start')}
+  <g transform="translate(226,116)"><path d="M0,40 Q0,0 34,0 Q68,0 68,40" stroke="var(--dev)" stroke-width="5" fill="none"/><rect x="-8" y="30" width="16" height="26" rx="5" fill="var(--out)"/><rect x="60" y="30" width="16" height="26" rx="5" fill="var(--out)"/><path d="M0,54 Q10,74 34,72" stroke="var(--dev)" stroke-width="3" fill="none"/><circle cx="36" cy="72" r="5" fill="var(--in)"/></g>
+  ${T('căști = ieșire',318,156,'start')}${T('microfon = intrare',318,190,'start')}</svg>`,
+ load:`<svg viewBox="0 0 400 180" role="img" aria-label="Jocul se copiază de pe SSD în RAM, iar procesorul îl folosește de acolo">
+  ${SSD(14,58,84,'SSD: jocul instalat')}${ARR(104,73,146,73,'var(--mem)')}${RAMS(152,60,98)}${T('RAM: harta încărcată',201,108)}${ARR(256,73,298,73,'var(--proc)')}${CHIP(310,50,46,'var(--proc)','CPU')}${T('procesorul',333,122)}
+  <rect x="100" y="140" width="200" height="16" rx="8" fill="var(--card)" stroke="var(--line)"/><rect x="100" y="140" width="128" height="16" rx="8" fill="var(--mem)"/>${T('Se încarcă… 64%',200,176,'middle','ls')}</svg>`,
+ power:`<svg viewBox="0 0 400 190" role="img" aria-label="Laptop pornit și oprit: RAM-ul se golește, SSD-ul păstrează">
+  ${[0,1].map(i=>{const x=10+i*196;return `<rect x="${x}" y="8" width="184" height="176" rx="12" fill="var(--card)"/><text x="${x+92}" y="32" text-anchor="middle" style="font:700 14px Inter;fill:${i?'var(--red)':'var(--out)'}">${i?'OPRIT / fără curent':'PORNIT'}</text>
+   ${RAMS(x+20,50,144,'var(--mem)',i?0:1)}${T(i?'RAM: gol':'RAM: tema ta, jocul deschis',x+92,98)}${SSD(x+50,112,84,'SSD: tot ce e salvat')}`;}).join('')}</svg>`,
+ cloud:`<svg viewBox="0 0 400 200" role="img" aria-label="Laptopul și telefonul legate la un server prin internet">
+  <path d="M150,70 Q150,30 190,34 Q205,8 238,22 Q270,14 274,46 Q300,50 296,76 Q296,96 270,96 L172,96 Q148,96 150,70Z" fill="var(--scr)" stroke="var(--so)" stroke-width="2"/>
+  ${[0,1,2].map(i=>`<rect x="196" y="${44+i*14}" width="54" height="10" rx="2" fill="var(--so)"/><circle cx="242" cy="${49+i*14}" r="2" fill="#7fffaa"/>`).join('')}${T('serverele jocului',223,116)}
+  ${MON(30,104,90,58)}${T('laptop',75,194)}<rect x="320" y="100" width="40" height="68" rx="7" fill="var(--dev)"/><rect x="324" y="108" width="32" height="52" fill="var(--scr)"/>${T('telefon',340,194)}
+  <path d="M110,110 Q140,100 165,92" stroke="var(--so)" stroke-width="2.5" stroke-dasharray="6 4" fill="none"/><path d="M325,104 Q300,100 282,94" stroke="var(--so)" stroke-width="2.5" stroke-dasharray="6 4" fill="none"/></svg>`,
+ lag:`<svg viewBox="0 0 400 180" role="img" aria-label="Trei cauze de lag: RAM plin, procesor ocupat, internet lent">
+  <rect x="8" y="10" width="122" height="160" rx="12" fill="var(--card)"/>${RAMS(22,52,94,'var(--mem)',1)}${T('RAM plin',69,112)}${T('prea multe deschise',69,130,'middle','ls')}
+  <rect x="139" y="10" width="122" height="160" rx="12" fill="var(--card)"/>${CHIP(178,40,44,'var(--proc)','100%')}${T('procesor ocupat',200,112)}${T('prea mult de calculat',200,130,'middle','ls')}
+  <rect x="270" y="10" width="122" height="160" rx="12" fill="var(--card)"/>${[0,1,2,3].map(i=>`<rect x="${300+i*16}" y="${80-i*12}" width="11" height="${14+i*12}" rx="2" fill="${i<1?'var(--red)':'var(--line)'}"/>`).join('')}${T('internet lent',331,112)}${T('datele vin târziu',331,130,'middle','ls')}</svg>`,
+ tm:`<svg viewBox="0 0 400 220" role="img" aria-label="Fereastra Task Manager, fila Performanță">
+  <rect x="6" y="6" width="388" height="208" rx="8" fill="var(--bg)" stroke="var(--line)" stroke-width="1.5"/><rect x="6" y="6" width="388" height="26" rx="8" fill="var(--card)"/>${T('Task Manager',18,24,'start')}<text x="380" y="24" text-anchor="end" style="font:600 13px Inter;fill:var(--mut)">—  ☐  ✕</text>
+  <rect x="6" y="32" width="120" height="182" fill="var(--card)"/>
+  ${[['CPU','23%','proc'],['Memorie','5,2/16 GB','mem'],['Disc 0 (C:)','2%','in'],['Wi-Fi','0,4 Mbps','so']].map((r,i)=>`<rect x="12" y="${40+i*42}" width="108" height="36" rx="6" fill="${i===1?'color-mix(in srgb,var(--mem) 18%,var(--bg))':'transparent'}"/><text x="18" y="${56+i*42}" style="font:700 12px Inter;fill:var(--ink)">${r[0]}</text><text x="18" y="${70+i*42}" style="font:500 11px JetBrains Mono,monospace;fill:var(--${r[2]})">${r[1]}</text>`).join('')}
+  <text x="140" y="56" style="font:700 15px Inter;fill:var(--ink)">Memorie</text><text x="382" y="56" text-anchor="end" style="font:500 12px JetBrains Mono,monospace;fill:var(--mut)">16 GB</text>
+  <rect x="140" y="66" width="242" height="96" fill="color-mix(in srgb,var(--mem) 6%,var(--bg))" stroke="var(--mem)"/>
+  <path d="M140,130 L170,128 L200,126 L230,118 L260,110 L290,109 L320,96 L350,95 L382,94 L382,162 L140,162Z" fill="color-mix(in srgb,var(--mem) 30%,var(--bg))" stroke="var(--mem)" stroke-width="2"/>
+  <text x="140" y="184" style="font:600 12px Inter;fill:var(--mut)">În uz</text><text x="140" y="202" style="font:500 15px JetBrains Mono,monospace;fill:var(--ink)">5,2 GB</text>
+  <path d="M206,196 L250,196" stroke="var(--red)" stroke-width="2.5"/>${T('cifra pe care o scrii',256,200,'start')}</svg>`,
+ storage:`<svg viewBox="0 0 400 200" role="img" aria-label="Trei feluri de stocare: magnetic, optic, electronic">
+  ${[['MAGNETIC','HDD'],['OPTIC','CD, DVD, Blu-ray'],['ELECTRONIC (flash)','SSD, stick, card']].map((e,i)=>`<rect x="${6+i*133}" y="8" width="124" height="184" rx="12" fill="var(--card)"/><text x="${68+i*133}" y="30" text-anchor="middle" style="font:700 12px Inter;fill:var(--mem)">${e[0]}</text>${T(e[1],68+i*133,182,'middle','ls')}`).join('')}
+  <rect x="22" y="44" width="92" height="116" rx="6" fill="#55606f"/><circle cx="62" cy="96" r="36" fill="#b8c0cc"/><circle cx="62" cy="96" r="6" fill="#55606f"/><path d="M104,150 L74,104" stroke="#2a2f38" stroke-width="5" stroke-linecap="round"/>${T('se rotește',62,152,'middle','ls').replace('class="ls"','class="ls" style="fill:#fff"')}
+  <circle cx="201" cy="92" r="44" fill="#dfe3ea" stroke="#9aa3b2"/><circle cx="201" cy="92" r="40" fill="url(#rb)"/><circle cx="201" cy="92" r="8" fill="var(--card)"/><path d="M201,150 L218,108" stroke="var(--red)" stroke-width="3"/>${T('laser',214,164,'start','ls')}
+  <defs><linearGradient id="rb" x1="0" x2="1"><stop offset="0" stop-color="#b9e3ff"/><stop offset=".5" stroke-color="#f3c6ff" stop-color="#f3c6ff"/><stop offset="1" stop-color="#d9ffd6"/></linearGradient></defs>
+  ${SSD(292,50,74,'')}${ICON.usb(296,96)}<rect x="300" y="134" width="30" height="22" rx="3" fill="#2b3442"/><rect x="304" y="138" width="10" height="8" fill="#d9b13a"/></svg>`,
+ ladder:`<svg viewBox="0 0 400 230" role="img" aria-label="Scara unităților: bit, byte, KB, MB, GB, TB, PB">
+  ${['bit','B','KB','MB','GB','TB','PB'].map((u,i)=>{const x=10+i*55,y=196-i*26;return `<rect x="${x}" y="${y}" width="50" height="${26+i*26}" fill="color-mix(in srgb,var(--mem) ${12+i*10}%,var(--bg))" stroke="var(--mem)"/><text x="${x+25}" y="${y+18}" text-anchor="middle" style="font:700 14px JetBrains Mono,monospace;fill:var(--ink)">${u}</text>${i>1?`<text x="${x+2}" y="${y-6}" style="font:600 11px JetBrains Mono,monospace;fill:var(--red)">×1024</text>`:i===1?`<text x="${x+6}" y="${y-6}" style="font:600 11px JetBrains Mono,monospace;fill:var(--red)">×8</text>`:''}`;}).join('')}
+  ${T('o literă = 1 B',36,36,'start')}${T('o temă scrisă: câțiva KB',36,54,'start')}${T('o fotografie: câțiva MB',36,72,'start')}</svg>`,
+ layers:`<svg viewBox="0 0 400 220" role="img" aria-label="Straturi: tu, aplicațiile, sistemul de operare, hardware-ul">
+  ${[['Tu','tastatură, mouse, ecran tactil','in'],['Aplicațiile','Roblox, browserul, Word, Paint','out'],['Sistemul de operare','Windows: face legătura','so'],['Hardware-ul','procesor, RAM, SSD, ecran','proc']].map((l,i)=>`<rect x="${40+i*8}" y="${10+i*52}" width="${320-i*16}" height="44" rx="10" fill="color-mix(in srgb,var(--${l[2]}) ${i===2?30:12}%,var(--bg))" stroke="var(--${l[2]})" stroke-width="${i===2?3:1.5}"/><text x="200" y="${30+i*52}" text-anchor="middle" style="font:700 14px Inter;fill:var(--${l[2]})">${l[0]}</text>${T(l[1],200,46+i*52,'middle','ls')}`).join('')}
+  <path d="M24,32 L24,190" stroke="var(--red)" stroke-width="3" stroke-dasharray="6 4"/>${ARR(24,170,24,196)}</svg>`,
+ inside:`<svg viewBox="0 0 400 230" role="img" aria-label="Interiorul unui laptop: placa de bază, procesor, RAM, SSD, ventilator, baterie">
+  <rect x="10" y="10" width="380" height="210" rx="14" fill="var(--dev)"/><rect x="22" y="22" width="230" height="130" rx="6" fill="var(--pcb)"/>
+  ${[40,60,80,100,120].map(y=>`<path d="M30,${y} L240,${y+6}" stroke="#d9b13a" stroke-width="1" opacity=".55"/>`).join('')}
+  ${CHIP(44,44,40,'#1b1f27','CPU')}${CHIP(110,44,34,'#1b1f27','GPU')}${RAMS(160,40,84)}${RAMS(160,80,84)}${SSD(44,104,90,'')}
+  <circle cx="310" cy="70" r="44" fill="#22262e"/>${[0,60,120,180,240,300].map(a=>`<path d="M310,70 Q${(310+40*Math.cos((a+30)*Math.PI/180)).toFixed(1)},${(70+40*Math.sin((a+30)*Math.PI/180)).toFixed(1)} ${(310+40*Math.cos(a*Math.PI/180)).toFixed(1)},${(70+40*Math.sin(a*Math.PI/180)).toFixed(1)}" stroke="#8a919e" stroke-width="5" fill="none"/>`).join('')}
+  <rect x="22" y="160" width="300" height="52" rx="6" fill="#4a5260"/>${T('baterie',172,192).replace('class="lt"','class="lt" style="fill:#fff;stroke:none"')}
+  <path d="M322,186 L380,186" stroke="#22262e" stroke-width="8"/>
+  ${[['placa de bază',137,140],['ventilator',310,132],['RAM',202,36],['SSD',89,124]].map(([t,x,y])=>`<text x="${x}" y="${y}" text-anchor="middle" style="font:700 13px Inter;fill:#fff">${t}</text>`).join('')}</svg>`
+};
+
+/* ---------- conținut ---------- */
+const D=[
+{id:'fir',zi:1,c:'red',nume:'Firul roșu',sub:'Drumul unei apăsări de tastă',steps:[
+ {t:'slide',h:'Apeși W.',pic:PIC.game,p:['Ești în Roblox și apeși tasta <kbd>W</kbd>. Personajul face un pas înainte. Pare că se întâmplă pe loc.','De fapt, în mai puțin de o zecime de secundă, semnalul tău face un drum prin tot laptopul. Lecția asta urmărește drumul acesta. Tot ce înveți la TIC are un loc pe el.']},
+ {t:'chain',h:'Firul roșu',p:'Atinge „Următorul pas”. Fiecare pas îl face posibil pe următorul.',items:[['Apeși W','tastatura trimite un semnal','in'],['Semnalul intră în laptop','merge pe placa de bază, pe trasee numite magistrale','proc'],['Procesorul (CPU) calculează','unde ajunge personajul și ce vede acum','proc'],['Memoria RAM ține lumea jocului','harta, ceilalți jucători, obiectele din jur','mem'],['Placa video desenează imaginea nouă','de zeci de ori pe secundă','proc'],['Ecranul și căștile îți arată rezultatul','vezi pasul, auzi pașii','out']],end:'Firul roșu: <b>Introducere → Procesare → Stocare/Memorie → Ieșire</b>. Îl vei regăsi la fiecare piesă din lecție.'},
+ {t:'slide',h:'Patru etape, mereu aceleași',pic:PIC.flow,p:['Orice faci pe calculator trece prin aceleași patru etape. Așa le numește și profesorul tău la TIC:','<b>1. Introducere</b>: dai date sau comenzi (tastezi, dai clic, vorbești).<br><b>2. Procesare</b>: procesorul (CPU) face calculele.<br><b>3. Stocare/Memorie</b>: datele stau în RAM cât lucrezi și pe SSD ca să rămână.<br><b>4. Ieșire</b>: vezi sau auzi rezultatul.'],rule:'Când nu știi unde pui o piesă, întreabă-te: <b>în ce etapă a drumului lucrează?</b>'},
+ {t:'slide',h:'Același drum, la teme',pic:PIC.flow,p:['Scrii tema într-un document și apeși <kbd>A</kbd>: tastatura (introducere) → procesorul (procesare) → litera stă în RAM (memorie) → apare pe ecran (ieșire).','Apoi apeși <kbd>Ctrl</kbd> + <kbd>S</kbd>. Acum documentul se copiază pe SSD. Abia acum e păstrat și după ce închizi laptopul.']},
+ {t:'quiz',qs:[
+  {k:'ord',q:'Pune etapele drumului în ordine.',items:['Introducere','Procesare','Stocare/Memorie','Ieșire'],exp:'Regula e: datele intră, sunt prelucrate, sunt ținute în memorie, apoi ies spre tine.',back:2},
+  {k:'ch',q:'Ce face procesorul (CPU)?',o:['Face calculele și coordonează calculatorul','Arată imaginea','Păstrează jocurile după ce oprești laptopul'],exp:'Regula e: procesorul lucrează în etapa de procesare. Imaginea e ieșire, păstrarea e stocare.',back:1},
+  {k:'ch',q:'În ce etapă lucrează ecranul?',o:['Ieșire','Introducere','Procesare'],exp:'Regula e: ecranul îți arată rezultatul, deci informația merge de la calculator spre tine.',back:2},
+  {k:'ch',q:'Scrii tema și apeși Ctrl + S. Unde ajunge documentul?',o:['Pe SSD, ca să rămână și după ce închizi laptopul','Doar în RAM','În procesor'],exp:'Regula e: salvarea copiază documentul pe dispozitivul de stocare.',back:3}]}
+]},
+{id:'per',zi:1,c:'in',nume:'Perifericele',sub:'Pe unde intră și pe unde ies datele',steps:[
+ {t:'slide',h:'Ce e un periferic',pic:PIC.laptopParts,p:['Un <b>periferic</b> e un dispozitiv legat de unitatea centrală, prin cablu sau fără fir. Cuvântul vine din greacă și înseamnă „ce se află în jur”.','La laptop, multe periferice sunt lipite de el: tastatura, touchpad-ul, ecranul, boxele, camera, microfonul. Sunt tot periferice, doar că nu se văd separat.']},
+ {t:'slide',h:'Săgeata arată categoria',pic:PIC.sense,p:['<b>Intrare</b>: informația merge de la tine spre calculator. Tastatură, mouse, microfon, cameră web, scanner.','<b>Ieșire</b>: informația merge de la calculator spre tine. Monitor, boxe, căști, imprimantă, videoproiector.','<b>Intrare/ieșire</b>: informația merge în ambele sensuri. Ecran tactil, imprimantă multifuncțională, stick USB.'],rule:'Întrebarea-cheie: <b>în ce sens merge informația?</b>'},
+ {t:'slide',h:'Roblox pe telefon',pic:PIC.phone,p:['Pe telefon nu ai tastatură și mouse. Atingi ecranul ca să mergi și să sari. Ecranul primește comanda (intrare) și îți arată jocul (ieșire). De aceea <b>ecranul tactil</b> este periferic de intrare/ieșire.','Căștile cu microfon de la voice chat sunt de fapt două periferice într-unul: căștile sunt ieșire, microfonul e intrare.']},
+ {t:'mind',c:'Perifericele',br:[['Intrare','tastatură, mouse, microfon, cameră web, scanner'],['Ieșire','monitor, boxe, căști, imprimantă, videoproiector'],['Intrare/ieșire','ecran tactil, multifuncțională, stick USB'],['Întrebarea-cheie','în ce sens merge informația?']]},
+ {t:'quiz',qs:[
+  {k:'lb',q:'În ce sens merge informația? Alege pentru fiecare.',opts:['Intrare','Ieșire','Intrare/ieșire'],rows:[['tastatură',0],['monitor',1],['microfon',0],['ecran tactil',2],['boxe',1],['stick USB',2],['cameră web',0],['imprimantă multifuncțională',2]],exp:'Regula e: spre calculator = intrare, spre tine = ieșire, în ambele sensuri = intrare/ieșire.',back:1},
+  {k:'ch',q:'De ce este ecranul tactil periferic de intrare/ieșire?',o:['Primește comenzi prin atingere și îți arată imaginea','Pentru că e foarte mare','Pentru că păstrează jocurile'],exp:'Regula e: dacă un dispozitiv și primește, și trimite informație, e de intrare/ieșire.',back:2},
+  {k:'ch',q:'Vorbești cu prietenii pe căști cu microfon. Ce fel de periferic e microfonul?',o:['De intrare','De ieșire','Nu e periferic'],exp:'Regula e: microfonul duce vocea ta spre calculator, deci intrare. Căștile sunt ieșire.',back:2}]}
+]},
+{id:'ram',zi:2,c:'mem',nume:'Banca de lucru și dulapul',sub:'RAM și stocarea',steps:[
+ {t:'slide',h:'Când pornești Roblox',pic:PIC.load,p:['Jocul stă instalat pe <b>SSD</b> (sau pe hard disk). Când îl pornești, bara de încărcare arată cum se copiază harta și obiectele în <b>memoria RAM</b>.','De ce nu lucrează direct de pe SSD? Pentru că RAM-ul e mult mai rapid. Procesorul ia date de acolo de foarte multe ori pe secundă.']},
+ {t:'slide',h:'Volatilă și nevolatilă',pic:PIC.power,p:['Profesorul tău compară RAM-ul cu o <b>bancă de lucru</b>: ține ce folosești acum și se golește când oprești calculatorul. De aceea se spune că e <b>volatilă</b>.','Stocarea (SSD, HDD) e <b>dulapul</b>: păstrează datele și după oprire. E <b>nevolatilă</b>.','Dacă se ia curentul în timp ce scrii o temă nesalvată, ea dispare: era doar în RAM. Jocul instalat rămâne: e pe SSD.']},
+ {t:'slide',h:'Unde e salvat progresul tău?',pic:PIC.cloud,p:['Progresul din Roblox nu stă pe laptopul tău, ci pe serverele jocului. Ajunge acolo prin internet. Asta se numește <b>stocare în cloud</b>.','De aceea poți continua pe telefon exact de unde ai rămas pe laptop.']},
+ {t:'slide',h:'De ce face lag?',pic:PIC.lag,p:['<b>RAM-ul e plin.</b> Ai multe lucruri deschise și nu mai e loc pe banca de lucru. Calculatorul mută date pe SSD și înapoi, iar asta e mai lent.','<b>Procesorul e ocupat.</b> Are prea mult de calculat deodată.','<b>Internetul e lent.</b> Datele despre ceilalți jucători ajung târziu, așa că îi vezi sărind dintr-un loc în altul.']},
+ {t:'mind',c:'RAM și stocare',br:[['RAM','banca de lucru: rapidă, se golește la oprire (volatilă)'],['SSD / HDD','dulapul: păstrează și după oprire (nevolatilă)'],['Cloud','pe servere, prin internet'],['Lag','RAM plin, procesor ocupat sau internet lent']]},
+ {t:'quiz',qs:[
+  {k:'ch',q:'Se ia curentul. Ce se pierde?',o:['Tema pe care n-ai salvat-o, pentru că era doar în RAM','Jocurile instalate','Toate fișierele de pe SSD'],exp:'Regula e: RAM-ul e volatil și se golește. Ce e pe SSD rămâne.',back:1},
+  {k:'ch',q:'De ce se copiază jocul în RAM când îl pornești?',o:['RAM-ul e mult mai rapid decât SSD-ul','Ca să ocupe mai puțin loc','Ca să rămână acolo după oprire'],exp:'Regula e: procesorul lucrează cu date din RAM, pentru că acolo le găsește repede.',back:0},
+  {k:'ch',q:'De ce poți continua jocul pe telefon de unde ai rămas pe laptop?',o:['Progresul e salvat în cloud, pe serverele jocului','Telefonul copiază RAM-ul laptopului','Progresul stă pe stick'],exp:'Regula e: ce e în cloud poți deschide de pe orice dispozitiv legat la internet.',back:2}]}
+]},
+{id:'exp',zi:2,c:'mem',nume:'Experimentul',sub:'Măsori RAM-ul pe laptopul tău',steps:[
+ {t:'slide',h:'Deschide Task Manager',pic:PIC.tm,p:['Partea asta se face <b>pe laptop</b>. Apasă deodată <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Esc</kbd>. Se deschide <b>Task Manager</b> (Managerul de activități). Dacă vezi o fereastră mică, apasă „Mai multe detalii”.','Mergi la <b>Performanță</b>. În stânga vezi <b>CPU</b> (procesorul) și <b>Memorie</b> (RAM). Alege Memorie: la „În uz” scrie cât RAM e folosit acum.'],rule:'În Task Manager doar te uiți. Nu închide nimic de acolo.'},
+ {t:'lab',h:'Măsurătorile tale',p:'Pune Task Manager lângă browser. După fiecare pas, așteaptă câteva secunde și scrie cifra de la „În uz”, în GB. Cifrele se păstrează pe acest dispozitiv.',rows:[['t0','Browserul are un singur tab: lecția asta'],['t5','Deschide încă 4 taburi (de exemplu YouTube, Classroom, Wikipedia, Google)'],['t10','Ajungi la 10 taburi'],['tc','Închide taburile în plus și rămâi doar cu lecția'],['rb','Pornește Roblox și intră într-un joc. Apoi revino aici.']],cpu:true},
+ {t:'labres',h:'Ce arată cifrele tale'},
+ {t:'quiz',qs:[
+  {k:'op',q:'Ce s-a întâmplat cu RAM-ul când ai închis taburile? De ce crezi?',model:'A scăzut. Taburile închise nu mai aveau nevoie de loc pe banca de lucru, așa că sistemul de operare a eliberat memoria lor.',check:'Ai spus ce s-a întâmplat și ai dat un motiv?'},
+  {k:'ch',q:'Ai 10 taburi deschise și Roblox începe să facă lag. Ce ajută cel mai mult?',o:['Închizi taburile, ca să se elibereze RAM','Mărești luminozitatea ecranului','Salvezi un document pe SSD'],exp:'Regula e: fiecare program deschis ocupă RAM. Mai puține deschise = mai mult loc pentru joc.',back:2}]}
+]},
+{id:'sto',zi:2,c:'mem',nume:'Dulapurile și scara',sub:'Dispozitive de stocare și unități de măsură',steps:[
+ {t:'slide',h:'Trei feluri de a păstra date',pic:PIC.storage,p:['<b>Magnetic</b>: hard disk-ul (HDD). Datele sunt scrise pe discuri care se rotesc.','<b>Optic</b>: CD, DVD, Blu-ray. O rază laser citește sau scrie datele.','<b>Electronic (flash)</b>: SSD, stick USB, card de memorie. Datele stau în cipuri, fără piese care se mișcă. De aceea un SSD e rapid și silențios. Majoritatea laptopurilor noi au SSD.']},
+ {t:'slide',h:'Scara unităților',pic:PIC.ladder,p:['<b>Bitul</b> e cea mai mică unitate: 0 sau 1. <b>1 byte (B) = 8 biți</b> și ține un singur caracter, de exemplu o literă.','Apoi urcăm: KB, MB, GB, TB, PB. Fiecare treaptă e de <b>1024</b> de ori mai mare decât cea de dinainte.'],rule:'Cobori pe scară → <b>înmulțești cu 1024</b>. Urci pe scară → <b>împarți la 1024</b>.<br>Exemplu: 2 GB = 2 × 1024 MB = 2048 MB.'},
+ {t:'lab',h:'Cât ocupă lucrurile tale',p:'Tot pe laptop. Scrie cifra <b>și unitatea</b>, exact cum apare (de exemplu 24 KB sau 412 MB).',rows:[['doc','Un document scris de tine: clic dreapta pe el → Proprietăți → Dimensiune'],['rbx','Roblox: Start → Setări → Aplicații → Aplicații instalate → caută Roblox'],['free','Spațiul liber pe disc: deschide Acest PC (This PC) și uită-te sub discul C:']],free:true},
+ {t:'slide',h:'Compară',p:['Uită-te la cifrele tale: documentul e măsurat probabil în <b>KB</b>, Roblox în <b>MB</b> sau <b>GB</b>, iar discul în <b>GB</b>.','O treaptă pe scară înseamnă de 1024 de ori mai mult. De la KB la MB e o treaptă, de la KB la GB sunt două. Așa vezi de ce un singur joc ocupă cât mii de teme scrise.'],dyn:'cmp'},
+ {t:'quiz',qs:[
+  {k:'ch',q:'Cum păstrează datele un SSD?',o:['Electronic (flash), în cipuri fără piese care se mișcă','Magnetic, pe discuri care se rotesc','Optic, cu laser'],exp:'Regula e: SSD, stick și card = flash; HDD = magnetic; CD, DVD, Blu-ray = optic.',back:0},
+  {k:'sp',q:'2 KB = câți B? Scrie doar numărul.',ans:['2048'],hint:'Cobori o treaptă: înmulțești cu 1024.',exp:'Regula e: 2 × 1024 = 2048 B.',back:1},
+  {k:'ch',q:'5 GB = câți MB?',o:['5120 MB','5000 MB','512 MB'],exp:'Regula e: cobori o treaptă, deci 5 × 1024 = 5120.',back:1},
+  {k:'ch',q:'Ce e mai mult: 2048 MB sau 3 GB?',o:['3 GB, pentru că 2048 MB = 2 GB','2048 MB, pentru că numărul e mai mare','Sunt egale'],exp:'Regula e: compari doar în aceeași unitate. 2048 : 1024 = 2 GB.',back:1}]}
+]},
+{id:'so',zi:3,c:'so',nume:'Cine conduce tot?',sub:'Sistemul de operare',steps:[
+ {t:'slide',h:'Între tine și piese',pic:PIC.layers,p:['Pe laptopul tău rulează <b>Windows</b>. El este <b>sistemul de operare</b>: programul principal al calculatorului. Pornește primul, odată cu laptopul.','Face legătura dintre aplicații (Roblox, browserul, Word) și hardware (procesor, RAM, SSD, ecran). Fără el, nicio aplicație n-ar putea porni.']},
+ {t:'chain',h:'Ce face Windows când joci',p:'Atinge „Următorul pas”.',items:[['Pornește calculatorul','și îl pregătește de lucru','so'],['Pornește Roblox','când dai dublu clic pe pictogramă','so'],['Îi dă jocului RAM și timp de procesor','și împarte memoria între toate programele deschise','mem'],['Primește semnalul tastei W','și îl trimite jocului','in'],['Păstrează fișierele în foldere pe disc','temele tale, pozele, jocurile instalate','mem'],['Protejează calculatorul','cont, parolă, actualizări','so']],end:'Task Manager, pe care l-ai folosit ieri, e un program al sistemului de operare. Ți-a arătat cum <b>împarte Windows memoria</b> între programe.'},
+ {t:'slide',h:'Același joc, alt sistem de operare',p:['Roblox merge și pe laptop, și pe telefon. Fiecare dispozitiv are sistemul lui de operare, făcut pentru piesele lui.','<b>Pe calculatoare</b>: Windows, macOS, Linux.<br><b>Pe telefoane și tablete</b>: Android, iOS / iPadOS.'],rule:'Ce sistem de operare are telefonul tău? Uită-te în Setări → Despre telefon.'},
+ {t:'quiz',qs:[
+  {k:'ch',q:'Ce face sistemul de operare?',o:['Face legătura dintre aplicații și hardware și coordonează componentele','Desenează doar imaginea pe ecran','Este un joc instalat pe SSD'],exp:'Regula e: sistemul de operare e programul principal, între aplicații și piese.',back:0},
+  {k:'ch',q:'Care dintre acestea este sistem de operare pentru telefoane?',o:['Android','Word','Roblox'],exp:'Regula e: Word și Roblox sunt aplicații. Ele rulează peste un sistem de operare.',back:2},
+  {k:'ch',q:'Cine împarte memoria RAM între programele deschise?',o:['Sistemul de operare','Monitorul','Tastatura'],exp:'Regula e: sistemul de operare coordonează hardware-ul, deci și memoria.',back:1}]}
+]},
+{id:'cut',zi:3,c:'proc',nume:'În interiorul laptopului',sub:'Placa de bază, sursa, răcirea',steps:[
+ {t:'slide',h:'Unde stau piesele de pe drum',pic:PIC.inside,p:['Toate piesele stau pe <b>placa de bază</b>. Ea le leagă între ele prin trasee numite <b>magistrale</b>. Pe ele a mers și semnalul tastei W.','<b>Sursa de alimentare</b> transformă curentul de la priză și dă energie fiecărei piese. La laptop, încărcătorul face asta, iar bateria ține energia când nu ești la priză.','<b>Sistemul de răcire</b>: ventilatoare și radiatoare care scot căldura afară, ca piesele să nu se blocheze.']},
+ {t:'slide',h:'Ventilatorul și Roblox',pic:PIC.lag,p:['Ai observat că laptopul se încălzește și ventilatorul se aude mai tare când joci?','Procesorul și placa video calculează din greu și produc căldură. Ventilatorul pornește mai tare ca să o scoată afară.'],rule:'Nu acoperi gurile de aerisire ale laptopului (de exemplu cu pătura). Căldura n-ar mai avea pe unde ieși.'},
+ {t:'mind',c:'Piesele din laptop',br:[['Procesorul (CPU)','face calculele, coordonează'],['RAM','banca de lucru'],['SSD / HDD','dulapul'],['Placa de bază','leagă tot prin magistrale'],['Sursa de alimentare','transformă curentul, dă energie'],['Răcirea','ventilatoare și radiatoare scot căldura']]},
+ {t:'quiz',qs:[
+  {k:'mt',q:'Potrivește fiecare piesă cu rolul ei.',pairs:[['Placa de bază','leagă componentele prin magistrale'],['Sursa de alimentare','transformă curentul și dă energie'],['Sistemul de răcire','scoate căldura afară'],['Procesorul','face calculele']],exp:'Regula e: fiecare piesă are un singur rol principal.',back:0},
+  {k:'ch',q:'De ce pornește ventilatorul mai tare când joci?',o:['Procesorul și placa video lucrează din greu și se încălzesc','Ca să încarce jocul mai repede','Pentru că se umple SSD-ul'],exp:'Regula e: mult calcul = multă căldură. Răcirea o scoate afară.',back:1}]}
+]},
+{id:'evo',zi:3,c:'so',nume:'Ar fi mers Roblox în 1946?',sub:'Evoluția calculatoarelor',steps:[
+ {t:'tl',h:'De la abac la laptop',ev:[['antichitate','Abacul: socoteli cu bile'],['în jurul anului 1642','Pascalina: prima mașină mecanică de calcul'],['anii 1940','Calculatoare cu tuburi electronice, cât o sală întreagă'],['anii 1950–1960','Tranzistorii și circuitele integrate: piese mult mai mici'],['anii 1970–1980','Microprocesorul și calculatorul personal (PC)'],['din anii 1990','Internetul și telefonul inteligent'],['azi','Laptopul tău: procesor, RAM, SSD, placă video, internet',1]]},
+ {t:'slide',h:'Răspunsul: nu.',p:['Primele calculatoare electronice umpleau o sală și făceau doar calcule. N-aveau ecran pentru jocuri și nu era internet.','Roblox are nevoie de microprocesor, de RAM mult, de placă video și de internet. Toate au apărut după anii 1970–1990.'],rule:'Firul roșu a rămas același: <b>introducere → procesare → memorie → ieșire</b>. S-au schimbat piesele: tot mai mici și tot mai rapide.'},
+ {t:'quiz',qs:[
+  {k:'ord',q:'Pune în ordine, de la cel mai vechi.',items:['Abacul','Pascalina','Calculatoarele cu tuburi electronice','Microprocesorul și PC-ul','Internetul și telefonul inteligent'],exp:'Regula e: antichitate, 1642, anii 1940, anii 1970–1980, din anii 1990.',back:0},
+  {k:'ch',q:'Ce a făcut calculatoarele destul de mici ca să încapă pe un birou?',o:['Tranzistorii, circuitele integrate și apoi microprocesorul','Ecranul tactil','Internetul'],exp:'Regula e: piesele s-au micșorat (tuburi → tranzistori → circuite → microprocesor), iar calculatorul odată cu ele.',back:0}]}
+]},
+{id:'fin',zi:3,c:'red',nume:'Verificarea finală',sub:'Tot drumul, de la W la ecran',steps:[
+ {t:'quiz',qs:[
+  {k:'ord',q:'Apeși W. Pune drumul în ordine.',items:['Tastatura trimite semnalul','Procesorul calculează','RAM-ul ține lumea jocului','Ecranul arată pasul'],exp:'Regula e: introducere → procesare → memorie → ieșire.',back:['fir',1]},
+  {k:'lb',q:'În ce sens merge informația?',opts:['Intrare','Ieșire','Intrare/ieșire'],rows:[['mouse',0],['imprimantă',1],['ecran tactil',2],['căști',1],['scanner',0]],exp:'Regula e: spre calculator = intrare, spre tine = ieșire, ambele = intrare/ieșire.',back:['per',1]},
+  {k:'ch',q:'De ce e memoria RAM numită volatilă?',o:['Pierde datele când se oprește calculatorul','E foarte mică','Zboară prin internet'],exp:'Regula e: volatilă = se golește la oprire.',back:['ram',1]},
+  {k:'sp',q:'Cum se numește programul principal care face legătura dintre aplicații și hardware?',ans:['sistem de operare','sistemul de operare'],hint:'Trei cuvinte. Exemplu: Windows.',exp:'Regula e: sistemul de operare.',back:['so',0]},
+  {k:'ch',q:'Un DVD păstrează datele…',o:['optic, citite cu laser','magnetic','electronic, în cipuri'],exp:'Regula e: CD, DVD, Blu-ray = optic.',back:['sto',0]},
+  {k:'ch',q:'3 MB = câți KB?',o:['3072 KB','3000 KB','300 KB'],exp:'Regula e: cobori o treaptă, deci 3 × 1024 = 3072.',back:['sto',1]}]}
+]},
+{id:'greu',zi:3,c:'proc',greu:1,nume:'Provocări',sub:'Opțional. Aici nu se numără nimic.',steps:[
+ {t:'quiz',qs:[
+  {k:'sp',q:'Un stick USB are 64 GB. O fotografie ocupă 4 MB. Câte fotografii încap? Scrie doar numărul.',ans:['16384'],hint:'Întâi transformi 64 GB în MB, apoi împarți la 4.',exp:'64 × 1024 = 65 536 MB, iar 65 536 : 4 = 16 384 de fotografii.',back:['sto',1]},
+  {k:'ch',q:'Pe cutia unui stick scrie 64 GB, dar în calculator apare cam 59,6 GB. De ce?',o:['Producătorul socotește 1 GB = 1000 MB, calculatorul socotește 1024','Stick-ul e stricat','Sistemul de operare a șters ceva'],exp:'Producătorii rotunjesc la 1000. Calculatorul împarte la 1024, așa că cifra iese mai mică.',back:['sto',1]},
+  {k:'ch',q:'Doar tu vezi ceilalți jucători sărind, deși laptopul e rece și RAM-ul are loc. Ce e cel mai probabil problema?',o:['Internetul','Procesorul','Monitorul'],exp:'Dacă RAM-ul și procesorul sunt în regulă, datele despre ceilalți întârzie pe drumul prin internet.',back:['ram',3]},
+  {k:'op',q:'Explică cuiva care n-a făcut TIC ce se întâmplă de la apăsarea tastei W până vezi pasul pe ecran. Folosește cuvintele: procesor, RAM, ieșire.',model:'Tastatura trimite semnalul pe placa de bază. Procesorul calculează unde ajunge personajul, folosind lumea jocului din RAM. Placa video desenează imaginea, iar ecranul, adică ieșirea, ți-o arată.',check:'Ai pus pașii în ordine și ai folosit toate cele trei cuvinte?'}]}
+]}
 ];
+const BY={};D.forEach(d=>BY[d.id]=d);
+const KIND={slide:'Prezentare',chain:'Firul roșu',tl:'Axa timpului',mind:'Harta mentală',quiz:'Verificare',lab:'Pe laptopul tău',labres:'Rezultate'};
+const SYM={fir:'<path d="M6,40 C16,20 32,44 42,10" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="6" cy="40" r="4" fill="currentColor"/><circle cx="42" cy="10" r="4" fill="currentColor"/>',
+ per:'<rect x="4" y="22" width="26" height="14" rx="3" fill="currentColor"/><rect x="34" y="16" width="10" height="20" rx="5" fill="currentColor"/><path d="M8,16 L20,8 M20,8 L16,8 M20,8 L20,12" stroke="currentColor" stroke-width="3"/>',
+ ram:'<rect x="4" y="16" width="40" height="16" rx="2" fill="currentColor"/><path d="M8,32 l0,5 M14,32 l0,5 M20,32 l0,5 M26,32 l0,5 M32,32 l0,5 M38,32 l0,5" stroke="currentColor" stroke-width="2"/>',
+ exp:'<rect x="6" y="8" width="36" height="30" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M10,32 L18,24 L24,28 L36,14" fill="none" stroke="currentColor" stroke-width="3"/>',
+ sto:'<rect x="6" y="30" width="36" height="10" fill="currentColor"/><rect x="12" y="19" width="24" height="10" fill="currentColor" opacity=".75"/><rect x="18" y="8" width="12" height="10" fill="currentColor" opacity=".5"/>',
+ so:'<rect x="6" y="6" width="36" height="8" rx="2" fill="currentColor" opacity=".45"/><rect x="6" y="18" width="36" height="10" rx="2" fill="currentColor"/><rect x="6" y="32" width="36" height="8" rx="2" fill="currentColor" opacity=".45"/>',
+ cut:'<circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24,24 Q30,10 38,16 M24,24 Q36,32 30,40 M24,24 Q10,30 10,20" stroke="currentColor" stroke-width="3" fill="none"/>',
+ evo:'<circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24,12 L24,24 L32,28" stroke="currentColor" stroke-width="3" fill="none"/>',
+ fin:'<path d="M8,26 L20,36 L40,12" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>',
+ greu:'<path d="M24,4 L29,18 L44,18 L32,27 L37,42 L24,33 L11,42 L16,27 L4,18 L19,18Z" fill="currentColor"/>'};
+const ZILE={1:['Ziua 1 · Apeși W','Firul roșu și perifericele.'],2:['Ziua 2 · De ce face lag?','RAM, stocare și experimentul pe laptop.'],3:['Ziua 3 · Cine conduce tot?','Sistemul de operare, piesele, istoria și verificarea finală.']};
 
-/* ---------- Stare ---------- */
-var cur={part:0, step:0}, done=[false,false];
-function load(){ try{ var s=JSON.parse(localStorage.getItem("tic-lectie")||"{}"); if(s.done) done=s.done; if(typeof s.part==="number") cur.part=s.part; }catch(e){} }
-function save(){ try{ localStorage.setItem("tic-lectie", JSON.stringify({done:done, part:cur.part})); }catch(e){} }
-function $(id){ return document.getElementById(id); }
-function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
-function shuffle(a,seed){ a=a.slice(); var x=seed||7; for(var i=a.length-1;i>0;i--){ x=(x*1103515245+12345)%2147483648; var j=Math.floor(x/65536)%(i+1); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+/* ---------- stare ---------- */
+const KEY='tic-laptop-v1';
+let st={done:{},pos:{},qi:{},seen:{},lab:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)st=Object.assign(st,s);}catch(e){}
+if(!st.lab)st.lab={};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
+let cur=null,step=0,rev=0,qs=null,lastMiss=false,ret=null,ov=false,endView=false;
+const app=document.getElementById('app');
+const shuf=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;};
+const norm=s=>String(s).trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[\s.]+/g,' ').trim();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>{if(v==null)return NaN;const m=String(v).replace(',','.').match(/-?\d+(\.\d+)?/);return m?parseFloat(m[0]):NaN;};
+const fmt=x=>(Math.round(x*10)/10).toString().replace('.',',');
+const status=d=>st.done[d.id]?'<span class="chip d">gata ✓</span>':(st.pos[d.id]?'<span class="chip w">în lucru</span>':'<span class="chip">de deschis</span>');
 
-function openPart(p){ cur.part=p; cur.step=0; save(); render(); window.scrollTo(0,0); return false; }
-function next(){ var P=PARTS[cur.part]; if(cur.step<P.steps.length-1){ cur.step++; if(P.steps[cur.step].kind==="end"){ done[cur.part]=true; save(); } render(); window.scrollTo(0,0); } return false; }
-function back(){ if(cur.step>0){ cur.step--; render(); window.scrollTo(0,0); } return false; }
-
-function render(){
-  var P=PARTS[cur.part], S=P.steps[cur.step];
-  [0,1].forEach(function(i){ $("t"+i).setAttribute("aria-selected", i===cur.part?"true":"false"); if(done[i]) $("d"+i).textContent="✓ parcursă"; });
-  $("dots").innerHTML=P.steps.map(function(_,i){ return "<span class='dot "+(i===cur.step?"on":(i<cur.step?"past":""))+"'></span>"; }).join("");
-  var h="<div class='card'>";
-  if(S.kind==="card") h+=S.html+nav(true);
-  else if(S.kind==="end") h+="<div class='end'>"+S.html+"</div>"+(cur.part===0?"<div class='row'><button class='btn' onclick='return openPart(1)'>Partea 2, dacă ai chef azi</button></div>":"");
-  else if(S.kind==="quiz") h+=quizHTML(S);
-  else if(S.kind==="sort") h+=sortHTML(S);
-  else if(S.kind==="order") h+=orderHTML(S);
-  h+="</div>";
-  $("stage").innerHTML=h;
+function home(){
+  const day=z=>{const ds=D.filter(d=>d.zi===z);const n=ds.filter(d=>st.done[d.id]&&!d.greu).length,t=ds.filter(d=>!d.greu).length;
+   return `<div><div class="dayh"><h2 style="margin:0">${ZILE[z][0]}</h2><span>${ZILE[z][1]} ${n} din ${t} gata.</span></div>${ds.map(d=>`<button class="folder" style="--c:var(--${d.c})" data-a="open" data-id="${d.id}"><svg class="sym" viewBox="0 0 48 48">${SYM[d.id]}</svg><span><b>${d.nume}</b><small>${d.sub}</small>${status(d)}</span></button>`).join('')}</div>`;};
+  app.innerHTML=`<header class="band hero"><div class="heroin"><div><a class="hubl" href="./">← înapoi în hub</a><h1>Ce se întâmplă în laptop când joci Roblox?</h1><p>Urmărești drumul unei singure apăsări de tastă prin laptop. Fiecare piesă din lecțiile de TIC are un loc pe drumul ăsta.</p><p>O zi pe rând, câteva minute pe zi. Ziua 2 se face pe laptop. Progresul se păstrează pe acest dispozitiv.</p></div><div class="heropic">${PIC.game}</div></div></header>
+  <section class="band"><div class="days">${day(1)}${day(2)}${day(3)}</div></section>`;
 }
-function nav(enabled){ return "<div class='row'>"+(cur.step>0?"<button class='btn sec' onclick='return back()'>Înapoi</button>":"")+"<button class='btn' id='nx' onclick='return next()' "+(enabled?"":"disabled")+">Mai departe</button></div>"; }
-function unlock(){ var b=$("nx"); if(b) b.disabled=false; }
 
-/* ---------- Întrebări ---------- */
-var qstate={};
-function quizHTML(S){
-  qstate={left:S.qs.length};
-  var h="<h2>"+esc(S.title)+"</h2>";
-  S.qs.forEach(function(q,i){
-    h+="<p class='qn'>"+esc(q.q)+"</p>";
-    if(q.num){ h+="<div class='row' style='align-items:center'><input class='num' id='n"+i+"' inputmode='numeric' autocomplete='off'><button class='btn' style='width:auto' onclick='return checkNum("+i+")'>Verific</button></div>"; }
-    else { var ord=shuffle(q.o.map(function(_,k){return k;}), cur.part*31+cur.step*7+i*13+5);
-      ord.forEach(function(k){ h+="<button class='opt' id='o"+i+"_"+k+"' onclick='return pick("+i+","+k+")'>"+esc(q.o[k])+"</button>"; }); }
-    h+="<div id='f"+i+"'></div>";
-  });
-  return h+nav(false);
+function labRows(s){return `<div class="lab">${s.rows.map(([k,l])=>`<label class="labr"><span>${l}${s.free?'':'<small>RAM în uz, în GB</small>'}</span><input data-lab="${k}" ${s.free?'type="text" placeholder="ex. 24 KB"':'inputmode="decimal" placeholder="GB"'} value="${esc(st.lab[k]||'')}"></label>`).join('')}${s.cpu?`<label class="labr"><span>În Roblox, uită-te și la CPU: cât scrie?<small>procesorul, în %</small></span><input data-lab="cpu" inputmode="decimal" placeholder="%" value="${esc(st.lab.cpu||'')}"></label>`:''}</div>`;}
+function labRes(){
+  const L=st.lab,v=k=>num(L[k]);const rows=[['t0','1 tab'],['t5','5 taburi'],['t10','10 taburi'],['tc','taburile închise'],['rb','Roblox pornit']].filter(r=>!isNaN(v(r[0])));
+  if(rows.length<2)return `<p>Aici apar cifrele tale după ce faci măsurătorile din pasul de dinainte.</p><p>Dacă acum nu ești la laptop, poți merge mai departe și revii mai târziu. Un exemplu de cum arată de obicei: 1 tab ≈ 5,2 GB, 10 taburi ≈ 6,4 GB, după închidere ≈ 5,3 GB.</p>`;
+  const mx=Math.max(...rows.map(r=>v(r[0])));
+  let h=`<div class="res">${rows.map(r=>`<div><div class="resr"><span>${r[1]}</span><b class="mono">${fmt(v(r[0]))} GB</b></div><div class="bar" style="width:${Math.max(6,v(r[0])/mx*100)}%"></div></div>`).join('')}</div>`;
+  const s=[];
+  if(!isNaN(v('t0'))&&!isNaN(v('t10'))){const d=v('t10')-v('t0');s.push(d>0?`De la 1 la 10 taburi, RAM-ul folosit a crescut cu <b>${fmt(d)} GB</b>. Fiecare tab are nevoie de locul lui pe banca de lucru.`:'La tine RAM-ul aproape nu s-a mișcat la taburi. Se întâmplă când taburile sunt pagini simple sau când browserul le „adoarme”.');}
+  if(!isNaN(v('t10'))&&!isNaN(v('tc'))){const d=v('t10')-v('tc');s.push(d>0?`Când ai închis taburile, au revenit <b>${fmt(d)} GB</b>. Sistemul de operare a eliberat memoria: RAM-ul ține doar ce e deschis acum.`:'După închidere cifra n-a scăzut încă. Uneori memoria se eliberează după câteva secunde: poți verifica din nou.');}
+  if(!isNaN(v('rb'))&&!isNaN(v('tc'))){const d=v('rb')-v('tc');if(d>0)s.push(`Roblox a ocupat cam <b>${fmt(d)} GB</b> în plus: harta, jucătorii și obiectele sunt toate pe banca de lucru.`);}
+  if(!isNaN(num(L.cpu)))s.push(`În joc, procesorul lucra la <b>${fmt(num(L.cpu))}%</b>. Când se apropie de 100%, apare lagul.`);
+  return h+s.map(x=>`<p>${x}</p>`).join('');
 }
-function curQ(i){ return PARTS[cur.part].steps[cur.step].qs[i]; }
-function settle(i,ok){ var q=curQ(i); var f=$("f"+i);
-  if(ok){ f.className="fb ok"; f.textContent="Da. "+q.r; if(!qstate["d"+i]){ qstate["d"+i]=1; qstate.left--; if(qstate.left===0) unlock(); } }
-  else { f.className="fb ny"; f.textContent="Încă nu. "+q.r+" Mai încearcă."; } }
-function pick(i,k){ if(qstate["d"+i]) return false; var q=curQ(i); var b=$("o"+i+"_"+k); var ok=(k===q.c); b.classList.add(ok?"ok":"ny"); settle(i,ok); return false; }
-function checkNum(i){ if(qstate["d"+i]) return false; var q=curQ(i); var v=($("n"+i).value||"").replace(/[\s.]/g,""); settle(i, v===q.num); return false; }
+function cmpRes(){const L=st.lab;if(!L.doc&&!L.rbx)return '';return `<div class="rule">Cifrele tale: document <b class="mono">${esc(L.doc||'—')}</b> · Roblox <b class="mono">${esc(L.rbx||'—')}</b> · liber pe disc <b class="mono">${esc(L.free||'—')}</b></div>`;}
 
-/* ---------- Sortare ---------- */
-var sorts={};
-function sortHTML(S){
-  sorts={sel:null, place:{}};
-  var items=shuffle(S.items.map(function(x){return x[0];}), cur.part*17+cur.step*3+11);
-  var h="<h2>"+esc(S.title)+"</h2><p class='muted'>"+esc(S.hint)+"</p><div class='chips' id='pool'>";
-  items.forEach(function(n,i){ h+="<button class='chip' id='c"+i+"' data-n='"+esc(n)+"' onclick='return selChip("+i+",event)'>"+esc(n)+"</button>"; });
-  h+="</div><div class='cols'>";
-  S.cols.forEach(function(c,j){ h+="<div class='col' onclick='return dropTo("+j+")'><h3>"+esc(c)+"</h3><div class='chips' id='col"+j+"'></div></div>"; });
-  h+="</div><div class='row'><button class='btn' onclick='return checkSort()'>Verific</button></div><div id='sf'></div>";
-  return h+nav(false);
+function body(d,s){
+  if(s.t==='slide') return `<h2>${s.h}</h2>${s.pic?`<div class="pic">${s.pic}</div>`:''}${s.p.map(x=>`<p>${x}</p>`).join('')}${s.dyn==='cmp'?cmpRes():''}${s.rule?`<div class="rule">${s.rule}</div>`:''}`;
+  if(s.t==='mind'){const n=st.seen[d.id+step]?s.br.length:rev;return `<h2>Harta mentală</h2><p>Atinge „Următoarea ramură” până se umple harta.</p><div class="mm"><div class="mmc">${s.c}</div><div class="mmg">${s.br.map((b,i)=>i<n?`<div class="br"><b>${b[0]}</b>${b[1]}</div>`:`<div class="br hid"><b>${b[0]}</b>…</div>`).join('')}</div></div>${n<s.br.length?`<div class="row"><button class="btn q" data-a="rev">Următoarea ramură</button></div>`:''}`;}
+  if(s.t==='chain'){const n=st.seen[d.id+step]?s.items.length:Math.max(rev,1);return `<h2>${s.h}</h2><p>${s.p}</p><div class="chain">${s.items.slice(0,n).map((it,i)=>`${i?'<div class="link"></div>':''}<div class="ch" style="--e:var(--${it[2]})"><span>${i+1}</span><div><b>${it[0]}</b><small>${it[1]}</small></div></div>`).join('')}</div>${n<s.items.length?`<button class="btn q" data-a="rev">Următorul pas</button>`:`<div class="thread">${s.end}</div>`}`;}
+  if(s.t==='tl') return `<h2>${s.h}</h2><div class="tl">${s.ev.map(e=>`<div class="ev ${e[2]?'now':''}"><b>${e[0]}</b><br>${e[1]}</div>`).join('')}</div><p class="note">La fiecare pas, piesele devin mai mici și mai rapide.</p>`;
+  if(s.t==='lab') return `<h2>${s.h}</h2><p>${s.p}</p>${labRows(s)}`;
+  if(s.t==='labres') return `<h2>${s.h}</h2>${labRes()}`;
+  if(s.t==='quiz') return quiz(d,s);
+  return '';
 }
-function selChip(i,ev){ var c=$("c"+i); if(c.classList.contains("ok")) return false;
-  if(sorts.sel!==null){ var o=$("c"+sorts.sel); if(o) o.classList.remove("sel"); }
-  sorts.sel=(sorts.sel===i)?null:i; if(sorts.sel!==null) c.classList.add("sel");
-  if(ev&&ev.stopPropagation) ev.stopPropagation(); return false; }
-function dropTo(j){ if(sorts.sel===null) return false; var c=$("c"+sorts.sel); c.classList.remove("sel","ny"); $("col"+j).appendChild(c); sorts.place[c.getAttribute("data-n")]=j; sorts.sel=null; return false; }
-function checkSort(){
-  var S=PARTS[cur.part].steps[cur.step], want={}, left=0, notes=[];
-  S.items.forEach(function(x){ want[x[0]]=x[1]; });
-  S.items.forEach(function(x,idx){ var n=x[0]; var el=document.querySelector(".chip[data-n='"+n.replace(/'/g,"\\'")+"']");
-    if(!(n in sorts.place)){ left++; return; }
-    if(sorts.place[n]===want[n]){ el.classList.add("ok"); el.classList.remove("ny"); }
-    else { el.classList.add("ny"); notes.push(S.r[n]); } });
-  var f=$("sf");
-  if(left){ f.className="fb ny"; f.textContent="Mai sunt "+left+" de așezat."; return false; }
-  if(notes.length){ f.className="fb ny"; f.innerHTML="Încă nu, la cele portocalii. "+notes.map(esc).join(" ")+" Mută-le și verifică din nou."; return false; }
-  f.className="fb ok"; f.textContent="Toate la locul lor."; unlock(); return false; }
 
-/* ---------- Ordonare ---------- */
-var ord={};
-function orderHTML(S){
-  ord={seq:[]};
-  var items=shuffle(S.items.map(function(_,k){return k;}), cur.part*23+cur.step*5+3);
-  var h="<h2>"+esc(S.title)+"</h2><p class='muted'>"+esc(S.hint)+"</p><div class='chips'>";
-  items.forEach(function(k){ h+="<button class='chip' id='r"+k+"' onclick='return addSeq("+k+")'>"+esc(S.items[k])+"</button>"; });
-  h+="</div><div class='seq' id='seq'></div><div class='row'><button class='btn sec' onclick='return resetSeq()'>De la capăt</button><button class='btn' onclick='return checkSeq()'>Verific</button></div><div id='of'></div>";
-  return h+nav(false);
+function initQ(d,q,key){
+  qs={key,miss:false,done:false,wrong:false,tried:[],order:q.o?shuf(q.o.map((_,i)=>i)):null};
+  if(q.k==='mt'){qs.right=shuf(q.pairs.map((_,i)=>i));qs.locked=[];qs.sel=null;}
+  if(q.k==='ord'){qs.pool=shuf(q.items.map((_,i)=>i));qs.seq=[];}
+  if(q.k==='lb'){qs.pick=q.rows.map(()=>null);qs.bad=[];qs.rowOrder=shuf(q.rows.map((_,i)=>i));}
 }
-function addSeq(k){ if(ord.seq.indexOf(k)>=0) return false; ord.seq.push(k); $("r"+k).disabled=true; $("r"+k).style.opacity=".4"; drawSeq(); return false; }
-function drawSeq(){ var S=PARTS[cur.part].steps[cur.step]; $("seq").innerHTML=ord.seq.map(function(k,i){ return "<div>"+(i+1)+". "+esc(S.items[k])+"</div>"; }).join(""); }
-function resetSeq(){ ord.seq.forEach(function(k){ $("r"+k).disabled=false; $("r"+k).style.opacity=""; }); ord.seq=[]; drawSeq(); $("of").className=""; $("of").textContent=""; return false; }
-function checkSeq(){ var S=PARTS[cur.part].steps[cur.step], f=$("of");
-  if(ord.seq.length<S.items.length){ f.className="fb ny"; f.textContent="Mai ai de ales "+(S.items.length-ord.seq.length)+"."; return false; }
-  var ok=ord.seq.every(function(k,i){ return k===i; });
-  if(ok){ f.className="fb ok"; f.textContent="Da. "+S.r; unlock(); }
-  else { var bun=0; ord.seq.forEach(function(k,i){ if(k===i) bun++; }); f.className="fb ny"; f.textContent="Încă nu: "+bun+" din "+S.items.length+" sunt la locul lor. "+S.r+" Apasă „De la capăt”."; }
-  return false; }
+function quiz(d,s){
+  const qi=st.qi[d.id]||0,q=s.qs[qi],key=d.id+':'+qi;
+  if(!qs||qs.key!==key)initQ(d,q,key);
+  let h=`<div class="qn">Întrebarea ${qi+1} din ${s.qs.length}${d.greu?' · provocare, nu se numără':''}</div><div class="qq">${q.q}</div>`;
+  const opts=(list,okIdx)=>`<div class="opts">${qs.order.map(i=>{const ok=qs.done&&i===okIdx,no=qs.tried.includes(i);return `<button class="opt ${ok?'ok':''} ${no?'no':''}" data-a="opt" data-i="${i}" ${qs.done||no?'disabled':''}>${list[i]}${no?'<span class="tag">Încă nu</span>':''}${ok?'<span class="tag">✓</span>':''}</button>`;}).join('')}</div>`;
+  if(q.k==='ch')h+=opts(q.o,0);
+  if(q.k==='sp')h+=`<input class="tx" id="sp" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(qs.val||'')}" ${qs.done?'disabled':''}><div class="row">${qs.done?'':'<button class="btn p" data-a="spchk">Verifică</button>'}</div>`;
+  if(q.k==='mt')h+=`<p class="note" style="margin-top:0">Atinge o piesă în stânga, apoi rolul ei în dreapta.</p><div class="mg"><div class="opts">${q.pairs.map((p,i)=>`<button class="opt ${qs.locked.includes(i)?'ok':''} ${qs.sel===i?'sel':''}" data-a="ml" data-i="${i}" ${qs.locked.includes(i)?'disabled':''}>${p[0]}</button>`).join('')}</div><div class="opts">${qs.right.map(i=>`<button class="opt ${qs.locked.includes(i)?'ok':''}" data-a="mr" data-i="${i}" ${qs.locked.includes(i)?'disabled':''}>${q.pairs[i][1]}${qs.bad===i?'<span class="tag">Încă nu</span>':''}</button>`).join('')}</div></div>`;
+  if(q.k==='ord')h+=`<div class="seq">${qs.seq.map((i,n)=>`<div>${n+1}. ${q.items[i]}</div>`).join('')}</div><div class="opts">${qs.pool.filter(i=>!qs.seq.includes(i)).map(i=>`<button class="opt" data-a="ord" data-i="${i}">${q.items[i]}</button>`).join('')}</div>${qs.wrong?'<div class="row"><button class="btn" data-a="ordreset">Reia ordinea</button></div>':''}`;
+  if(q.k==='op')h+=`<textarea id="op" ${qs.done?'disabled':''} placeholder="Scrie aici…">${esc(qs.val||'')}</textarea><div class="row">${qs.done?'':'<button class="btn p" data-a="opdone">Gata</button>'}</div>${qs.done?`<div class="fb y"><b>Un model de răspuns:</b><br>${q.model}<br><br>${q.check}</div>`:''}`;
+  if(q.k==='lb')h+=`${qs.rowOrder.map(r=>{const bad=qs.bad.includes(r),okr=qs.done||(qs.checked&&!bad);return `<div class="lbr"><b>${q.rows[r][0]}</b><div class="pills">${q.opts.map((o,k)=>`<button class="pill ${qs.pick[r]===k?(okr?'okp':'on'):''} ${bad&&qs.pick[r]===k?'no':''}" data-a="lb" data-r="${r}" data-k="${k}" ${qs.done?'disabled':''}>${o}${bad&&qs.pick[r]===k?' · încă nu':''}</button>`).join('')}</div></div>`;}).join('')}${qs.done?'':`<div class="row"><button class="btn p" data-a="lbchk" ${qs.pick.includes(null)?'disabled':''}>Verifică</button></div>`}`;
+  if(qs.wrong&&!qs.done&&q.k!=='op')h+=`<div class="fb"><b>Încă nu.</b> ${q.exp}${q.k==='sp'?'<br>'+q.hint:''}<br><button class="btn q" data-a="back">Arată-mi din nou partea asta</button></div>`;
+  if(qs.done&&q.k!=='op')h+=`<div class="fb y"><b>Da.</b> ${q.exp}</div>`;
+  if(qs.done)h+=`<div class="nav"><span></span><button class="btn p" data-a="qnext">${qi+1<s.qs.length?'Mai departe':'Gata'}</button></div>`;
+  return h;
+}
 
-load(); render();
+function view(){
+  if(!cur){home();return;}
+  const d=BY[cur],c=`--c:var(--${d.c})`;
+  if(endView){
+    const nx=D[D.indexOf(d)+1];
+    const msg=d.id==='fin'?'Ai urmărit tot drumul, de la tasta W la ecran. Ultimul pas e pe hârtie: fără să te uiți, desenează drumul în patru căsuțe și scrie sub fiecare o piesă care lucrează acolo.':d.greu?'Sunt întrebări de nivel mai mare, deci contează doar că le-ai gândit.':'Gata cu partea asta. Mâine o mai treci o dată prin minte, ca să rămână.';
+    app.innerHTML=`<div class="view" style="${c}"><div class="card end"><svg viewBox="0 0 48 48" style="color:var(--${d.c})">${SYM[d.id]}</svg><h2>${d.id==='fin'?'Drumul e complet.':'Gata.'}</h2><p>${msg}</p><div class="row" style="justify-content:center"><button class="btn" data-a="again">Mai arată-mi o dată</button><button class="btn" data-a="home">Înapoi la început</button>${nx&&nx.zi===d.zi?`<button class="btn p" data-a="open" data-id="${nx.id}">Mai departe: ${nx.nume}</button>`:''}</div></div></div>`;return;}
+  const s=d.steps[step],last=step===d.steps.length-1;
+  const full=(s.t==='mind'&&(st.seen[d.id+step]||rev>=s.br.length))||(s.t==='chain'&&(st.seen[d.id+step]||rev>=s.items.length));
+  const canNext=!last&&s.t!=='quiz'&&(!['mind','chain'].includes(s.t)||full);
+  app.innerHTML=`<div class="view" style="${c}">
+  <div class="top"><button class="btn" data-a="home">← Început</button><span class="tt">${d.nume}</span>${d.steps.length>1?'<button class="btn q" data-a="again">Mai arată-mi o dată</button>':''}</div>
+  ${d.steps.length>1?`<ol class="dots">${d.steps.map((x,i)=>`<li><button class="${i===step?'on':''} ${i<step?'seen':''}" data-a="go" data-i="${i}">${KIND[x.t]}</button></li>`).join('')}</ol>`:''}
+  <div class="card"><div class="kind">${KIND[s.t]}</div>${body(d,s)}
+  ${s.t!=='quiz'?`<div class="nav"><button class="btn" data-a="prev" ${step===0?'disabled':''}>Înapoi</button><button class="btn p" data-a="next" ${canNext?'':'disabled'}>Mai departe</button></div>`:''}</div></div>
+  ${ret&&!(ret.d===cur&&ret.s===step)?'<button class="btn p ret" data-a="ret">↩ Înapoi la întrebare</button>':''}
+  ${ov?`<div class="ov"><div class="ovb"><h3>Două întrebări la rând n-au ieșit încă</h3><p style="margin-top:10px">Poți continua sau te poți opri aici. Tot ce ai făcut rămâne salvat.</p><div class="row"><button class="btn p" data-a="stay">Continui</button><button class="btn" data-a="stop">Ajunge pe azi</button></div></div></div>`:''}`;
+}
+function go(id,s){cur=id;step=s;rev=0;endView=false;if(id){st.pos[id]=s;save();}view();if(window.scrollTo)window.scrollTo(0,0);}
+function markSeen(){const d=BY[cur],s=d.steps[step];if(s&&['mind','chain'].includes(s.t)){st.seen[cur+step]=1;save();}}
+function miss(){if(qs.miss)return;qs.miss=true;const d=BY[cur];if(d.greu)return;if(lastMiss){ov=true;}}
+
+function onClick(e){
+  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+  const d=cur?BY[cur]:null,s=d?d.steps[step]:null,q=s&&s.t==='quiz'?s.qs[st.qi[cur]||0]:null,I=+b.dataset.i;
+  if(a==='home'){ret=null;go(null,0);return;}
+  if(a==='open'){const id=b.dataset.id;ret=null;go(id,st.done[id]?0:(st.pos[id]||0));return;}
+  if(a==='again'){st.qi[cur]=0;qs=null;go(cur,0);return;}
+  if(a==='go'){markSeen();go(cur,I);return;}
+  if(a==='prev'){go(cur,step-1);return;}
+  if(a==='next'){markSeen();go(cur,step+1);return;}
+  if(a==='rev'){rev=Math.max(rev,s.t==='chain'?1:0)+1;view();return;}
+  if(a==='back'){ret={d:cur,s:step};const t=q.back;if(Array.isArray(t))go(t[0],t[1]);else go(cur,t);return;}
+  if(a==='ret'){const r=ret;ret=null;go(r.d,r.s);return;}
+  if(a==='stay'){ov=false;lastMiss=false;view();return;}
+  if(a==='stop'){ov=false;lastMiss=false;save();go(null,0);return;}
+  if(!q)return;
+  const done=()=>{qs.done=true;qs.wrong=false;if(!d.greu)lastMiss=qs.miss;view();};
+  const wrong=()=>{qs.wrong=true;miss();view();};
+  if(a==='opt'){if(I===0)done();else{qs.tried.push(I);wrong();}return;}
+  if(a==='spchk'){const v=document.getElementById('sp').value;qs.val=v;const ans=[].concat(q.ans);if(ans.some(x=>norm(x)===norm(v)||norm(x).replace(/ /g,'')===norm(v).replace(/ /g,'')))done();else wrong();return;}
+  if(a==='ml'){qs.sel=I;qs.bad=null;view();return;}
+  if(a==='mr'){if(qs.sel===null)return;if(I===qs.sel){qs.locked.push(I);qs.sel=null;qs.bad=null;qs.wrong=false;if(qs.locked.length===q.pairs.length)done();else view();}else{qs.bad=I;wrong();}return;}
+  if(a==='ord'){qs.seq.push(I);if(qs.seq.length===q.items.length){if(qs.seq.every((x,n)=>x===n))done();else wrong();}else view();return;}
+  if(a==='ordreset'){qs.seq=[];qs.wrong=false;view();return;}
+  if(a==='opdone'){qs.val=document.getElementById('op').value;qs.done=true;view();return;}
+  if(a==='lb'){const r=+b.dataset.r;qs.pick[r]=+b.dataset.k;qs.bad=qs.bad.filter(x=>x!==r);view();return;}
+  if(a==='lbchk'){qs.checked=true;qs.bad=q.rows.map((row,r)=>qs.pick[r]===row[1]?-1:r).filter(r=>r>=0);if(!qs.bad.length)done();else wrong();return;}
+  if(a==='qnext'){const qi=(st.qi[cur]||0)+1;qs=null;if(qi<s.qs.length){st.qi[cur]=qi;save();view();if(window.scrollTo)window.scrollTo(0,0);}else{st.qi[cur]=0;st.done[cur]=true;st.pos[cur]=0;save();endView=true;view();if(window.scrollTo)window.scrollTo(0,0);}return;}
+}
+function onInput(e){const t=e.target;if(qs&&(t.id==='sp'||t.id==='op'))qs.val=t.value;if(t.dataset&&t.dataset.lab){st.lab[t.dataset.lab]=t.value;save();}}
+document.addEventListener('click',onClick);
+document.addEventListener('input',onInput);
+view();
+if(typeof window!=='undefined')window.__tic={D,BY,st:()=>st,go,view,onClick,body,labRes,get qs(){return qs;}};
+}
 </script>
 </body>
 </html>
