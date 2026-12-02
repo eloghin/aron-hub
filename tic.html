@@ -127,6 +127,11 @@ textarea{min-height:110px}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:16px;z-index:5}
 .ovb{background:var(--bg);border-radius:16px;padding:22px;max-width:440px}
 .ret{position:fixed;right:16px;bottom:16px;z-index:4;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.bd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:560px){.bd{grid-template-columns:minmax(0,1fr)}}
+.pan{border:2.5px solid var(--ink);border-radius:10px;overflow:hidden;background:var(--bg);animation:pop .35s ease-out}
+.pan .pn{font:700 13px Inter;color:#fff;background:var(--e);padding:4px 10px}
+.pan .cap{font-size:18px;line-height:1.35;padding:10px 12px 12px}
 .end{text-align:center;padding:20px 0}
 .end svg{max-width:120px;margin:0 auto 12px}
 .end p{margin-left:auto;margin-right:auto}
@@ -234,113 +239,75 @@ const PIC={
   ${[['placa de bază',137,140],['ventilator',310,132],['RAM',202,36],['SSD',89,124]].map(([t,x,y])=>`<text x="${x}" y="${y}" text-anchor="middle" style="font:700 13px Inter;fill:#fff">${t}</text>`).join('')}</svg>`
 };
 
+/* ---------- banda desenată ---------- */
+const FR=(inner)=>`<svg viewBox="0 0 200 120" aria-hidden="true"><rect width="200" height="120" fill="var(--card)"/>${inner}</svg>`;
+const BOARD=`<rect x="10" y="14" width="180" height="92" rx="6" fill="var(--pcb)"/>${[34,52,70,88].map(y=>`<path d="M16,${y} L184,${y}" stroke="#d9b13a" stroke-width="1.2" opacity=".6"/>`).join('')}`;
+const BD_W=[
+ [FR(`${['Q','W','E'].map((k,i)=>`<rect x="${30+i*50}" y="44" width="40" height="36" rx="6" fill="${k==='W'?'var(--red)':'var(--bg)'}" stroke="var(--dev)" stroke-width="2"/><text x="${50+i*50}" y="69" text-anchor="middle" style="font:700 18px Inter;fill:${k==='W'?'#fff':'var(--ink)'}">${k}</text>`).join('')}<path d="M100,10 L100,36" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/><path d="M92,30 L100,40 L108,30" fill="none" stroke="var(--ink)" stroke-width="3"/>`),'Apeși <b>W</b>. Tastatura trimite un semnal.','in','Introducere'],
+ [FR(`${BOARD}<circle cx="40" cy="52" r="7" fill="var(--red)"/><circle cx="90" cy="52" r="5" fill="var(--red)" opacity=".6"/><circle cx="130" cy="52" r="4" fill="var(--red)" opacity=".35"/>${ARR(140,52,180,52,'var(--red)',3)}`),'Semnalul merge pe <b>placa de bază</b>.','proc','pe drum'],
+ [FR(`${CHIP(72,30,56,'var(--proc)','CPU')}<rect x="136" y="14" width="56" height="30" rx="8" fill="var(--bg)" stroke="var(--proc)" stroke-width="2"/><text x="164" y="34" text-anchor="middle" style="font:700 14px Inter;fill:var(--proc)">+1 pas</text>`),'<b>Procesorul</b> calculează unde ajunge personajul.','proc','Procesare'],
+ [FR(`${RAMS(22,40,156)}${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${27+i*18}" y="45" width="12" height="11" fill="${['#6db25a','#9c7a52','#8d8d95','#f2c14e'][i%4]}"/>`).join('')}<text x="100" y="98" text-anchor="middle" style="font:600 13px Inter;fill:var(--mut)">harta, jucătorii, obiectele</text>`),'Lumea jocului stă în <b>RAM</b>, cât timp joci.','mem','Memorie'],
+ [FR(`${MON(40,14,120,80)}<g transform="translate(0,0)">${BLOCKS(46,20,108,68)}</g>${ARR(108,60,130,60,'var(--red)',2.5)}`),'<b>Ecranul</b> îți arată pasul.','out','Ieșire'],
+ [FR(`<circle cx="100" cy="58" r="40" fill="var(--bg)" stroke="var(--ink)" stroke-width="4"/><path d="M100,58 L100,28" stroke="var(--red)" stroke-width="4" stroke-linecap="round"/><path d="M100,58 L118,64" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>`),'Totul durează <b>mai puțin de o clipire</b>.','red','']
+];
+
 /* ---------- conținut ---------- */
 const D=[
-{id:'fir',zi:1,c:'red',nume:'Firul roșu',sub:'Drumul unei apăsări de tastă',steps:[
- {t:'slide',h:'Apeși W.',pic:PIC.game,p:['Ești în Roblox și apeși tasta <kbd>W</kbd>. Personajul face un pas înainte. Pare că se întâmplă pe loc.','De fapt, în mai puțin de o zecime de secundă, semnalul tău face un drum prin tot laptopul. Lecția asta urmărește drumul acesta. Tot ce înveți la TIC are un loc pe el.']},
- {t:'chain',h:'Firul roșu',p:'Atinge „Următorul pas”. Fiecare pas îl face posibil pe următorul.',items:[['Apeși W','tastatura trimite un semnal','in'],['Semnalul intră în laptop','merge pe placa de bază, pe trasee numite magistrale','proc'],['Procesorul (CPU) calculează','unde ajunge personajul și ce vede acum','proc'],['Memoria RAM ține lumea jocului','harta, ceilalți jucători, obiectele din jur','mem'],['Placa video desenează imaginea nouă','de zeci de ori pe secundă','proc'],['Ecranul și căștile îți arată rezultatul','vezi pasul, auzi pașii','out']],end:'Firul roșu: <b>Introducere → Procesare → Stocare/Memorie → Ieșire</b>. Îl vei regăsi la fiecare piesă din lecție.'},
- {t:'slide',h:'Patru etape, mereu aceleași',pic:PIC.flow,p:['Orice faci pe calculator trece prin aceleași patru etape. Așa le numește și profesorul tău la TIC:','<b>1. Introducere</b>: dai date sau comenzi (tastezi, dai clic, vorbești).<br><b>2. Procesare</b>: procesorul (CPU) face calculele.<br><b>3. Stocare/Memorie</b>: datele stau în RAM cât lucrezi și pe SSD ca să rămână.<br><b>4. Ieșire</b>: vezi sau auzi rezultatul.'],rule:'Când nu știi unde pui o piesă, întreabă-te: <b>în ce etapă a drumului lucrează?</b>'},
- {t:'slide',h:'Același drum, la teme',pic:PIC.flow,p:['Scrii tema într-un document și apeși <kbd>A</kbd>: tastatura (introducere) → procesorul (procesare) → litera stă în RAM (memorie) → apare pe ecran (ieșire).','Apoi apeși <kbd>Ctrl</kbd> + <kbd>S</kbd>. Acum documentul se copiază pe SSD. Abia acum e păstrat și după ce închizi laptopul.']},
+{id:'fir',zi:1,c:'red',nume:'Drumul tastei W',sub:'O bandă desenată în 6 cadre',steps:[
+ {t:'bd',h:'Ce se întâmplă când apeși W?',panels:BD_W},
+ {t:'slide',h:'Patru cuvinte',pic:PIC.flow,p:['Orice faci pe calculator trece prin aceleași patru etape.'],rule:'<b>Introducere → Procesare → Memorie → Ieșire</b>'},
  {t:'quiz',qs:[
-  {k:'ord',q:'Pune etapele drumului în ordine.',items:['Introducere','Procesare','Stocare/Memorie','Ieșire'],exp:'Regula e: datele intră, sunt prelucrate, sunt ținute în memorie, apoi ies spre tine.',back:2},
-  {k:'ch',q:'Ce face procesorul (CPU)?',o:['Face calculele și coordonează calculatorul','Arată imaginea','Păstrează jocurile după ce oprești laptopul'],exp:'Regula e: procesorul lucrează în etapa de procesare. Imaginea e ieșire, păstrarea e stocare.',back:1},
-  {k:'ch',q:'În ce etapă lucrează ecranul?',o:['Ieșire','Introducere','Procesare'],exp:'Regula e: ecranul îți arată rezultatul, deci informația merge de la calculator spre tine.',back:2},
-  {k:'ch',q:'Scrii tema și apeși Ctrl + S. Unde ajunge documentul?',o:['Pe SSD, ca să rămână și după ce închizi laptopul','Doar în RAM','În procesor'],exp:'Regula e: salvarea copiază documentul pe dispozitivul de stocare.',back:3}]}
+  {k:'ord',q:'Pune drumul în ordine.',items:['Introducere','Procesare','Memorie','Ieșire'],exp:'Regula e: datele intră, sunt calculate, stau în memorie, apoi ies spre tine.',back:0},
+  {k:'ch',q:'Ce face procesorul?',o:['Face calculele','Arată imaginea','Primește apăsarea tastei'],exp:'Regula e: procesorul lucrează la Procesare.',back:0},
+  {k:'ch',q:'În ce etapă lucrează ecranul?',o:['Ieșire','Introducere','Procesare'],exp:'Regula e: ecranul îți arată rezultatul, deci e ieșire.',back:0}]}
 ]},
-{id:'per',zi:1,c:'in',nume:'Perifericele',sub:'Pe unde intră și pe unde ies datele',steps:[
- {t:'slide',h:'Ce e un periferic',pic:PIC.laptopParts,p:['Un <b>periferic</b> e un dispozitiv legat de unitatea centrală, prin cablu sau fără fir. Cuvântul vine din greacă și înseamnă „ce se află în jur”.','La laptop, multe periferice sunt lipite de el: tastatura, touchpad-ul, ecranul, boxele, camera, microfonul. Sunt tot periferice, doar că nu se văd separat.']},
- {t:'slide',h:'Săgeata arată categoria',pic:PIC.sense,p:['<b>Intrare</b>: informația merge de la tine spre calculator. Tastatură, mouse, microfon, cameră web, scanner.','<b>Ieșire</b>: informația merge de la calculator spre tine. Monitor, boxe, căști, imprimantă, videoproiector.','<b>Intrare/ieșire</b>: informația merge în ambele sensuri. Ecran tactil, imprimantă multifuncțională, stick USB.'],rule:'Întrebarea-cheie: <b>în ce sens merge informația?</b>'},
- {t:'slide',h:'Roblox pe telefon',pic:PIC.phone,p:['Pe telefon nu ai tastatură și mouse. Atingi ecranul ca să mergi și să sari. Ecranul primește comanda (intrare) și îți arată jocul (ieșire). De aceea <b>ecranul tactil</b> este periferic de intrare/ieșire.','Căștile cu microfon de la voice chat sunt de fapt două periferice într-unul: căștile sunt ieșire, microfonul e intrare.']},
- {t:'mind',c:'Perifericele',br:[['Intrare','tastatură, mouse, microfon, cameră web, scanner'],['Ieșire','monitor, boxe, căști, imprimantă, videoproiector'],['Intrare/ieșire','ecran tactil, multifuncțională, stick USB'],['Întrebarea-cheie','în ce sens merge informația?']]},
+{id:'pie',zi:1,c:'proc',nume:'Piesele din laptop',sub:'Fiecare piesă, un singur rol',steps:[
+ {t:'slide',h:'Ce e înăuntru',pic:PIC.inside,p:['Toate piesele stau pe <b>placa de bază</b>, care le leagă între ele.']},
+ {t:'mind',c:'Piesele',br:[['Procesorul (CPU)','face calculele'],['RAM','ține ce folosești acum'],['SSD / HDD','păstrează fișierele și jocurile'],['Placa de bază','leagă toate piesele'],['Sursa de alimentare','dă energie (la laptop: încărcătorul)'],['Răcirea','ventilatorul scoate căldura']]},
+ {t:'slide',h:'De ce se aude ventilatorul în Roblox?',pic:PIC.inside,p:['Procesorul lucrează din greu și se încălzește. Ventilatorul scoate căldura afară.']},
  {t:'quiz',qs:[
-  {k:'lb',q:'În ce sens merge informația? Alege pentru fiecare.',opts:['Intrare','Ieșire','Intrare/ieșire'],rows:[['tastatură',0],['monitor',1],['microfon',0],['ecran tactil',2],['boxe',1],['stick USB',2],['cameră web',0],['imprimantă multifuncțională',2]],exp:'Regula e: spre calculator = intrare, spre tine = ieșire, în ambele sensuri = intrare/ieșire.',back:1},
-  {k:'ch',q:'De ce este ecranul tactil periferic de intrare/ieșire?',o:['Primește comenzi prin atingere și îți arată imaginea','Pentru că e foarte mare','Pentru că păstrează jocurile'],exp:'Regula e: dacă un dispozitiv și primește, și trimite informație, e de intrare/ieșire.',back:2},
-  {k:'ch',q:'Vorbești cu prietenii pe căști cu microfon. Ce fel de periferic e microfonul?',o:['De intrare','De ieșire','Nu e periferic'],exp:'Regula e: microfonul duce vocea ta spre calculator, deci intrare. Căștile sunt ieșire.',back:2}]}
+  {k:'mt',q:'Potrivește piesa cu rolul ei.',pairs:[['Procesorul','face calculele'],['Placa de bază','leagă toate piesele'],['Sursa de alimentare','dă energie'],['Ventilatorul','scoate căldura']],exp:'Regula e: fiecare piesă are un singur rol principal.',back:1},
+  {k:'ch',q:'Ce piesă păstrează jocurile instalate?',o:['SSD-ul (sau hard disk-ul)','Procesorul','Ventilatorul'],exp:'Regula e: SSD-ul și HDD-ul păstrează datele.',back:1}]}
+]},
+{id:'per',zi:2,c:'in',nume:'Pe unde intră, pe unde ies',sub:'Perifericele',steps:[
+ {t:'slide',h:'Urmărește săgeata',pic:PIC.sense,p:['Spre calculator = <b>intrare</b>. Spre tine = <b>ieșire</b>. În ambele sensuri = <b>intrare/ieșire</b>.']},
+ {t:'slide',h:'Pe telefon',pic:PIC.phone,p:['Ecranul tactil primește atingerea și îți arată jocul. Deci e <b>intrare/ieșire</b>.']},
+ {t:'quiz',qs:[
+  {k:'lb',q:'Alege pentru fiecare.',opts:['Intrare','Ieșire','Intrare/ieșire'],rows:[['tastatură',0],['monitor',1],['microfon',0],['boxe',1],['ecran tactil',2],['stick USB',2]],exp:'Regula e: spre calculator = intrare, spre tine = ieșire, ambele = intrare/ieșire.',back:0},
+  {k:'ch',q:'Vorbești pe voice chat. Microfonul e…',o:['de intrare','de ieșire','nu e periferic'],exp:'Regula e: vocea ta merge spre calculator, deci intrare.',back:1}]}
 ]},
 {id:'ram',zi:2,c:'mem',nume:'Banca de lucru și dulapul',sub:'RAM și stocarea',steps:[
- {t:'slide',h:'Când pornești Roblox',pic:PIC.load,p:['Jocul stă instalat pe <b>SSD</b> (sau pe hard disk). Când îl pornești, bara de încărcare arată cum se copiază harta și obiectele în <b>memoria RAM</b>.','De ce nu lucrează direct de pe SSD? Pentru că RAM-ul e mult mai rapid. Procesorul ia date de acolo de foarte multe ori pe secundă.']},
- {t:'slide',h:'Volatilă și nevolatilă',pic:PIC.power,p:['Profesorul tău compară RAM-ul cu o <b>bancă de lucru</b>: ține ce folosești acum și se golește când oprești calculatorul. De aceea se spune că e <b>volatilă</b>.','Stocarea (SSD, HDD) e <b>dulapul</b>: păstrează datele și după oprire. E <b>nevolatilă</b>.','Dacă se ia curentul în timp ce scrii o temă nesalvată, ea dispare: era doar în RAM. Jocul instalat rămâne: e pe SSD.']},
- {t:'slide',h:'Unde e salvat progresul tău?',pic:PIC.cloud,p:['Progresul din Roblox nu stă pe laptopul tău, ci pe serverele jocului. Ajunge acolo prin internet. Asta se numește <b>stocare în cloud</b>.','De aceea poți continua pe telefon exact de unde ai rămas pe laptop.']},
- {t:'slide',h:'De ce face lag?',pic:PIC.lag,p:['<b>RAM-ul e plin.</b> Ai multe lucruri deschise și nu mai e loc pe banca de lucru. Calculatorul mută date pe SSD și înapoi, iar asta e mai lent.','<b>Procesorul e ocupat.</b> Are prea mult de calculat deodată.','<b>Internetul e lent.</b> Datele despre ceilalți jucători ajung târziu, așa că îi vezi sărind dintr-un loc în altul.']},
- {t:'mind',c:'RAM și stocare',br:[['RAM','banca de lucru: rapidă, se golește la oprire (volatilă)'],['SSD / HDD','dulapul: păstrează și după oprire (nevolatilă)'],['Cloud','pe servere, prin internet'],['Lag','RAM plin, procesor ocupat sau internet lent']]},
+ {t:'slide',h:'Banca de lucru și dulapul',pic:PIC.power,p:['<b>RAM</b> = banca de lucru: se golește când oprești laptopul.','<b>SSD</b> = dulapul: păstrează tot ce ai salvat.']},
+ {t:'slide',h:'Se ia curentul',pic:PIC.power,p:['Tema nesalvată dispare, pentru că era doar în RAM. Jocul instalat rămâne, pentru că e pe SSD.'],rule:'De aceea apeși des <kbd>Ctrl</kbd> + <kbd>S</kbd>.'},
  {t:'quiz',qs:[
-  {k:'ch',q:'Se ia curentul. Ce se pierde?',o:['Tema pe care n-ai salvat-o, pentru că era doar în RAM','Jocurile instalate','Toate fișierele de pe SSD'],exp:'Regula e: RAM-ul e volatil și se golește. Ce e pe SSD rămâne.',back:1},
-  {k:'ch',q:'De ce se copiază jocul în RAM când îl pornești?',o:['RAM-ul e mult mai rapid decât SSD-ul','Ca să ocupe mai puțin loc','Ca să rămână acolo după oprire'],exp:'Regula e: procesorul lucrează cu date din RAM, pentru că acolo le găsește repede.',back:0},
-  {k:'ch',q:'De ce poți continua jocul pe telefon de unde ai rămas pe laptop?',o:['Progresul e salvat în cloud, pe serverele jocului','Telefonul copiază RAM-ul laptopului','Progresul stă pe stick'],exp:'Regula e: ce e în cloud poți deschide de pe orice dispozitiv legat la internet.',back:2}]}
+  {k:'ch',q:'Se ia curentul. Ce se pierde?',o:['Tema pe care n-ai salvat-o','Jocurile instalate','Pozele salvate'],exp:'Regula e: RAM-ul se golește, SSD-ul păstrează.',back:1},
+  {k:'ch',q:'Care e „dulapul” laptopului?',o:['SSD-ul','RAM-ul','Procesorul'],exp:'Regula e: dulapul păstrează și după oprire: SSD sau HDD.',back:0}]}
 ]},
-{id:'exp',zi:2,c:'mem',nume:'Experimentul',sub:'Măsori RAM-ul pe laptopul tău',steps:[
- {t:'slide',h:'Deschide Task Manager',pic:PIC.tm,p:['Partea asta se face <b>pe laptop</b>. Apasă deodată <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Esc</kbd>. Se deschide <b>Task Manager</b> (Managerul de activități). Dacă vezi o fereastră mică, apasă „Mai multe detalii”.','Mergi la <b>Performanță</b>. În stânga vezi <b>CPU</b> (procesorul) și <b>Memorie</b> (RAM). Alege Memorie: la „În uz” scrie cât RAM e folosit acum.'],rule:'În Task Manager doar te uiți. Nu închide nimic de acolo.'},
- {t:'lab',h:'Măsurătorile tale',p:'Pune Task Manager lângă browser. După fiecare pas, așteaptă câteva secunde și scrie cifra de la „În uz”, în GB. Cifrele se păstrează pe acest dispozitiv.',rows:[['t0','Browserul are un singur tab: lecția asta'],['t5','Deschide încă 4 taburi (de exemplu YouTube, Classroom, Wikipedia, Google)'],['t10','Ajungi la 10 taburi'],['tc','Închide taburile în plus și rămâi doar cu lecția'],['rb','Pornește Roblox și intră într-un joc. Apoi revino aici.']],cpu:true},
+{id:'fin',zi:2,c:'red',nume:'Verificarea finală',sub:'Tot drumul, 5 întrebări',steps:[
+ {t:'quiz',qs:[
+  {k:'ord',q:'Apeși W. Pune drumul în ordine.',items:['Tastatura trimite semnalul','Procesorul calculează','RAM-ul ține lumea jocului','Ecranul arată pasul'],exp:'Regula e: introducere → procesare → memorie → ieșire.',back:['fir',0]},
+  {k:'lb',q:'Intrare sau ieșire?',opts:['Intrare','Ieșire','Intrare/ieșire'],rows:[['mouse',0],['imprimantă',1],['căști',1],['ecran tactil',2]],exp:'Regula e: urmărește săgeata.',back:['per',0]},
+  {k:'ch',q:'Ce face placa de bază?',o:['Leagă toate piesele','Face calculele','Scoate căldura'],exp:'Regula e: placa de bază leagă piesele între ele.',back:['pie',1]},
+  {k:'ch',q:'Ce se întâmplă cu RAM-ul când oprești laptopul?',o:['Se golește','Păstrează tot','Se mută în ecran'],exp:'Regula e: RAM-ul e banca de lucru, se golește la oprire.',back:['ram',0]},
+  {k:'ch',q:'Unde lucrează procesorul pe drum?',o:['La Procesare','La Ieșire','La Introducere'],exp:'Regula e: procesorul face calculele.',back:['fir',1]}]}
+]},
+{id:'exp',zi:3,c:'mem',nume:'Bonus: experimentul',sub:'Pe laptop, cu mama sau tata. Opțional.',steps:[
+ {t:'slide',h:'Deschide Task Manager',pic:PIC.tm,p:['Pe laptop, apasă <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Esc</kbd>, apoi <b>Performanță → Memorie</b>. Cifra de la „În uz” arată cât din banca de lucru e ocupat.']},
+ {t:'lab',h:'Scrie trei cifre',p:'Cifra de la „În uz”, în GB.',rows:[['t0','Doar lecția asta deschisă'],['t10','După ce deschizi 10 taburi'],['tc','După ce închizi taburile']]},
  {t:'labres',h:'Ce arată cifrele tale'},
  {t:'quiz',qs:[
-  {k:'op',q:'Ce s-a întâmplat cu RAM-ul când ai închis taburile? De ce crezi?',model:'A scăzut. Taburile închise nu mai aveau nevoie de loc pe banca de lucru, așa că sistemul de operare a eliberat memoria lor.',check:'Ai spus ce s-a întâmplat și ai dat un motiv?'},
-  {k:'ch',q:'Ai 10 taburi deschise și Roblox începe să facă lag. Ce ajută cel mai mult?',o:['Închizi taburile, ca să se elibereze RAM','Mărești luminozitatea ecranului','Salvezi un document pe SSD'],exp:'Regula e: fiecare program deschis ocupă RAM. Mai puține deschise = mai mult loc pentru joc.',back:2}]}
-]},
-{id:'sto',zi:2,c:'mem',nume:'Dulapurile și scara',sub:'Dispozitive de stocare și unități de măsură',steps:[
- {t:'slide',h:'Trei feluri de a păstra date',pic:PIC.storage,p:['<b>Magnetic</b>: hard disk-ul (HDD). Datele sunt scrise pe discuri care se rotesc.','<b>Optic</b>: CD, DVD, Blu-ray. O rază laser citește sau scrie datele.','<b>Electronic (flash)</b>: SSD, stick USB, card de memorie. Datele stau în cipuri, fără piese care se mișcă. De aceea un SSD e rapid și silențios. Majoritatea laptopurilor noi au SSD.']},
- {t:'slide',h:'Scara unităților',pic:PIC.ladder,p:['<b>Bitul</b> e cea mai mică unitate: 0 sau 1. <b>1 byte (B) = 8 biți</b> și ține un singur caracter, de exemplu o literă.','Apoi urcăm: KB, MB, GB, TB, PB. Fiecare treaptă e de <b>1024</b> de ori mai mare decât cea de dinainte.'],rule:'Cobori pe scară → <b>înmulțești cu 1024</b>. Urci pe scară → <b>împarți la 1024</b>.<br>Exemplu: 2 GB = 2 × 1024 MB = 2048 MB.'},
- {t:'lab',h:'Cât ocupă lucrurile tale',p:'Tot pe laptop. Scrie cifra <b>și unitatea</b>, exact cum apare (de exemplu 24 KB sau 412 MB).',rows:[['doc','Un document scris de tine: clic dreapta pe el → Proprietăți → Dimensiune'],['rbx','Roblox: Start → Setări → Aplicații → Aplicații instalate → caută Roblox'],['free','Spațiul liber pe disc: deschide Acest PC (This PC) și uită-te sub discul C:']],free:true},
- {t:'slide',h:'Compară',p:['Uită-te la cifrele tale: documentul e măsurat probabil în <b>KB</b>, Roblox în <b>MB</b> sau <b>GB</b>, iar discul în <b>GB</b>.','O treaptă pe scară înseamnă de 1024 de ori mai mult. De la KB la MB e o treaptă, de la KB la GB sunt două. Așa vezi de ce un singur joc ocupă cât mii de teme scrise.'],dyn:'cmp'},
- {t:'quiz',qs:[
-  {k:'ch',q:'Cum păstrează datele un SSD?',o:['Electronic (flash), în cipuri fără piese care se mișcă','Magnetic, pe discuri care se rotesc','Optic, cu laser'],exp:'Regula e: SSD, stick și card = flash; HDD = magnetic; CD, DVD, Blu-ray = optic.',back:0},
-  {k:'sp',q:'2 KB = câți B? Scrie doar numărul.',ans:['2048'],hint:'Cobori o treaptă: înmulțești cu 1024.',exp:'Regula e: 2 × 1024 = 2048 B.',back:1},
-  {k:'ch',q:'5 GB = câți MB?',o:['5120 MB','5000 MB','512 MB'],exp:'Regula e: cobori o treaptă, deci 5 × 1024 = 5120.',back:1},
-  {k:'ch',q:'Ce e mai mult: 2048 MB sau 3 GB?',o:['3 GB, pentru că 2048 MB = 2 GB','2048 MB, pentru că numărul e mai mare','Sunt egale'],exp:'Regula e: compari doar în aceeași unitate. 2048 : 1024 = 2 GB.',back:1}]}
-]},
-{id:'so',zi:3,c:'so',nume:'Cine conduce tot?',sub:'Sistemul de operare',steps:[
- {t:'slide',h:'Între tine și piese',pic:PIC.layers,p:['Pe laptopul tău rulează <b>Windows</b>. El este <b>sistemul de operare</b>: programul principal al calculatorului. Pornește primul, odată cu laptopul.','Face legătura dintre aplicații (Roblox, browserul, Word) și hardware (procesor, RAM, SSD, ecran). Fără el, nicio aplicație n-ar putea porni.']},
- {t:'chain',h:'Ce face Windows când joci',p:'Atinge „Următorul pas”.',items:[['Pornește calculatorul','și îl pregătește de lucru','so'],['Pornește Roblox','când dai dublu clic pe pictogramă','so'],['Îi dă jocului RAM și timp de procesor','și împarte memoria între toate programele deschise','mem'],['Primește semnalul tastei W','și îl trimite jocului','in'],['Păstrează fișierele în foldere pe disc','temele tale, pozele, jocurile instalate','mem'],['Protejează calculatorul','cont, parolă, actualizări','so']],end:'Task Manager, pe care l-ai folosit ieri, e un program al sistemului de operare. Ți-a arătat cum <b>împarte Windows memoria</b> între programe.'},
- {t:'slide',h:'Același joc, alt sistem de operare',p:['Roblox merge și pe laptop, și pe telefon. Fiecare dispozitiv are sistemul lui de operare, făcut pentru piesele lui.','<b>Pe calculatoare</b>: Windows, macOS, Linux.<br><b>Pe telefoane și tablete</b>: Android, iOS / iPadOS.'],rule:'Ce sistem de operare are telefonul tău? Uită-te în Setări → Despre telefon.'},
- {t:'quiz',qs:[
-  {k:'ch',q:'Ce face sistemul de operare?',o:['Face legătura dintre aplicații și hardware și coordonează componentele','Desenează doar imaginea pe ecran','Este un joc instalat pe SSD'],exp:'Regula e: sistemul de operare e programul principal, între aplicații și piese.',back:0},
-  {k:'ch',q:'Care dintre acestea este sistem de operare pentru telefoane?',o:['Android','Word','Roblox'],exp:'Regula e: Word și Roblox sunt aplicații. Ele rulează peste un sistem de operare.',back:2},
-  {k:'ch',q:'Cine împarte memoria RAM între programele deschise?',o:['Sistemul de operare','Monitorul','Tastatura'],exp:'Regula e: sistemul de operare coordonează hardware-ul, deci și memoria.',back:1}]}
-]},
-{id:'cut',zi:3,c:'proc',nume:'În interiorul laptopului',sub:'Placa de bază, sursa, răcirea',steps:[
- {t:'slide',h:'Unde stau piesele de pe drum',pic:PIC.inside,p:['Toate piesele stau pe <b>placa de bază</b>. Ea le leagă între ele prin trasee numite <b>magistrale</b>. Pe ele a mers și semnalul tastei W.','<b>Sursa de alimentare</b> transformă curentul de la priză și dă energie fiecărei piese. La laptop, încărcătorul face asta, iar bateria ține energia când nu ești la priză.','<b>Sistemul de răcire</b>: ventilatoare și radiatoare care scot căldura afară, ca piesele să nu se blocheze.']},
- {t:'slide',h:'Ventilatorul și Roblox',pic:PIC.lag,p:['Ai observat că laptopul se încălzește și ventilatorul se aude mai tare când joci?','Procesorul și placa video calculează din greu și produc căldură. Ventilatorul pornește mai tare ca să o scoată afară.'],rule:'Nu acoperi gurile de aerisire ale laptopului (de exemplu cu pătura). Căldura n-ar mai avea pe unde ieși.'},
- {t:'mind',c:'Piesele din laptop',br:[['Procesorul (CPU)','face calculele, coordonează'],['RAM','banca de lucru'],['SSD / HDD','dulapul'],['Placa de bază','leagă tot prin magistrale'],['Sursa de alimentare','transformă curentul, dă energie'],['Răcirea','ventilatoare și radiatoare scot căldura']]},
- {t:'quiz',qs:[
-  {k:'mt',q:'Potrivește fiecare piesă cu rolul ei.',pairs:[['Placa de bază','leagă componentele prin magistrale'],['Sursa de alimentare','transformă curentul și dă energie'],['Sistemul de răcire','scoate căldura afară'],['Procesorul','face calculele']],exp:'Regula e: fiecare piesă are un singur rol principal.',back:0},
-  {k:'ch',q:'De ce pornește ventilatorul mai tare când joci?',o:['Procesorul și placa video lucrează din greu și se încălzesc','Ca să încarce jocul mai repede','Pentru că se umple SSD-ul'],exp:'Regula e: mult calcul = multă căldură. Răcirea o scoate afară.',back:1}]}
-]},
-{id:'evo',zi:3,c:'so',nume:'Ar fi mers Roblox în 1946?',sub:'Evoluția calculatoarelor',steps:[
- {t:'tl',h:'De la abac la laptop',ev:[['antichitate','Abacul: socoteli cu bile'],['în jurul anului 1642','Pascalina: prima mașină mecanică de calcul'],['anii 1940','Calculatoare cu tuburi electronice, cât o sală întreagă'],['anii 1950–1960','Tranzistorii și circuitele integrate: piese mult mai mici'],['anii 1970–1980','Microprocesorul și calculatorul personal (PC)'],['din anii 1990','Internetul și telefonul inteligent'],['azi','Laptopul tău: procesor, RAM, SSD, placă video, internet',1]]},
- {t:'slide',h:'Răspunsul: nu.',p:['Primele calculatoare electronice umpleau o sală și făceau doar calcule. N-aveau ecran pentru jocuri și nu era internet.','Roblox are nevoie de microprocesor, de RAM mult, de placă video și de internet. Toate au apărut după anii 1970–1990.'],rule:'Firul roșu a rămas același: <b>introducere → procesare → memorie → ieșire</b>. S-au schimbat piesele: tot mai mici și tot mai rapide.'},
- {t:'quiz',qs:[
-  {k:'ord',q:'Pune în ordine, de la cel mai vechi.',items:['Abacul','Pascalina','Calculatoarele cu tuburi electronice','Microprocesorul și PC-ul','Internetul și telefonul inteligent'],exp:'Regula e: antichitate, 1642, anii 1940, anii 1970–1980, din anii 1990.',back:0},
-  {k:'ch',q:'Ce a făcut calculatoarele destul de mici ca să încapă pe un birou?',o:['Tranzistorii, circuitele integrate și apoi microprocesorul','Ecranul tactil','Internetul'],exp:'Regula e: piesele s-au micșorat (tuburi → tranzistori → circuite → microprocesor), iar calculatorul odată cu ele.',back:0}]}
-]},
-{id:'fin',zi:3,c:'red',nume:'Verificarea finală',sub:'Tot drumul, de la W la ecran',steps:[
- {t:'quiz',qs:[
-  {k:'ord',q:'Apeși W. Pune drumul în ordine.',items:['Tastatura trimite semnalul','Procesorul calculează','RAM-ul ține lumea jocului','Ecranul arată pasul'],exp:'Regula e: introducere → procesare → memorie → ieșire.',back:['fir',1]},
-  {k:'lb',q:'În ce sens merge informația?',opts:['Intrare','Ieșire','Intrare/ieșire'],rows:[['mouse',0],['imprimantă',1],['ecran tactil',2],['căști',1],['scanner',0]],exp:'Regula e: spre calculator = intrare, spre tine = ieșire, ambele = intrare/ieșire.',back:['per',1]},
-  {k:'ch',q:'De ce e memoria RAM numită volatilă?',o:['Pierde datele când se oprește calculatorul','E foarte mică','Zboară prin internet'],exp:'Regula e: volatilă = se golește la oprire.',back:['ram',1]},
-  {k:'sp',q:'Cum se numește programul principal care face legătura dintre aplicații și hardware?',ans:['sistem de operare','sistemul de operare'],hint:'Trei cuvinte. Exemplu: Windows.',exp:'Regula e: sistemul de operare.',back:['so',0]},
-  {k:'ch',q:'Un DVD păstrează datele…',o:['optic, citite cu laser','magnetic','electronic, în cipuri'],exp:'Regula e: CD, DVD, Blu-ray = optic.',back:['sto',0]},
-  {k:'ch',q:'3 MB = câți KB?',o:['3072 KB','3000 KB','300 KB'],exp:'Regula e: cobori o treaptă, deci 3 × 1024 = 3072.',back:['sto',1]}]}
-]},
-{id:'greu',zi:3,c:'proc',greu:1,nume:'Provocări',sub:'Opțional. Aici nu se numără nimic.',steps:[
- {t:'quiz',qs:[
-  {k:'sp',q:'Un stick USB are 64 GB. O fotografie ocupă 4 MB. Câte fotografii încap? Scrie doar numărul.',ans:['16384'],hint:'Întâi transformi 64 GB în MB, apoi împarți la 4.',exp:'64 × 1024 = 65 536 MB, iar 65 536 : 4 = 16 384 de fotografii.',back:['sto',1]},
-  {k:'ch',q:'Pe cutia unui stick scrie 64 GB, dar în calculator apare cam 59,6 GB. De ce?',o:['Producătorul socotește 1 GB = 1000 MB, calculatorul socotește 1024','Stick-ul e stricat','Sistemul de operare a șters ceva'],exp:'Producătorii rotunjesc la 1000. Calculatorul împarte la 1024, așa că cifra iese mai mică.',back:['sto',1]},
-  {k:'ch',q:'Doar tu vezi ceilalți jucători sărind, deși laptopul e rece și RAM-ul are loc. Ce e cel mai probabil problema?',o:['Internetul','Procesorul','Monitorul'],exp:'Dacă RAM-ul și procesorul sunt în regulă, datele despre ceilalți întârzie pe drumul prin internet.',back:['ram',3]},
-  {k:'op',q:'Explică cuiva care n-a făcut TIC ce se întâmplă de la apăsarea tastei W până vezi pasul pe ecran. Folosește cuvintele: procesor, RAM, ieșire.',model:'Tastatura trimite semnalul pe placa de bază. Procesorul calculează unde ajunge personajul, folosind lumea jocului din RAM. Placa video desenează imaginea, iar ecranul, adică ieșirea, ți-o arată.',check:'Ai pus pașii în ordine și ai folosit toate cele trei cuvinte?'}]}
+  {k:'ch',q:'De ce scade RAM-ul când închizi taburile?',o:['Taburile nu mai au nevoie de loc pe banca de lucru','Se salvează pe SSD','Se strică laptopul'],exp:'Regula e: RAM-ul ține doar ce e deschis acum.',back:1}]}
 ]}
 ];
 const BY={};D.forEach(d=>BY[d.id]=d);
-const KIND={slide:'Prezentare',chain:'Firul roșu',tl:'Axa timpului',mind:'Harta mentală',quiz:'Verificare',lab:'Pe laptopul tău',labres:'Rezultate'};
+const KIND={slide:'Prezentare',bd:'Bandă desenată',mind:'Harta mentală',quiz:'Verificare',lab:'Pe laptop',labres:'Rezultate'};
 const SYM={fir:'<path d="M6,40 C16,20 32,44 42,10" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="6" cy="40" r="4" fill="currentColor"/><circle cx="42" cy="10" r="4" fill="currentColor"/>',
+ pie:'<rect x="14" y="14" width="20" height="20" rx="3" fill="currentColor"/><path d="M18,14 l0,-6 M24,14 l0,-6 M30,14 l0,-6 M18,34 l0,6 M24,34 l0,6 M30,34 l0,6 M14,18 l-6,0 M14,24 l-6,0 M14,30 l-6,0 M34,18 l6,0 M34,24 l6,0 M34,30 l6,0" stroke="currentColor" stroke-width="3"/>',
  per:'<rect x="4" y="22" width="26" height="14" rx="3" fill="currentColor"/><rect x="34" y="16" width="10" height="20" rx="5" fill="currentColor"/><path d="M8,16 L20,8 M20,8 L16,8 M20,8 L20,12" stroke="currentColor" stroke-width="3"/>',
  ram:'<rect x="4" y="16" width="40" height="16" rx="2" fill="currentColor"/><path d="M8,32 l0,5 M14,32 l0,5 M20,32 l0,5 M26,32 l0,5 M32,32 l0,5 M38,32 l0,5" stroke="currentColor" stroke-width="2"/>',
  exp:'<rect x="6" y="8" width="36" height="30" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M10,32 L18,24 L24,28 L36,14" fill="none" stroke="currentColor" stroke-width="3"/>',
- sto:'<rect x="6" y="30" width="36" height="10" fill="currentColor"/><rect x="12" y="19" width="24" height="10" fill="currentColor" opacity=".75"/><rect x="18" y="8" width="12" height="10" fill="currentColor" opacity=".5"/>',
- so:'<rect x="6" y="6" width="36" height="8" rx="2" fill="currentColor" opacity=".45"/><rect x="6" y="18" width="36" height="10" rx="2" fill="currentColor"/><rect x="6" y="32" width="36" height="8" rx="2" fill="currentColor" opacity=".45"/>',
- cut:'<circle cx="24" cy="24" r="17" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24,24 Q30,10 38,16 M24,24 Q36,32 30,40 M24,24 Q10,30 10,20" stroke="currentColor" stroke-width="3" fill="none"/>',
- evo:'<circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" stroke-width="3"/><path d="M24,12 L24,24 L32,28" stroke="currentColor" stroke-width="3" fill="none"/>',
- fin:'<path d="M8,26 L20,36 L40,12" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>',
- greu:'<path d="M24,4 L29,18 L44,18 L32,27 L37,42 L24,33 L11,42 L16,27 L4,18 L19,18Z" fill="currentColor"/>'};
-const ZILE={1:['Ziua 1 · Apeși W','Firul roșu și perifericele.'],2:['Ziua 2 · De ce face lag?','RAM, stocare și experimentul pe laptop.'],3:['Ziua 3 · Cine conduce tot?','Sistemul de operare, piesele, istoria și verificarea finală.']};
+ fin:'<path d="M8,26 L20,36 L40,12" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>'};
+const ZILE={1:['Ziua 1 · Drumul și piesele','Cam 5 minute.'],2:['Ziua 2 · Periferice și memorie','Cam 5 minute.'],3:['Bonus','Pe laptop, cu un adult.']};
 
 /* ---------- stare ---------- */
 const KEY='tic-laptop-v1';
@@ -360,7 +327,7 @@ const status=d=>st.done[d.id]?'<span class="chip d">gata ✓</span>':(st.pos[d.i
 function home(){
   const day=z=>{const ds=D.filter(d=>d.zi===z);const n=ds.filter(d=>st.done[d.id]&&!d.greu).length,t=ds.filter(d=>!d.greu).length;
    return `<div><div class="dayh"><h2 style="margin:0">${ZILE[z][0]}</h2><span>${ZILE[z][1]} ${n} din ${t} gata.</span></div>${ds.map(d=>`<button class="folder" style="--c:var(--${d.c})" data-a="open" data-id="${d.id}"><svg class="sym" viewBox="0 0 48 48">${SYM[d.id]}</svg><span><b>${d.nume}</b><small>${d.sub}</small>${status(d)}</span></button>`).join('')}</div>`;};
-  app.innerHTML=`<header class="band hero"><div class="heroin"><div><a class="hubl" href="./">← înapoi în hub</a><h1>Ce se întâmplă în laptop când joci Roblox?</h1><p>Urmărești drumul unei singure apăsări de tastă prin laptop. Fiecare piesă din lecțiile de TIC are un loc pe drumul ăsta.</p><p>O zi pe rând, câteva minute pe zi. Ziua 2 se face pe laptop. Progresul se păstrează pe acest dispozitiv.</p></div><div class="heropic">${PIC.game}</div></div></header>
+  app.innerHTML=`<header class="band hero"><div class="heroin"><div><a class="hubl" href="./">← înapoi în hub</a><h1>Ce se întâmplă în laptop când joci Roblox?</h1><p>Urmărești drumul unei apăsări de tastă prin laptop.</p><p>Două zile, cam 5 minute pe zi.</p></div><div class="heropic">${PIC.game}</div></div></header>
   <section class="band"><div class="days">${day(1)}${day(2)}${day(3)}</div></section>`;
 }
 
@@ -381,6 +348,7 @@ function cmpRes(){const L=st.lab;if(!L.doc&&!L.rbx)return '';return `<div class=
 
 function body(d,s){
   if(s.t==='slide') return `<h2>${s.h}</h2>${s.pic?`<div class="pic">${s.pic}</div>`:''}${s.p.map(x=>`<p>${x}</p>`).join('')}${s.dyn==='cmp'?cmpRes():''}${s.rule?`<div class="rule">${s.rule}</div>`:''}`;
+  if(s.t==='bd'){const n=st.seen[d.id+step]?s.panels.length:Math.max(rev,1);return `<h2>${s.h}</h2><div class="bd">${s.panels.slice(0,n).map((p,i)=>`<div class="pan" style="--e:var(--${p[2]})"><div class="pn">${i+1}${p[3]?` · ${p[3]}`:''}</div>${p[0]}<div class="cap">${p[1]}</div></div>`).join('')}</div>${n<s.panels.length?`<div class="row"><button class="btn q" data-a="rev">Următorul cadru</button></div>`:''}`;}
   if(s.t==='mind'){const n=st.seen[d.id+step]?s.br.length:rev;return `<h2>Harta mentală</h2><p>Atinge „Următoarea ramură” până se umple harta.</p><div class="mm"><div class="mmc">${s.c}</div><div class="mmg">${s.br.map((b,i)=>i<n?`<div class="br"><b>${b[0]}</b>${b[1]}</div>`:`<div class="br hid"><b>${b[0]}</b>…</div>`).join('')}</div></div>${n<s.br.length?`<div class="row"><button class="btn q" data-a="rev">Următoarea ramură</button></div>`:''}`;}
   if(s.t==='chain'){const n=st.seen[d.id+step]?s.items.length:Math.max(rev,1);return `<h2>${s.h}</h2><p>${s.p}</p><div class="chain">${s.items.slice(0,n).map((it,i)=>`${i?'<div class="link"></div>':''}<div class="ch" style="--e:var(--${it[2]})"><span>${i+1}</span><div><b>${it[0]}</b><small>${it[1]}</small></div></div>`).join('')}</div>${n<s.items.length?`<button class="btn q" data-a="rev">Următorul pas</button>`:`<div class="thread">${s.end}</div>`}`;}
   if(s.t==='tl') return `<h2>${s.h}</h2><div class="tl">${s.ev.map(e=>`<div class="ev ${e[2]?'now':''}"><b>${e[0]}</b><br>${e[1]}</div>`).join('')}</div><p class="note">La fiecare pas, piesele devin mai mici și mai rapide.</p>`;
@@ -421,8 +389,8 @@ function view(){
     const msg=d.id==='fin'?'Ai urmărit tot drumul, de la tasta W la ecran. Ultimul pas e pe hârtie: fără să te uiți, desenează drumul în patru căsuțe și scrie sub fiecare o piesă care lucrează acolo.':d.greu?'Sunt întrebări de nivel mai mare, deci contează doar că le-ai gândit.':'Gata cu partea asta. Mâine o mai treci o dată prin minte, ca să rămână.';
     app.innerHTML=`<div class="view" style="${c}"><div class="card end"><svg viewBox="0 0 48 48" style="color:var(--${d.c})">${SYM[d.id]}</svg><h2>${d.id==='fin'?'Drumul e complet.':'Gata.'}</h2><p>${msg}</p><div class="row" style="justify-content:center"><button class="btn" data-a="again">Mai arată-mi o dată</button><button class="btn" data-a="home">Înapoi la început</button>${nx&&nx.zi===d.zi?`<button class="btn p" data-a="open" data-id="${nx.id}">Mai departe: ${nx.nume}</button>`:''}</div></div></div>`;return;}
   const s=d.steps[step],last=step===d.steps.length-1;
-  const full=(s.t==='mind'&&(st.seen[d.id+step]||rev>=s.br.length))||(s.t==='chain'&&(st.seen[d.id+step]||rev>=s.items.length));
-  const canNext=!last&&s.t!=='quiz'&&(!['mind','chain'].includes(s.t)||full);
+  const full=(s.t==='mind'&&(st.seen[d.id+step]||rev>=s.br.length))||(s.t==='chain'&&(st.seen[d.id+step]||rev>=s.items.length))||(s.t==='bd'&&(st.seen[d.id+step]||rev>=s.panels.length));
+  const canNext=!last&&s.t!=='quiz'&&(!['mind','chain','bd'].includes(s.t)||full);
   app.innerHTML=`<div class="view" style="${c}">
   <div class="top"><button class="btn" data-a="home">← Început</button><span class="tt">${d.nume}</span>${d.steps.length>1?'<button class="btn q" data-a="again">Mai arată-mi o dată</button>':''}</div>
   ${d.steps.length>1?`<ol class="dots">${d.steps.map((x,i)=>`<li><button class="${i===step?'on':''} ${i<step?'seen':''}" data-a="go" data-i="${i}">${KIND[x.t]}</button></li>`).join('')}</ol>`:''}
@@ -432,7 +400,7 @@ function view(){
   ${ov?`<div class="ov"><div class="ovb"><h3>Două întrebări la rând n-au ieșit încă</h3><p style="margin-top:10px">Poți continua sau te poți opri aici. Tot ce ai făcut rămâne salvat.</p><div class="row"><button class="btn p" data-a="stay">Continui</button><button class="btn" data-a="stop">Ajunge pe azi</button></div></div></div>`:''}`;
 }
 function go(id,s){cur=id;step=s;rev=0;endView=false;if(id){st.pos[id]=s;save();}view();if(window.scrollTo)window.scrollTo(0,0);}
-function markSeen(){const d=BY[cur],s=d.steps[step];if(s&&['mind','chain'].includes(s.t)){st.seen[cur+step]=1;save();}}
+function markSeen(){const d=BY[cur],s=d.steps[step];if(s&&['mind','chain','bd'].includes(s.t)){st.seen[cur+step]=1;save();}}
 function miss(){if(qs.miss)return;qs.miss=true;const d=BY[cur];if(d.greu)return;if(lastMiss){ov=true;}}
 
 function onClick(e){
@@ -444,7 +412,7 @@ function onClick(e){
   if(a==='go'){markSeen();go(cur,I);return;}
   if(a==='prev'){go(cur,step-1);return;}
   if(a==='next'){markSeen();go(cur,step+1);return;}
-  if(a==='rev'){rev=Math.max(rev,s.t==='chain'?1:0)+1;view();return;}
+  if(a==='rev'){rev=Math.max(rev,['chain','bd'].includes(s.t)?1:0)+1;view();return;}
   if(a==='back'){ret={d:cur,s:step};const t=q.back;if(Array.isArray(t))go(t[0],t[1]);else go(cur,t);return;}
   if(a==='ret'){const r=ret;ret=null;go(r.d,r.s);return;}
   if(a==='stay'){ov=false;lastMiss=false;view();return;}
