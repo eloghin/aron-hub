@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Drumul informației · TIC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Lecția TIC pentru testul din 14 dec 2026 (ultimele 3 lecții: Sisteme de operare, Operații cu fișiere,
+   Internetul și WWW). Conținutul e luat din prezentările profesorului (folderul TIC).
+   FIR ROȘU: drumul temei tale — o scrii pe calculatorul pornit de sistemul de operare, o pui în ordine
+   în foldere, o trimiți prin Internet. Feedback: „Încă nu” + regula; fără cronometru. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#111318);--ink:light-dark(#16181d,#ebecef);--mut:light-dark(#575b66,#a6aab5);
+--navy:light-dark(#15233f,#1a2a4a);--card:light-dark(#f3f5f9,#1b1e26);--line:light-dark(#d5d9e2,#2e3340);
+--l1:light-dark(#1f63c9,#6aa6ff);--l2:light-dark(#18804a,#5fd394);--l3:light-dark(#c2620a,#f5a54a);
+--red:light-dark(#c62f2f,#ff6b6b);--ok:light-dark(#1b7443,#62d293);--soft:light-dark(#fff4d6,#3a3220);
+--desk:light-dark(#2d6cb5,#244a7a);--c:var(--l1)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.12;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.6vw,44px)}
+h2{font-size:clamp(23px,3.2vw,30px);margin-bottom:10px}
+h3{font-size:19px}
+p{margin:0 0 12px;max-width:68ch}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--l3);outline-offset:2px}
+kbd{font:600 14px "JetBrains Mono",monospace;background:var(--card);border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:1px 7px;white-space:nowrap;color:var(--ink)}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.hero{background:var(--navy);color:#fff;padding:clamp(22px,4vw,44px) max(5vw,16px)}
+.hero a{color:#fff}
+.hubl{display:inline-block;margin-bottom:12px;font-size:15px;opacity:.9}
+.hero p{color:#dbe3f5;margin-top:10px}
+.wrap{max-width:980px;margin:0 auto}
+.main{max-width:980px;margin:0 auto;padding:22px max(4vw,16px) 60px}
+/* harta de pe prima pagină */
+.route{display:grid;gap:14px;margin:18px 0 8px}
+@media(min-width:820px){.route{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.stop{position:relative;text-align:left;border:2px solid color-mix(in srgb,var(--c) 45%,var(--line));background:color-mix(in srgb,var(--c) 7%,var(--bg));border-radius:14px;padding:14px 14px 16px;display:flex;flex-direction:column;gap:6px}
+.stop:disabled{opacity:.55;cursor:not-allowed;filter:grayscale(.6)}
+.stop .n{font:700 13px "JetBrains Mono",monospace;color:var(--c)}
+.stop b{font-family:"Space Grotesk",sans-serif;font-size:19px;line-height:1.15}
+.stop small{color:var(--mut);font-size:14px}
+.stop .st{font-size:13px;font-weight:700;color:var(--c)}
+.stop.done{background:color-mix(in srgb,var(--c) 16%,var(--bg))}
+.thread{border-left:5px solid var(--red);background:var(--card);border-radius:0 12px 12px 0;padding:12px 16px;margin:14px 0}
+.thread b{color:var(--red)}
+/* pașii unui nivel */
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.top .tt{flex:1;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:20px;color:var(--c)}
+.dots{display:flex;gap:5px;margin:4px 0 18px}
+.dots i{height:6px;flex:1;border-radius:9px;background:var(--line)}
+.dots i.on{background:var(--c)}
+.btn{border:0;border-radius:11px;padding:12px 20px;font-weight:700;background:var(--c);color:#fff}
+.btn.sec{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px;align-items:center}
+.nav .hint{color:var(--mut);font-size:14px;flex:1;text-align:center}
+.lead{font-size:19px}
+.kicker{font:600 13px "JetBrains Mono",monospace;letter-spacing:.04em;text-transform:uppercase;color:var(--c);margin-bottom:6px}
+.box{background:var(--card);border-radius:14px;padding:16px 18px;margin:12px 0}
+.say{font-size:15px;color:var(--mut)}
+/* cartonașe */
+.cards{display:grid;gap:14px}
+@media(min-width:720px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.flip{border:2px solid color-mix(in srgb,var(--c) 35%,var(--line));border-radius:14px;background:var(--bg);text-align:left;padding:0;overflow:hidden;display:flex;flex-direction:column;min-height:190px}
+.flip .fr{padding:16px;display:flex;gap:14px;align-items:center;flex:1}
+.flip .fr .ic{font-size:34px;width:48px;text-align:center;flex:none}
+.flip .fr b{font-family:"Space Grotesk",sans-serif;font-size:21px;display:block}
+.flip .fr small{color:var(--mut)}
+.flip .bk{display:none;padding:14px 16px;background:color-mix(in srgb,var(--c) 7%,var(--bg));border-top:1px solid var(--line);font-size:16px}
+.flip.open .bk{display:block}
+.flip.open{border-color:var(--c)}
+.flip.open .fr{flex:none}
+.flip .tap{font-size:13px;color:var(--c);font-weight:700;padding:0 16px 12px}
+.flip.open .tap{display:none}
+.bk p{margin:0 0 8px}.bk p:last-child{margin:0}
+.ex{font-size:15px;color:var(--mut)}
+.def{font-weight:600}
+/* scheme mici din cartonașe */
+.layers{display:grid;gap:4px;margin:6px 0}
+.layers div{border-radius:8px;padding:6px 10px;font-size:15px;font-weight:600;color:#fff}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;margin:6px 0}
+.chain span{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:3px 8px}
+.tree{font:500 14px/1.5 "JetBrains Mono",monospace;background:var(--card);border-radius:10px;padding:8px 12px;margin:6px 0;white-space:pre;overflow-x:auto}
+.url3{display:flex;flex-wrap:wrap;font:600 15px "JetBrains Mono",monospace;margin:6px 0}
+.url3 span{padding:4px 6px;border-radius:6px}
+.u1{background:color-mix(in srgb,var(--l1) 18%,var(--bg))}.u2{background:color-mix(in srgb,var(--l2) 20%,var(--bg))}.u3{background:color-mix(in srgb,var(--l3) 22%,var(--bg))}
+/* feedback */
+.fb{border-radius:12px;padding:12px 14px;margin-top:10px;font-size:16px}
+.fb.yes{background:color-mix(in srgb,var(--ok) 13%,var(--bg));border:1px solid var(--ok)}
+.fb.not{background:var(--soft);border:1px solid color-mix(in srgb,var(--l3) 60%,var(--line))}
+.fb b{display:block}
+/* întrebări */
+.q{border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 14px}
+.q .qt{font-weight:600;margin-bottom:10px}
+.q .qn{font:600 13px "JetBrains Mono",monospace;color:var(--c)}
+.opts{display:grid;gap:8px}
+@media(min-width:640px){.opts.two{grid-template-columns:1fr 1fr}}
+.opt{text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 14px}
+.opt:hover{border-color:var(--c)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--bg))}
+.opt.no{border-color:var(--l3);background:var(--soft)}
+.opt.sel{border-color:var(--c);box-shadow:0 0 0 2px var(--c) inset}
+.opt:disabled{cursor:default}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.match .col{display:grid;gap:8px;align-content:start}
+.ordl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.picked{display:grid;gap:6px;margin-top:8px;counter-reset:o}
+.picked div{background:color-mix(in srgb,var(--ok) 12%,var(--bg));border:1px solid var(--ok);border-radius:8px;padding:6px 10px;font-size:15px}
+.picked div::before{counter-increment:o;content:counter(o) ". ";font-weight:700}
+.qdone{border-color:var(--ok)}
+.stop2{background:var(--soft);border-radius:14px;padding:14px 16px;margin:10px 0}
+/* capcane */
+.trap{border:2px solid var(--red);border-radius:14px;padding:14px 16px;margin:0 0 12px}
+.trap h3{color:var(--red);margin-bottom:6px}
+.trap .cmp{display:none;margin-top:10px;display:none;gap:10px}
+.trap.open .cmp{display:grid}
+@media(min-width:640px){.trap.open .cmp{grid-template-columns:1fr 1fr}}
+.cmp div{background:var(--card);border-radius:10px;padding:10px 12px;font-size:15px}
+.cmp b{display:block;margin-bottom:4px}
+/* zone de atins: desktop + browser */
+.find{font-size:18px;font-weight:700;margin:6px 0 10px}
+.find span{color:var(--c)}
+.hs{cursor:pointer;border-radius:6px;outline:2px dashed transparent;transition:outline-color .15s}
+.hs:hover{outline-color:color-mix(in srgb,var(--c) 55%,transparent)}
+.hs.got{outline:2px solid var(--ok)}
+.screen{border:8px solid #1d222b;border-radius:14px;overflow:hidden;user-select:none;font-size:13px;color:#16181d}
+.desk{background:linear-gradient(160deg,#3c7fd0,#1e4f8f);height:330px;position:relative}
+.dicons{position:absolute;left:10px;top:10px;display:grid;gap:12px}
+.dicon{width:74px;text-align:center;color:#fff;font-size:12px;padding:4px}
+.dicon i{display:block;font-style:normal;font-size:30px}
+.win{position:absolute;left:110px;top:22px;right:18px;bottom:60px;background:#fff;border-radius:8px;box-shadow:0 8px 30px #0005;display:flex;flex-direction:column;overflow:hidden}
+.wtitle{display:flex;align-items:center;background:#e9edf3;padding:0 0 0 10px;height:32px;gap:6px}
+.wtitle .nm{flex:1;font-weight:600}
+.wb{width:40px;height:32px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.wmenu{display:flex;gap:16px;padding:5px 10px;border-bottom:1px solid #dde2ea;font-size:13px}
+.wbody{flex:1;display:flex}
+.wwork{flex:1;display:flex;flex-wrap:wrap;gap:12px;padding:12px;align-content:flex-start}
+.wwork div{width:70px;text-align:center;font-size:11px}
+.wwork i{display:block;font-style:normal;font-size:26px}
+.wscroll{width:14px;background:#eef1f5;display:flex;justify-content:center;padding:4px 0}
+.wscroll span{width:6px;height:40%;background:#b6bfcc;border-radius:4px}
+.task{position:absolute;left:0;right:0;bottom:0;height:44px;background:#1b2330;display:flex;align-items:center;gap:6px;padding:0 8px;color:#fff}
+.start{width:38px;height:34px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.apps{display:flex;gap:6px;flex:1;height:100%;align-items:center}
+.apps span{font-size:20px;padding:2px 6px;border-radius:5px}
+.apps span.on{background:#ffffff22;border-bottom:2px solid #6aa6ff}
+.notif{font-size:12px;padding:4px 8px;white-space:nowrap}
+.brw{background:#fff;height:330px;display:flex;flex-direction:column}
+.tabs{display:flex;align-items:flex-end;background:#dfe3ea;padding:6px 8px 0;gap:4px}
+.tab{background:#fff;border-radius:8px 8px 0 0;padding:6px 12px;font-size:12px;max-width:180px}
+.tab.off{background:#cfd5de}
+.plus{padding:4px 10px;font-size:16px;font-weight:700}
+.bar{display:flex;align-items:center;gap:6px;padding:6px 8px;border-bottom:1px solid #dde2ea}
+.bar .b{width:30px;height:28px;display:flex;align-items:center;justify-content:center;font-size:16px}
+.addr{flex:1;background:#eef1f5;border-radius:16px;padding:5px 12px;font:500 12px "JetBrains Mono",monospace;white-space:nowrap;overflow:hidden}
+.star{width:30px;text-align:center;font-size:17px}
+.page{padding:12px 16px;font-size:14px;line-height:1.6;flex:1}
+.page h4{font:700 20px Georgia,serif;margin:0 0 6px}
+.lnk{color:#1a56c4;text-decoration:underline}
+/* simularea File Explorer */
+.fe{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.fetool{display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:var(--card);border-bottom:1px solid var(--line)}
+.fetool button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:5px 9px;font-size:14px;display:flex;gap:6px;align-items:center}
+.fetool button:disabled{opacity:.45}
+.fetool kbd{font-size:11px;padding:0 5px}
+.fepath{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line);font:500 14px "JetBrains Mono",monospace;flex-wrap:wrap}
+.fepath input{flex:1;min-width:140px;max-width:230px;border:1px solid var(--line);border-radius:8px;padding:5px 9px;font:inherit;background:var(--bg);color:var(--ink)}
+.felist{min-height:170px;padding:6px}
+.fi{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid transparent;background:none;border-radius:8px;padding:6px 8px}
+.fi:hover{background:var(--card)}
+.fi.sel{background:color-mix(in srgb,var(--c) 14%,var(--bg));border-color:var(--c)}
+.fi .ext{color:var(--mut);font-size:13px;margin-left:auto}
+.fi.cut{opacity:.5}
+.ren{display:flex;gap:8px;padding:8px 10px;background:var(--soft);flex-wrap:wrap;align-items:center}
+.ren input{flex:1;min-width:160px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:inherit;background:var(--bg);color:var(--ink)}
+.festat{padding:6px 10px;font-size:14px;color:var(--mut);border-top:1px solid var(--line);min-height:32px}
+.miss{display:grid;gap:6px;margin:10px 0}
+.miss div{display:flex;gap:10px;padding:8px 10px;border-radius:10px;background:var(--card);font-size:15px}
+.miss div.cur{outline:2px solid var(--c)}
+.miss div.ok{background:color-mix(in srgb,var(--ok) 12%,var(--bg))}
+.miss div i{font-style:normal;width:20px;flex:none}
+/* sortare / sloturi */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{border:1.5px solid var(--line);background:var(--bg);border-radius:99px;padding:7px 14px;font-weight:600}
+.chip.sel{border-color:var(--c);box-shadow:0 0 0 2px var(--c) inset}
+.chip.mono{font-family:"JetBrains Mono",monospace;font-size:15px}
+.slots{display:grid;gap:10px}
+@media(min-width:720px){.slots.s3{grid-template-columns:repeat(3,minmax(0,1fr))}.slots.s2{grid-template-columns:1fr 1fr}}
+.slot{border:2px dashed var(--line);border-radius:12px;padding:10px;min-height:86px;text-align:left;background:var(--bg)}
+.slot small{display:block;color:var(--mut);font-size:13px;margin-bottom:6px}
+.slot .in{display:flex;flex-wrap:wrap;gap:6px}
+.slot .in span{background:color-mix(in srgb,var(--ok) 14%,var(--bg));border:1px solid var(--ok);border-radius:8px;padding:3px 9px;font-weight:600}
+/* harta finală */
+.map{display:grid;gap:14px}
+@media(min-width:820px){.map{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.zone{border-top:6px solid var(--c);background:var(--card);border-radius:12px;padding:14px 16px}
+.zone h3{color:var(--c);margin-bottom:8px}
+.zone ul{margin:0;padding-left:18px;font-size:15px}
+.zone li{margin-bottom:4px}
+.zone .tp{margin-top:10px;font-size:14px;border-left:4px solid var(--red);padding-left:10px}
+.arrow{display:none}
+.score{font:700 40px "Space Grotesk",sans-serif;color:var(--c)}
+.res{display:grid;gap:8px;margin:10px 0}
+.res div{display:flex;justify-content:space-between;background:var(--card);border-radius:10px;padding:10px 14px}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <a class="hubl" href="index.html">← înapoi în hub</a>
+  <h1>Drumul informației</h1>
+  <p>De la calculatorul tău până la Internet · TIC, clasa a V-a · pregătire pentru testul de luni</p>
+</div></header>
+<main class="main" id="app"></main>
+
+<script>
+"use strict";
+/* ============================================================
+   CONȚINUT — din cele 3 prezentări ale profesorului (Sisteme de operare,
+   Operații cu fișiere și directoare, Internetul și World Wide Web).
+   ============================================================ */
+const KEY = "drumul-informatiei-v1";
+const LV = {
+ l1:{n:"01", c:"--l1", title:"Sistemul de operare", sub:"Calculatorul prinde viață", day:"joi"},
+ l2:{n:"02", c:"--l2", title:"Fișiere și foldere", sub:"Fiecare lucru la locul lui", day:"vineri"},
+ l3:{n:"03", c:"--l3", title:"Internetul și Web-ul", sub:"Drumurile și autobuzele", day:"sâmbătă"}
+};
+const THREAD = "Urmărim drumul unei teme de-a ta: o scrii pe un calculator pornit de <b>sistemul de operare</b>, o salvezi și o pui în ordine în <b>fișiere și foldere</b>, apoi o trimiți profesorului prin <b>Internet</b>.";
+
+/* ---------- Nivelul 1 ---------- */
+const L1 = [
+ {t:"hook", k:"Pornim cu o întrebare", h:"Ce se întâmplă când apeși butonul de pornire?",
+  body:`<p class="lead">Ecranul e negru. Apeși butonul. După câteva secunde apare desktopul și poți deschide Word ca să scrii tema la TIC.</p>
+  <p>Cine a lucrat în tot acest timp și ți-a pregătit totul?</p>
+  <div class="box"><b>Răspunsul: sistemul de operare.</b> Un calculator fără el seamănă cu o orchestră fără dirijor: instrumentele sunt acolo, dar nimeni nu le spune când și cum să cânte.</div>`},
+ {t:"cards", k:"Înțelege", h:"Întoarce fiecare cartonaș", cards:[
+  {ic:"🎼", t:"Sistemul de operare", s:"definiția de notat în caiet",
+   b:`<p class="def">Sistemul de operare este programul principal al calculatorului. Pornește odată cu el, coordonează componentele hardware și ne permite să folosim celelalte programe.</p><p class="ex">Fără el, calculatorul nu poate fi folosit: nicio aplicație nu ar porni.</p>`},
+  {ic:"🧱", t:"Patru straturi", s:"cine vorbește cu cine",
+   b:`<div class="layers"><div style="background:#5b6b86">Utilizatorul · tu, la tastatură și mouse</div><div style="background:#7a3fc2">Aplicațiile · Paint, Word, browserul, jocurile</div><div style="background:var(--l1)">Sistemul de operare · face legătura</div><div style="background:#3b3f4a">Hardware-ul · procesor, memorie, disc, ecran</div></div><p class="ex">Sistemul de operare stă la mijloc: între aplicații și hardware.</p>`},
+  {ic:"⚙️", t:"Ce face", s:"cinci roluri",
+   b:`<p>1. <b>pornește</b> calculatorul și îl pregătește de lucru<br>2. <b>coordonează hardware-ul</b>: tastatura, mouse-ul, ecranul, imprimanta<br>3. <b>pornește și închide aplicațiile</b> și le împarte memoria<br>4. <b>păstrează datele</b> în fișiere și foldere, pe disc<br>5. <b>protejează</b> calculatorul: conturi, parole, actualizări</p><div class="chain"><span>apeși A</span>→<span>sistemul de operare primește semnalul</span>→<span>A apare în aplicație</span></div>`},
+  {ic:"📱", t:"Exemple", s:"pe ce dispozitive",
+   b:`<p><b>Pe calculatoare:</b> Windows · macOS · Linux<br><b>Pe telefoane și tablete:</b> Android · iOS / iPadOS</p><p class="ex">Fiecare sistem de operare e construit pentru hardware-ul pe care rulează. În laboratorul școlii: Windows.</p>`},
+  {ic:"🖥️", t:"Desktopul", s:"suprafața de lucru",
+   b:`<p><b>Desktopul</b> · fundalul pe care lucrăm<br><b>Pictogramele</b> · imagini mici pentru programe și foldere<br><b>Butonul Start</b> · deschide meniul cu toate aplicațiile<br><b>Bara de activități</b> · aplicațiile fixate și cele deschise<br><b>Zona de notificare</b> · ceas, sunet, rețea, baterie</p>`},
+  {ic:"🪟", t:"Fereastra unei aplicații", s:"cinci părți",
+   b:`<p><b>Bara de titlu</b> · numele ferestrei; de aici o tragi cu mouse-ul<br><b>Minimizare · Maximizare · Închidere</b> · ascunde, mărește sau închide fereastra<br><b>Meniul (panglica)</b> · comenzile aplicației<br><b>Zona de lucru</b> · conținutul: un desen, un text, foldere<br><b>Bara de derulare</b> · vezi ce nu încape pe ecran</p><p class="ex">Salvează-ți lucrul înainte să închizi fereastra.</p>`},
+  {ic:"📄", t:"Fișierul și folderul", s:"cum sunt păstrate datele",
+   b:`<p class="def">Fișierul păstrează informații: un text, o imagine, un sunet. Are un nume și o extensie (ex.: tema1.docx). Extensia arată ce fel de fișier este.</p><p class="def">Folderul (directorul) grupează fișiere și alte foldere.</p><div class="chain"><span>tema1.docx · text</span><span>desen.png · imagine</span><span>melodie.mp3 · sunet</span></div>`},
+  {ic:"🌳", t:"Arborele și calea", s:"foldere în foldere",
+   b:`<div class="tree">D:
+└ Elevi
+  └ Elev_01
+    └ TIC
+      └ tema1.docx</div><p><b>Calea:</b> <span class="mono">D:\\Elevi\\Elev_01\\TIC\\tema1.docx</span> = drumul de la unitatea de stocare până la fișier, folder cu folder, despărțite prin „\\”.</p><p class="ex">Unitatea e rădăcina, folderele sunt ramurile, fișierele sunt frunzele. Unitățile primesc litere: C:, D:, E:. RAM-ul se golește la oprire, deci ce vrei să păstrezi salvezi pe un suport de stocare.</p>`}
+ ]},
+ {t:"act", k:"Explorează", h:"Găsește pe ecran", act:"desktop"},
+ {t:"quiz", k:"Verifică", h:"Șase întrebări", qs:[
+  {ty:"ch", q:"Sistemul de operare este:", o:["programul principal al calculatorului","un periferic de intrare","o aplicație de desenat","un fișier păstrat pe disc"], a:0,
+   r:"Regula: sistemul de operare e programul principal. Pornește odată cu calculatorul și coordonează hardware-ul."},
+  {ty:"or", q:"Pune straturile în ordine, de sus în jos.", it:["Utilizatorul","Aplicațiile","Sistemul de operare","Hardware-ul"],
+   r:"Regula: tu folosești aplicațiile, aplicațiile trec prin sistemul de operare, iar el coordonează hardware-ul."},
+  {ty:"ch", q:"Care NU este sistem de operare?", o:["Chrome","Windows","Android","Linux"], a:0,
+   r:"Regula: Chrome e un browser, adică o aplicație. Windows, Android, Linux sunt sisteme de operare."},
+  {ty:"tf", q:"Butonul Minimizare închide programul.", a:false,
+   r:"Regula: Minimizare ascunde fereastra, dar programul rămâne deschis în bara de activități. Închiderea îl oprește."},
+  {ty:"ma", q:"Potrivește elementul cu rolul lui.", p:[["Butonul Start","meniul cu toate aplicațiile"],["Bara de activități","aplicațiile fixate și deschise"],["Zona de notificare","ceas, sunet, rețea, baterie"],["Bara de titlu","numele ferestrei"]],
+   r:"Regula: fiecare element de interfață are un singur rol principal."},
+  {ty:"ch", q:"În calea C:\\Teme\\Romana\\compunere.docx, în ce folder stă direct fișierul?", o:["Romana","C:","Teme","compunere"], a:0,
+   r:"Regula: calea merge de la unitate spre fișier; folderul scris chiar înaintea fișierului e cel în care stă."}
+ ]},
+ {t:"traps", k:"Capcane de test", h:"Atenție la acestea", traps:[
+  {h:"Sistem de operare ≠ aplicație", a:["Sistemul de operare","Windows, macOS, Linux, Android, iOS. Pornește odată cu calculatorul și le coordonează pe toate."], b:["Aplicația","Paint, Word, Chrome, jocurile. Rulează pe sistemul de operare."]},
+  {h:"Minimizare ≠ Închidere", a:["Minimizare","Fereastra se ascunde în bara de activități. Programul rămâne deschis."], b:["Închidere","Programul se oprește. Ce n-ai salvat se pierde."]},
+  {h:"Fișier ≠ folder", a:["Fișierul","Conține informația: un text, o imagine, un sunet. Are nume și extensie."], b:["Folderul","Grupează fișiere și alte foldere, ca un dosar."]},
+  {h:"Numele ≠ extensia", a:["Numele","tema1 — spune ce e în fișier."], b:["Extensia",".docx — partea de după punct; arată ce fel de fișier e."]}
+ ]},
+ {t:"end"}
+];
+
+/* ---------- Nivelul 2 ---------- */
+const L2 = [
+ {t:"hook", k:"Pornim cu o problemă", h:"Desktopul lui Elev_07 e un haos",
+  body:`<p class="lead">Ai scris tema și ai salvat-o. Dar unde? Pe desktop sunt 12 fișiere aruncate la întâmplare:</p>
+  <div class="chain"><span>Document1.docx</span><span>IMG_4521.jpg</span><span>Copie (2) din tema mate.docx</span><span>referat_final_final2.docx</span><span>fsdfg.txt</span><span>melodie.mp3</span><span>Folder nou</span><span>…</span></div>
+  <div class="box"><b>Misiunea de azi:</b> facem ordine. Fiecare fișier în folderul lui, cu un nume clar și fără dubluri. Un fișier bine organizat se găsește în 10 secunde.</div>`},
+ {t:"cards", k:"Înțelege", h:"Trusa de unelte", cards:[
+  {ic:"🧰", t:"Scurtăturile", s:"opt taste de știut",
+   b:`<p><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd> folder nou · <kbd>F2</kbd> redenumire<br><kbd>Ctrl</kbd>+<kbd>C</kbd> copiere · <kbd>Ctrl</kbd>+<kbd>X</kbd> decupare (pentru mutare)<br><kbd>Ctrl</kbd>+<kbd>V</kbd> lipire · <kbd>Delete</kbd> ștergere<br><kbd>Ctrl</kbd>+<kbd>E</kbd> căutare în folder · <kbd>Ctrl</kbd>+<kbd>Z</kbd> anulare</p><p class="ex">Toate comenzile se găsesc și în meniul de la clic dreapta pe un fișier sau folder.</p>`},
+  {ic:"🗄️", t:"Creăm foldere", s:"întâi facem „dulapul”",
+   b:`<p>În File Explorer: clic dreapta într-un loc liber → Nou → Folder, scrii numele, Enter. Sau mai repede: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd>.</p><p class="ex">Un folder poate fi creat oriunde: pe Desktop, în Documente, pe stick sau în interiorul altui folder. Întâi faci dulapul, apoi pui lucrurile în el.</p>`},
+  {ic:"🏷️", t:"Dăm nume bune", s:"F2 → scrii → Enter",
+   b:`<p><b>Așa nu:</b> Document1.docx, fsdfg.txt<br><b>Așa da:</b> Referat_plante_v2.docx, Excursie_Paltinis.jpg</p><p><b>Atenție la extensie:</b> schimbi doar numele. Partea de după punct (.docx, .jpg) rămâne neatinsă.</p><p>Interzise în nume: <span class="mono">\\ / : * ? " &lt; &gt; |</span></p>`},
+  {ic:"📋", t:"Copiere sau mutare?", s:"par la fel, dar nu sunt",
+   b:`<p><b>Copiere</b> <kbd>Ctrl</kbd>+<kbd>C</kbd> apoi <kbd>Ctrl</kbd>+<kbd>V</kbd>: fișierul rămâne și în locul vechi. Acum sunt două.</p><p><b>Mutare</b> <kbd>Ctrl</kbd>+<kbd>X</kbd> apoi <kbd>Ctrl</kbd>+<kbd>V</kbd>: fișierul pleacă din locul vechi. Rămâne unul singur.</p><p class="ex">Întrebarea care te ajută: „Vreau ca fișierul să rămână și acolo unde era?” Da → copiere. Nu → mutare. Pe litera X stă „foarfeca”.</p>`},
+  {ic:"🖱️", t:"Cu mouse-ul, prin tragere", s:"aici e capcana",
+   b:`<p>Pe <b>același disc</b>, tragerea <b>mută</b> fișierul.<br>Pe <b>alt disc sau pe stick</b>, tragerea îl <b>copiază</b>.</p><p class="ex">Nu ești sigur? Folosește tastele. Mai multe fișiere deodată: <kbd>Ctrl</kbd> + clic pe fiecare.</p>`},
+  {ic:"🗑️", t:"Ștergem ce nu mai trebuie", s:"Coșul e a doua șansă",
+   b:`<div class="chain"><span>fișierul selectat</span>→<kbd>Delete</kbd>→<span>Coșul de reciclare</span>→<span>Golire coș = șters definitiv</span></div><p><b>Restaurare (Restore):</b> fișierul revine la locul lui.</p><p><b>Fără coș:</b> <kbd>Shift</kbd>+<kbd>Delete</kbd> și ștergerea de pe stick-ul USB. Gândește-te de două ori.</p><p>Ai greșit chiar acum? <kbd>Ctrl</kbd>+<kbd>Z</kbd> anulează ultima operație.</p>`},
+  {ic:"🔎", t:"Detectivul de fișiere", s:"când nu știi unde ai salvat",
+   b:`<p>Bara de căutare e în colțul din dreapta-sus al ferestrei, sau <kbd>Ctrl</kbd>+<kbd>E</kbd>.</p><p>Scrii <b>doar o parte din nume</b>: „plante” găsește și Referat_plante_v2.docx.<br>Cauți <b>după tip</b>: <span class="mono">*.jpg</span> găsește toate pozele.<br>Căutarea se face în folderul deschis și în subfolderele lui.</p>`}
+ ]},
+ {t:"act", k:"Explorează", h:"Misiunea în File Explorer", act:"fe"},
+ {t:"quiz", k:"Verifică", h:"Șase întrebări", qs:[
+  {ty:"ch", q:"Vrei tema pe stick, dar și pe calculator. Ce faci?", o:["copiere: Ctrl + C, apoi Ctrl + V","mutare: Ctrl + X, apoi Ctrl + V","redenumire cu tasta F2","ștergere, apoi restaurare"], a:0,
+   r:"Regula: vrei să rămână și în locul vechi? Da → copiere."},
+  {ty:"ma", q:"Potrivește tasta cu operația.", p:[["F2","redenumire"],["Ctrl + X","decupare (pentru mutare)"],["Ctrl + E","căutare"],["Ctrl + Z","anulare"]],
+   r:"Regula: F2 redenumește, Ctrl + X decupează, Ctrl + E caută, Ctrl + Z anulează."},
+  {ty:"or", q:"Pune în ordine pașii pentru a muta un fișier.", it:["Selectezi fișierul","Apeși Ctrl + X","Deschizi folderul nou","Apeși Ctrl + V"],
+   r:"Regula: întâi tai fișierul din locul vechi, apoi îl lipești în locul nou."},
+  {ty:"tf", q:"Shift + Delete trimite fișierul în Coșul de reciclare.", a:false,
+   r:"Regula: Shift + Delete șterge definitiv, fără coș. Delete simplu trimite în coș."},
+  {ty:"ch", q:"Care nume NU poate fi dat unui fișier?", o:["tema:mate.docx","tema_mate.docx","Tema_matematica.docx","tema mate v2.docx"], a:0,
+   r:"Regula: caracterele \\ / : * ? \" < > | sunt interzise în nume. Aici e „:”."},
+  {ty:"tf", q:"Tragi un fișier cu mouse-ul în alt folder de pe același disc. Fișierul se mută.", a:true,
+   r:"Regula: pe același disc tragerea mută; pe alt disc sau pe stick tragerea copiază."}
+ ]},
+ {t:"traps", k:"Capcane de test", h:"Atenție la acestea", traps:[
+  {h:"Copiere ≠ mutare", a:["Copiere · Ctrl + C, Ctrl + V","Fișierul rămâne și în locul vechi. Sunt două."], b:["Mutare · Ctrl + X, Ctrl + V","Fișierul pleacă din locul vechi. Rămâne unul."]},
+  {h:"Delete ≠ Shift + Delete", a:["Delete","Fișierul ajunge în Coș. Îl poți restaura."], b:["Shift + Delete (și ștergerea de pe stick)","Șters definitiv, fără coș. Nu se mai poate recupera."]},
+  {h:"Redenumire: doar numele", a:["Corect","Excursie_Paltinis.jpg — .jpg a rămas."], b:["Încă nu","Excursie_Paltinis — fără extensie, calculatorul nu mai știe ce fel de fișier e."]},
+  {h:"Ctrl + Z ≠ Coșul de reciclare", a:["Ctrl + Z","Anulează ultima operație, chiar acum."], b:["Coșul + Restaurare","Aduce înapoi un fișier șters cu Delete, și mai târziu."]}
+ ]},
+ {t:"end"}
+];
+
+/* ---------- Nivelul 3 ---------- */
+const L3 = [
+ {t:"hook", k:"Pornim cu o întrebare", h:"Ce ai făcut ieri pe Internet?",
+  body:`<div class="chain"><span>filmulețe</span><span>mesaje</span><span>jocuri</span><span>teme</span><span>muzică</span><span>căutări</span></div>
+  <p class="lead">Fiecare activitate folosește alt <b>serviciu</b> al Internetului.</p>
+  <div class="box">Tema ta e salvată și pusă în ordine. Acum trebuie să ajungă la profesor, pe Classroom. Pe ce drum merge?</div>`},
+ {t:"cards", k:"Înțelege", h:"Întoarce fiecare cartonaș", cards:[
+  {ic:"🕸️", t:"Internetul", s:"o rețea de rețele",
+   b:`<p class="def">Internetul leagă între ele milioane de rețele din toată lumea.</p><p class="ex">Rețeaua de acasă, cea de la școală, cea de la o firmă — toate sunt legate prin Internet.</p><p><b>Ce îți trebuie ca să intri:</b> un dispozitiv (calculator, tabletă, telefon, televizor) · o conexiune (Wi-Fi, cablu, date mobile) · o aplicație (browserul, e-mailul, aplicația de mesaje).</p>`},
+  {ic:"🚌", t:"Internet ≠ Web", s:"atenție la cuvinte",
+   b:`<p><b>Internetul</b> = rețeaua: calculatoare și cabluri legate în toată lumea. Ca rețeaua de drumuri a unei țări.</p><p><b>Web-ul</b> = unul dintre serviciile care folosesc rețeaua: paginile web. Ca autobuzele care circulă pe drumuri.</p><p class="ex">Pe aceleași „drumuri” circulă și e-mailul, apelurile video, jocurile.</p>`},
+  {ic:"🧭", t:"Serviciile Internetului", s:"ce putem face",
+   b:`<p>World Wide Web · pagini și site-uri<br>Poșta electronică · e-mail<br>Mesagerie · chat, mesaje<br>Apeluri video · vorbim și ne vedem<br>Stocare în cloud · fișiere păstrate online<br>Streaming · filme și muzică<br>Jocuri online · cu alți jucători<br>Învățare online · ex.: Classroom</p>`},
+  {ic:"📃", t:"Pagină, site, link", s:"pânza de pagini",
+   b:`<p><b>Pagina web</b> · un document cu text, imagini și filmulețe, deschis în browser<br><b>Site-ul web</b> · mai multe pagini ale aceleiași școli, firme sau persoane<br><b>Linkul</b> · un cuvânt sau o imagine pe care dai clic ca să ajungi la altă pagină</p><p class="ex">Pe un link, săgeata mouse-ului se transformă într-o mânuță.</p>`},
+  {ic:"🔗", t:"Adresa unei pagini (URL)", s:"trei părți",
+   b:`<div class="url3"><span class="u1">https://</span><span class="u2">ro.wikipedia.org</span><span class="u3">/wiki/Sibiu</span></div><p><span class="u1">https://</span> felul în care se trimite pagina; „s” și lacătul arată o conexiune securizată<br><span class="u2">ro.wikipedia.org</span> numele site-ului (domeniul): unde se află pagina; .org, .ro, .com arată tipul sau țara<br><span class="u3">/wiki/Sibiu</span> pagina din site</p><p class="ex">O scrii în bara de adrese. O literă greșită te duce pe altă pagină sau la o eroare.</p>`},
+  {ic:"🌐", t:"Browser ≠ motor de căutare", s:"nu le confunda",
+   b:`<p><b>Browserul</b> e programul cu care deschizi pagini web — fereastra prin care le vezi: Google Chrome, Microsoft Edge, Mozilla Firefox, Safari.</p><p><b>Motorul de căutare</b> e un site care caută pagini pentru tine: Google, Bing.</p>`},
+  {ic:"🧩", t:"Fereastra browserului", s:"șase părți",
+   b:`<p><b>File (taburi)</b> · o filă pentru fiecare pagină; „+” = filă nouă<br><b>Înapoi · Înainte</b> · pagina dinainte · pagina următoare<br><b>Reîncarcă · Acasă</b> · încarcă din nou · pagina de pornire<br><b>Bara de adrese</b> · scrii adresa și apeși Enter<br><b>Favorite (steluța)</b> · păstrezi adresa unei pagini<br><b>Pagina și linkurile</b> · linkurile sunt colorate sau subliniate</p>`},
+  {ic:"⌨️", t:"Navigarea, pe taste", s:"de la o pagină la alta",
+   b:`<p>Scrii adresa → <kbd>Enter</kbd> · dai clic pe un link<br>Înapoi: <kbd>Alt</kbd>+<kbd>←</kbd> · filă nouă: <kbd>Ctrl</kbd>+<kbd>T</kbd><br>Favorite: <kbd>Ctrl</kbd>+<kbd>D</kbd> · reîncarci: <kbd>F5</kbd><br>Treci între file: <kbd>Ctrl</kbd>+<kbd>Tab</kbd> · închizi fila: <kbd>Ctrl</kbd>+<kbd>W</kbd></p>`},
+  {ic:"🛡️", t:"Navigăm în siguranță", s:"trei reguli",
+   b:`<p>1. Intră pe adrese pe care le cunoști sau pe care ți le dă profesorul.<br>2. Nu da clic pe ferestre care spun că ai câștigat ceva sau că ai un virus.<br>3. Dacă vezi ceva care te sperie sau te supără, închide pagina și spune unui adult.</p><p class="ex">Adulți care te pot ajuta: părinții, dirigintele, profesorii, psihologul școlii · Telefonul Copilului: 116 111</p>`}
+ ]},
+ {t:"act", k:"Explorează", h:"Fereastra browserului", act:"browser"},
+ {t:"act", k:"Explorează", h:"Desfă adresa și sortează", act:"url"},
+ {t:"quiz", k:"Verifică", h:"Șase întrebări", qs:[
+  {ty:"tf", q:"Internetul și Web-ul sunt același lucru.", a:false,
+   r:"Regula: Internetul e rețeaua (drumurile); Web-ul e unul dintre serviciile ei (autobuzele)."},
+  {ty:"ch", q:"Google este:", o:["un motor de căutare","un browser, ca Chrome","un sistem de operare","o rețea de calculatoare"], a:0,
+   r:"Regula: browserul e fereastra prin care vezi paginile; motorul de căutare e un site care caută pagini pentru tine."},
+  {ty:"ma", q:"Potrivește situația cu serviciul.", p:[["Vorbești cu bunica și o vezi","apel video"],["Nu vrei să pierzi pozele","stocare în cloud"],["Te uiți la un film online","streaming"],["Trimiți tema pe Classroom","învățare online"]],
+   r:"Regula: fiecare activitate folosește alt serviciu al Internetului."},
+  {ty:"or", q:"Pune în ordine părțile adresei https://www.erischool.ro/orar", it:["https://","www.erischool.ro","/orar"],
+   r:"Regula: întâi felul în care se trimite pagina, apoi numele site-ului, apoi pagina din site."},
+  {ty:"ch", q:"Mai multe pagini ale aceleiași școli formează:", o:["un site web","un link","o filă","un browser"], a:0,
+   r:"Regula: pagina e un document; site-ul e un grup de pagini ale aceleiași școli, firme sau persoane."},
+  {ty:"ch", q:"Ce scurtătură deschide o filă nouă în browser?", o:["Ctrl + T","Ctrl + D","F5","Alt + ←"], a:0,
+   r:"Regula: Ctrl + T = filă nouă; Ctrl + D = favorite; F5 = reîncarcă; Alt + ← = înapoi."}
+ ]},
+ {t:"traps", k:"Capcane de test", h:"Atenție la acestea", traps:[
+  {h:"Internet ≠ Web", a:["Internetul","Rețeaua de rețele: drumurile."], b:["Web-ul","Paginile web: unul dintre autobuzele de pe drumuri. Mai circulă e-mailul, apelurile video, jocurile."]},
+  {h:"Browser ≠ motor de căutare", a:["Browserul","Programul-fereastră: Chrome, Edge, Firefox, Safari."], b:["Motorul de căutare","Site-ul care caută pagini: Google, Bing."]},
+  {h:"Pagină ≠ site", a:["Pagina web","Un singur document deschis în browser."], b:["Site-ul web","Mai multe pagini ale aceleiași școli, firme sau persoane."]},
+  {h:"Ctrl + T ≠ Ctrl + D", a:["Ctrl + T","Filă nouă (T de la tab)."], b:["Ctrl + D","Adaugă pagina la favorite (steluța)."]}
+ ]},
+ {t:"end"}
+];
+const STEPS = {l1:L1, l2:L2, l3:L3};
+
+/* ---------- Mini-testul final: amestecat ---------- */
+const FINAL = [
+ {lv:"l1", ty:"ch", q:"Ce face sistemul de operare?", o:["coordonează hardware-ul și pornește aplicațiile","face calculele în locul procesorului","transformă curentul de la priză","caută pagini pe Internet"], a:0,
+  r:"Regula: sistemul de operare pornește calculatorul, coordonează hardware-ul, pornește aplicațiile, păstrează datele și protejează."},
+ {lv:"l3", ty:"ch", q:"Chrome, Edge și Firefox sunt:", o:["browsere","motoare de căutare","sisteme de operare","site-uri web"], a:0,
+  r:"Regula: browserul e programul cu care deschizi pagini web. Google și Bing sunt motoare de căutare."},
+ {lv:"l2", ty:"ch", q:"Pozele de pe Desktop trebuie să ajungă în folderul Poze, fără să rămână pe Desktop. Ce faci?", o:["Ctrl + X, apoi Ctrl + V","Ctrl + C, apoi Ctrl + V","F2","Ctrl + E"], a:0,
+  r:"Regula: fișierul pleacă din locul vechi → mutare: Ctrl + X, apoi Ctrl + V."},
+ {lv:"l1", ty:"tf", q:"Un folder poate conține alte foldere.", a:true,
+  r:"Regula: folderele sunt ramurile arborelui; într-un folder pot fi oricâte alte foldere."},
+ {lv:"l3", ty:"tf", q:"Lacătul de lângă adresă arată o conexiune securizată.", a:true,
+  r:"Regula: „s” din https și lacătul arată o conexiune securizată."},
+ {lv:"l2", ty:"tf", q:"Un fișier șters de pe stick-ul USB ajunge în Coșul de reciclare.", a:false,
+  r:"Regula: ștergerea de pe stick și Shift + Delete nu trec prin coș: fișierul e șters definitiv."},
+ {lv:"l1", ty:"ma", q:"Potrivește fișierul cu ce conține.", p:[["tema1.docx","text"],["desen.png","imagine"],["melodie.mp3","sunet"]],
+  r:"Regula: extensia, partea de după punct, arată ce fel de fișier e."},
+ {lv:"l3", ty:"ch", q:"În adresa https://ro.wikipedia.org/wiki/Sibiu, numele site-ului este:", o:["ro.wikipedia.org","https://","/wiki/Sibiu","Sibiu"], a:0,
+  r:"Regula: după https:// vine numele site-ului, apoi pagina din site."},
+ {lv:"l2", ty:"ch", q:"Ai mutat greșit un fișier acum două secunde. Ce apeși?", o:["Ctrl + Z","Delete","Ctrl + C","F5"], a:0,
+  r:"Regula: Ctrl + Z anulează ultima operație."},
+ {lv:"l1", ty:"ch", q:"Arăt ora și dacă ești conectat la rețea. Cine sunt?", o:["zona de notificare","bara de titlu","butonul Start","pictograma"], a:0,
+  r:"Regula: zona de notificare, în dreapta-jos: ceas, sunet, rețea, baterie."}
+];
+
+/* ============================================================
+   STARE
+   ============================================================ */
+let S = {done:{}, step:{l1:0,l2:0,l3:0}, final:null};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s) S=Object.assign(S,s);}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
+const $=(s,r=document)=>r.querySelector(s);
+const app=$("#app");
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+let view={name:"home"}, cleanup=null;
+function setC(v){document.documentElement.style.setProperty("--c","var("+v+")");}
+function go(v){ if(cleanup){cleanup();cleanup=null;} view=v; render(); window.scrollTo({top:0}); }
+const unlocked=id=>id==="l1"||(id==="l2"&&S.done.l1)||(id==="l3"&&S.done.l2)||(id==="fin"&&S.done.l3);
+
+/* ============================================================
+   ACASĂ
+   ============================================================ */
+function home(){
+  setC("--l1");
+  const st=id=>S.done[id]?"✓ terminat":(S.step[id]?"în lucru":(unlocked(id)?"deschis":"🔒 după nivelul anterior"));
+  const stop=(id)=>{const L=LV[id];return `<button class="stop ${S.done[id]?"done":""}" style="--c:var(${L.c})" data-go="${id}" ${unlocked(id)?"":"disabled"}>
+     <span class="n">NIVELUL ${L.n} · ${L.day}</span><b>${L.title}</b><small>${L.sub}</small><span class="st">${st(id)}</span></button>`;};
+  const fin=`<button class="stop ${S.final?"done":""}" style="--c:var(--red)" data-go="fin" ${unlocked("fin")?"":"disabled"}>
+     <span class="n">FINAL · duminică</span><b>Harta și mini-testul</b><small>totul se leagă · 10 întrebări</small><span class="st">${S.final?"✓ "+S.final.score+" din 10":(unlocked("fin")?"deschis":"🔒 după nivelul 03")}</span></button>`;
+  const n=["l1","l2","l3"].filter(i=>S.done[i]).length;
+  app.innerHTML=`<h2>Ai o misiune</h2>
+   <div class="thread"><b>Firul roșu.</b> ${THREAD}</div>
+   <p class="say">Trei niveluri, câte unul pe zi, apoi harta și mini-testul. Fiecare nivel durează cam 5 minute. Progresul se păstrează pe acest dispozitiv. Niveluri terminate: <b>${n} din 3</b>.</p>
+   <div class="route">${stop("l1")}${stop("l2")}${stop("l3")}${fin}</div>`;
+  app.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const id=b.dataset.go; go(id==="fin"?{name:"map"}:{name:"lvl",id});});
+}
+
+/* ============================================================
+   NIVEL: pași
+   ============================================================ */
+function lvl(){
+  const id=view.id, L=LV[id], steps=STEPS[id];
+  setC(L.c);
+  let i=Math.min(S.step[id]||0, steps.length-1);
+  const step=steps[i];
+  const dots=steps.map((_,k)=>`<i class="${k<=i?"on":""}"></i>`).join("");
+  app.innerHTML=`<div class="top"><span class="tt">Nivelul ${L.n} · ${L.title}</span><button class="btn sec" id="toHome">Harta misiunii</button></div>
+   <div class="dots">${dots}</div><div id="stepBody"></div>
+   <div class="nav"><button class="btn sec" id="prev" ${i===0?"disabled":""}>Înapoi</button><span class="hint" id="hint"></span><button class="btn" id="next">Mai departe</button></div>`;
+  $("#toHome").onclick=()=>go({name:"home"});
+  $("#prev").onclick=()=>{S.step[id]=i-1;save();go(view);};
+  const body=$("#stepBody"), next=$("#next"), hint=$("#hint");
+  const ready=(ok,msg)=>{next.disabled=!ok;hint.textContent=ok?"":(msg||"");};
+  next.onclick=()=>{
+    if(step.t==="end"){S.done[id]=true;S.step[id]=0;save();go({name:"home"});return;}
+    S.step[id]=i+1;save();go(view);
+  };
+  if(step.t==="hook"){ body.innerHTML=`<div class="kicker">${step.k}</div><h2>${step.h}</h2>${step.body}`; ready(true); }
+  if(step.t==="cards"){ renderCards(body,step,ready); }
+  if(step.t==="act"){ body.innerHTML=`<div class="kicker">${step.k}</div><h2>${step.h}</h2><div id="actBody"></div>`; ACT[step.act]($("#actBody"),ready); }
+  if(step.t==="quiz"){ body.innerHTML=`<div class="kicker">${step.k}</div><h2>${step.h}</h2><p class="say">Dacă un răspuns e „încă nu”, citești regula și mai încerci. Nu se scade nimic.</p><div id="qs"></div>`;
+    runQuiz($("#qs"),step.qs,{practice:true,onAll:()=>ready(true)}); ready(false,"Răspunde la toate ca să mergi mai departe"); }
+  if(step.t==="traps"){ renderTraps(body,step); ready(true); }
+  if(step.t==="end"){
+    const nx={l1:"Mâine: nivelul 02, fișierele și folderele.",l2:"Mâine: nivelul 03, Internetul și Web-ul.",l3:"Duminică: harta care leagă tot și mini-testul."}[id];
+    body.innerHTML=`<div class="kicker">Nivel terminat</div><h2>Stația ${L.n} e pe hartă</h2>
+     <div class="thread"><b>Firul roșu.</b> ${{l1:"Calculatorul e pornit, sistemul de operare coordonează totul, iar tema ta e un fișier cu nume și extensie.",l2:"Tema ta stă acum în folderul potrivit, cu un nume clar. O găsești în 10 secunde.",l3:"Tema ta pleacă pe drumurile Internetului, prin serviciul de învățare online, spre Classroom."}[id]}</div>
+     <p>${nx}</p><p class="say">Ce ai lucrat azi rămâne salvat. Fișa pe hârtie de azi o faci după lecție.</p>`;
+    next.textContent="Înapoi la hartă"; ready(true);
+  }
+}
+
+function renderCards(body,step,ready){
+  body.innerHTML=`<div class="kicker">${step.k}</div><h2>${step.h}</h2><p class="say">Atinge un cartonaș ca să-l întorci. Când le-ai citit pe toate, mergi mai departe.</p>
+   <div class="cards">${step.cards.map((c,k)=>`<button class="flip" data-k="${k}"><div class="fr"><span class="ic">${c.ic}</span><span><b>${c.t}</b><small>${c.s}</small></span></div><div class="tap">Atinge ca să citești</div><div class="bk">${c.b}</div></button>`).join("")}</div>`;
+  const seen=new Set();
+  const upd=()=>ready(seen.size===step.cards.length,`Cartonașe citite: ${seen.size} din ${step.cards.length}`);
+  body.querySelectorAll(".flip").forEach(b=>b.onclick=()=>{b.classList.toggle("open");seen.add(b.dataset.k);upd();});
+  upd();
+}
+
+function renderTraps(body,step){
+  body.innerHTML=`<div class="kicker">${step.k}</div><h2>${step.h}</h2><p class="say">Acestea sunt întrebările care se confundă cel mai des la test.</p>
+   ${step.traps.map((t,k)=>`<div class="trap" data-k="${k}"><h3>⚠ ${t.h}</h3><button class="btn sec">Arată-mi diferența</button>
+   <div class="cmp"><div><b>${t.a[0]}</b>${t.a[1]}</div><div><b>${t.b[0]}</b>${t.b[1]}</div></div></div>`).join("")}`;
+  body.querySelectorAll(".trap").forEach(d=>{const b=d.querySelector("button");b.onclick=()=>{d.classList.toggle("open");b.textContent=d.classList.contains("open")?"Ascunde":"Arată-mi diferența";};});
+}
+
+/* ============================================================
+   ÎNTREBĂRI (exersare: se reia până iese; test: o singură încercare)
+   ============================================================ */
+function runQuiz(root,qs,opt){
+  let firstTry=qs.map(()=>null), doneN=0, streak=0;
+  const finishOne=(k,ok)=>{ if(firstTry[k]===null) firstTry[k]=ok; };
+  qs.forEach((q,k)=>{
+    const d=document.createElement("div"); d.className="q";
+    d.innerHTML=`<div class="qn">${k+1} din ${qs.length}</div><div class="qt">${esc(q.q)}</div><div class="qa"></div><div class="fbx"></div>`;
+    root.appendChild(d);
+    const qa=d.querySelector(".qa"), fbx=d.querySelector(".fbx");
+    const say=(ok,txt)=>{fbx.innerHTML=`<div class="fb ${ok?"yes":"not"}"><b>${ok?"Da.":"Încă nu."}</b>${esc(txt)}</div>`;};
+    const wrong=()=>{ finishOne(k,false); streak++; if(opt.practice&&streak>=2) offerBreak(); };
+    const solved=()=>{ finishOne(k,true); streak=0; d.classList.add("qdone"); doneN++; if(doneN===qs.length&&opt.onAll) opt.onAll(firstTry); };
+    const after=(ok)=>{ if(!opt.practice){ d.classList.add("qdone"); doneN++; if(doneN===qs.length) opt.onAll(firstTry); } };
+    if(q.ty==="ch"||q.ty==="tf"){
+      let opts, correct;
+      if(q.ty==="tf"){opts=["Adevărat","Fals"];correct=q.a?0:1;}
+      else{const idx=shuffle(q.o.map((_,j)=>j));opts=idx.map(j=>q.o[j]);correct=idx.indexOf(q.a);}
+      qa.innerHTML=`<div class="opts ${opts.length===2?"two":""}">${opts.map((o,j)=>`<button class="opt" data-j="${j}">${esc(o)}</button>`).join("")}</div>`;
+      qa.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+        const j=+b.dataset.j, ok=j===correct;
+        if(ok){ b.classList.add("ok"); qa.querySelectorAll(".opt").forEach(x=>x.disabled=true); say(true,q.r); if(opt.practice) solved(); else {finishOne(k,true);after(true);} }
+        else if(opt.practice){ b.classList.add("no"); b.disabled=true; say(false,q.r); wrong(); }
+        else { b.classList.add("no"); qa.querySelectorAll(".opt")[correct].classList.add("ok"); qa.querySelectorAll(".opt").forEach(x=>x.disabled=true); say(false,q.r); finishOne(k,false); after(false); }
+      });
+    }
+    if(q.ty==="ma"){
+      const L=q.p.map(p=>p[0]), R=shuffle(q.p.map(p=>p[1]));
+      qa.innerHTML=`<p class="say">Atinge un element din stânga, apoi perechea lui din dreapta.</p><div class="match"><div class="col">${L.map((x,j)=>`<button class="opt" data-l="${j}">${esc(x)}</button>`).join("")}</div><div class="col">${R.map(x=>`<button class="opt" data-r="${esc(x)}">${esc(x)}</button>`).join("")}</div></div>`;
+      let sel=null, left=q.p.length, miss=false;
+      qa.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{qa.querySelectorAll("[data-l]").forEach(x=>x.classList.remove("sel"));sel=+b.dataset.l;b.classList.add("sel");});
+      qa.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{
+        if(sel===null){fbx.innerHTML=`<div class="fb not"><b>Întâi stânga.</b>Atinge mai întâi un element din coloana din stânga.</div>`;return;}
+        const lb=qa.querySelector(`[data-l="${sel}"]`);
+        if(q.p[sel][1]===b.dataset.r){ lb.classList.remove("sel");lb.classList.add("ok");lb.disabled=true;b.classList.add("ok");b.disabled=true;sel=null;left--;fbx.innerHTML="";
+          if(left===0){ say(true,q.r); if(opt.practice){ if(miss) finishOne(k,false); solved(); } else {finishOne(k,!miss);after(!miss);} } }
+        else if(opt.practice){ miss=true; say(false,q.r); wrong(); }
+        else { miss=true; finishOne(k,false); say(false,q.r+" Perechile corecte: "+q.p.map(p=>p[0]+" → "+p[1]).join("; ")+"."); qa.querySelectorAll(".opt").forEach(x=>x.disabled=true); after(false); }
+      });
+    }
+    if(q.ty==="or"){
+      const items=shuffle(q.it.map((_,j)=>j)); let pos=0, miss=false;
+      qa.innerHTML=`<p class="say">Atinge pe rând, în ordinea corectă.</p><div class="ordl">${items.map(j=>`<button class="chip" data-j="${j}">${esc(q.it[j])}</button>`).join("")}</div><div class="picked"></div>`;
+      const picked=qa.querySelector(".picked");
+      qa.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{
+        const j=+b.dataset.j;
+        if(j===pos){ b.classList.add("hidden"); picked.insertAdjacentHTML("beforeend",`<div>${esc(q.it[j])}</div>`); pos++; fbx.innerHTML="";
+          if(pos===q.it.length){ say(true,q.r); if(opt.practice){ if(miss) finishOne(k,false); solved(); } else {finishOne(k,!miss);after(!miss);} } }
+        else if(opt.practice){ miss=true; say(false,q.r); wrong(); }
+        else { miss=true; finishOne(k,false); say(false,q.r+" Ordinea: "+q.it.join(" → ")+"."); qa.querySelectorAll(".chip").forEach(x=>x.disabled=true); after(false); }
+      });
+    }
+  });
+  function offerBreak(){
+    if($("#brk")) return;
+    root.insertAdjacentHTML("afterbegin",`<div class="stop2" id="brk"><b>Pauză?</b> Întrebările astea cer citite de două ori. Poți să mai încerci acum sau să te oprești aici — tot ce ai făcut rămâne salvat și reiei de la întrebările astea.<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn sec" id="brkGo">Mai încerc</button><button class="btn" id="brkStop">Ajunge pe azi</button></div></div>`);
+    $("#brkGo").onclick=()=>{$("#brk").remove();streak=0;};
+    $("#brkStop").onclick=()=>go({name:"home"});
+  }
+}
+
+/* ============================================================
+   ACTIVITĂȚI
+   ============================================================ */
+const ACT={};
+function hotspots(root,html,targets,ready,intro){
+  root.innerHTML=`<p class="say">${intro}</p><div class="find" id="find"></div><div id="scr">${html}</div><div class="fbx" id="hfb"></div>`;
+  let k=0;
+  const ask=()=>{ if(k<targets.length) $("#find").innerHTML=`Găsește: <span>${targets[k][1]}</span> <small class="say">(${k+1} din ${targets.length})</small>`;
+    else { $("#find").innerHTML=`Gata: le-ai găsit pe toate ${targets.length}.`; ready(true); } };
+  root.querySelectorAll(".hs").forEach(el=>el.onclick=e=>{
+    e.stopPropagation(); if(k>=targets.length) return;
+    const id=el.dataset.h, t=targets[k], info=targets.find(x=>x[0]===id);
+    if(id===t[0]){ root.querySelectorAll(`[data-h="${id}"]`).forEach(x=>x.classList.add("got")); $("#hfb").innerHTML=`<div class="fb yes"><b>Da: ${t[1]}.</b>${t[2]}</div>`; k++; ask(); }
+    else $("#hfb").innerHTML=`<div class="fb not"><b>Încă nu.</b>${info?`Acolo e ${info[1].toLowerCase()}: ${info[2]} `:""}Caută ${t[1].toLowerCase()}.</div>`;
+  });
+  ready(false,"Găsește toate elementele"); ask();
+}
+ACT.desktop=(root,ready)=>{
+  const html=`<div class="screen"><div class="desk">
+   <div class="dicons"><div class="dicon hs" data-h="icon"><i>🗑️</i>Coș de reciclare</div><div class="dicon hs" data-h="icon"><i>💻</i>Acest PC</div><div class="dicon hs" data-h="icon"><i>📁</i>Documente</div></div>
+   <div class="win"><div class="wtitle"><span class="nm hs" data-h="title">Documente</span><span class="wb hs" data-h="min">—</span><span class="wb" >▢</span><span class="wb" style="background:#e5e9f0">✕</span></div>
+    <div class="wmenu hs" data-h="menu"><span>Fișier</span><span>Editare</span><span>Vizualizare</span><span>Ajutor</span></div>
+    <div class="wbody"><div class="wwork hs" data-h="work"><div><i>📁</i>TIC</div><div><i>📁</i>Matematică</div><div><i>📄</i>tema1.docx</div><div><i>🖼️</i>desen.png</div><div><i>🎵</i>melodie.mp3</div></div><div class="wscroll hs" data-h="scroll"><span></span></div></div></div>
+   <div class="task"><span class="start hs" data-h="start">⊞</span><span class="apps hs" data-h="taskbar"><span>📁</span><span class="on">🎨</span><span>🌐</span><span>📝</span></span><span class="notif hs" data-h="notif">🔊 📶 🔋 10:45</span></div>
+  </div></div>`;
+  hotspots(root,html,[
+   ["start","Butonul Start","deschide meniul cu toate aplicațiile."],
+   ["taskbar","Bara de activități","arată aplicațiile fixate și cele deschise."],
+   ["notif","Zona de notificare","ceas, sunet, rețea, baterie."],
+   ["icon","O pictogramă","imagine mică pentru un program sau folder; dublu-clic și se deschide."],
+   ["title","Bara de titlu","numele ferestrei; de aici o tragi cu mouse-ul."],
+   ["min","Butonul Minimizare","ascunde fereastra, dar programul rămâne deschis."],
+   ["menu","Meniul","comenzile aplicației."],
+   ["work","Zona de lucru","conținutul ferestrei: aici, foldere și fișiere."],
+   ["scroll","Bara de derulare","ca să vezi ce nu încape pe ecran."]
+  ],ready,"Un desktop de Windows, cu o fereastră deschisă. Atinge pe rând elementul cerut.");
+};
+ACT.browser=(root,ready)=>{
+  const html=`<div class="screen"><div class="brw">
+   <div class="tabs"><span class="tab hs" data-h="tab">Sibiu – Wikipedia</span><span class="tab off hs" data-h="tab">Classroom</span><span class="plus hs" data-h="plus">+</span></div>
+   <div class="bar"><span class="b hs" data-h="back">←</span><span class="b">→</span><span class="b hs" data-h="reload">⟳</span><span class="b">⌂</span><span class="addr hs" data-h="addr">🔒 https://ro.wikipedia.org/wiki/Sibiu</span><span class="star hs" data-h="star">☆</span></div>
+   <div class="page"><h4>Sibiu</h4>Sibiu este un municipiu din <span class="lnk hs" data-h="link">Transilvania</span>, reședința <span class="lnk hs" data-h="link">județului Sibiu</span>. Prin oraș trece râul Cibin. În 2007 a fost Capitală Europeană a Culturii.</div>
+  </div></div>`;
+  hotspots(root,html,[
+   ["addr","Bara de adrese","aici scrii adresa și apeși Enter."],
+   ["tab","O filă (tab)","o filă pentru fiecare pagină."],
+   ["plus","Butonul de filă nouă","„+” = filă nouă; pe taste, Ctrl + T."],
+   ["back","Butonul Înapoi","pagina dinainte; pe taste, Alt + ←."],
+   ["reload","Butonul Reîncarcă","încarcă pagina din nou; pe taste, F5."],
+   ["star","Favorite (steluța)","păstrezi adresa paginii; pe taste, Ctrl + D."],
+   ["link","Un link","cuvânt colorat sau subliniat; pe el, săgeata devine mânuță."]
+  ],ready,"Fereastra unui browser, cu pagina despre Sibiu. Atinge pe rând elementul cerut.");
+};
+ACT.url=(root,ready)=>{
+  const rounds=[
+   {h:"1. Desfă adresa în cele trei părți", slots:[["felul în care se trimite pagina","https://"],["numele site-ului","ro.wikipedia.org"],["pagina din site","/wiki/Sibiu"]], cls:"s3 mono"},
+   {h:"2. Încă o adresă", slots:[["felul în care se trimite pagina","https://"],["numele site-ului","www.erischool.ro"],["pagina din site","/orar"]], cls:"s3 mono"},
+   {h:"3. Browser sau motor de căutare?", bins:[["Browser",["Chrome","Edge","Firefox","Safari"]],["Motor de căutare",["Google","Bing"]]]}
+  ];
+  let r=0;
+  const draw=()=>{
+    const R=rounds[r];
+    let chips, slots;
+    if(R.slots){ chips=shuffle(R.slots.map(s=>s[1])); slots=R.slots.map((s,j)=>`<button class="slot" data-s="${j}"><small>${s[0]}</small><div class="in"></div></button>`).join(""); }
+    else { chips=shuffle(R.bins.flatMap(b=>b[1])); slots=R.bins.map((b,j)=>`<button class="slot" data-s="${j}"><small>${b[0]}</small><div class="in"></div></button>`).join(""); }
+    root.innerHTML=`<h3>${R.h}</h3><p class="say">Atinge o bucată, apoi locul ei.</p><div class="chips">${chips.map(c=>`<button class="chip ${R.slots?"mono":""}" data-c="${esc(c)}">${esc(c)}</button>`).join("")}</div>
+     <div class="slots ${R.slots?"s3":"s2"}">${slots}</div><div class="fbx" id="ufb"></div>`;
+    let sel=null, left=chips.length;
+    root.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{root.querySelectorAll(".chip").forEach(x=>x.classList.remove("sel"));sel=b;b.classList.add("sel");});
+    root.querySelectorAll(".slot").forEach(s=>s.onclick=()=>{
+      if(!sel){$("#ufb").innerHTML=`<div class="fb not"><b>Întâi o bucată.</b>Atinge mai întâi o bucată de sus.</div>`;return;}
+      const c=sel.dataset.c, j=+s.dataset.s;
+      const ok=R.slots? R.slots[j][1]===c : R.bins[j][1].includes(c);
+      if(ok){ s.querySelector(".in").insertAdjacentHTML("beforeend",`<span>${esc(c)}</span>`); sel.remove(); sel=null; left--; $("#ufb").innerHTML="";
+        if(left===0){ r++; if(r<rounds.length){ $("#ufb").innerHTML=`<div class="fb yes"><b>Da.</b>${R.slots?"Felul în care se trimite pagina, numele site-ului, pagina din site.":""}</div><button class="btn" id="nr" style="margin-top:10px">Următoarea</button>`; $("#nr").onclick=draw; }
+          else { $("#ufb").innerHTML=`<div class="fb yes"><b>Da.</b>Browserul e fereastra prin care vezi paginile; motorul de căutare e un site care caută pagini pentru tine.</div>`; ready(true);} } }
+      else { const rule=R.slots?"Regula: https:// = felul în care se trimite; apoi numele site-ului (cu .ro, .org, .com); la final pagina din site, după „/”.":"Regula: Chrome, Edge, Firefox, Safari sunt browsere (programe); Google și Bing sunt motoare de căutare (site-uri).";
+        $("#ufb").innerHTML=`<div class="fb not"><b>Încă nu.</b>${rule}</div>`; }
+    });
+  };
+  ready(false,"Termină cele trei exerciții"); draw();
+};
+
+/* ---------- Simularea File Explorer ---------- */
+ACT.fe=(root,ready)=>{
+  let uid=0; const F=(n,kids)=>({id:++uid,name:n,dir:!!kids,kids:kids||null});
+  let fs=F("Desktop",[F("Document1.docx"),F("IMG_4521.jpg"),F("melodie.mp3"),F("tema mate.docx"),F("Copie (2) din tema mate.docx")]);
+  let bin=[], path=[fs.id], sel=null, clip=null, undo=[], query="", renaming=null, msg="";
+  const clone=o=>JSON.parse(JSON.stringify(o));
+  const node=(id,n=fs)=>{ if(n.id===id) return n; if(n.kids) for(const c of n.kids){const r=node(id,c); if(r) return r;} return null; };
+  const parentOf=(id,n=fs)=>{ if(n.kids) for(const c of n.kids){ if(c.id===id) return n; const r=parentOf(id,c); if(r) return r;} return null; };
+  const cur=()=>node(path[path.length-1]);
+  const find=(name,n=fs,out=[])=>{ if(n.name===name) out.push(n); if(n.kids) n.kids.forEach(c=>find(name,c,out)); return out; };
+  const inRoot=name=>fs.kids.some(c=>c.name===name);
+  const dirNamed=(...names)=>fs.kids.find(c=>c.dir&&names.includes(c.name));
+  const snap=()=>{undo.push(clone({fs,bin,uid})); if(undo.length>20) undo.shift();};
+  const BAD=/[\\/:*?"<>|]/;
+  const MISS=[
+   {t:"Creează folderul <b>Poze</b>.", how:"Butonul Folder nou (în Windows: Ctrl + Shift + N), scrii Poze, Enter.", ok:()=>!!dirNamed("Poze")},
+   {t:"Redenumește <b>IMG_4521.jpg</b> în <b>Excursie_Paltinis.jpg</b>.", how:"Selectezi fișierul, F2, scrii numele nou, Enter. Extensia .jpg rămâne.", ok:()=>find("Excursie_Paltinis.jpg").length>0},
+   {t:"<b>Mută</b> Excursie_Paltinis.jpg în folderul Poze.", how:"Selectezi, Ctrl + X, intri în Poze, Ctrl + V.", ok:()=>{const p=dirNamed("Poze");return p&&p.kids.some(c=>c.name==="Excursie_Paltinis.jpg")&&!inRoot("Excursie_Paltinis.jpg");}},
+   {t:"Creează folderul <b>Scoala</b> și <b>copiază</b> în el „tema mate.docx”. Originalul rămâne pe Desktop.", how:"Folder nou → Scoala. Apoi selectezi tema, Ctrl + C, intri în Scoala, Ctrl + V.", ok:()=>{const s=dirNamed("Scoala","Școală","Școala");return s&&s.kids.some(c=>c.name==="tema mate.docx")&&inRoot("tema mate.docx");}},
+   {t:"Șterge dublura <b>Copie (2) din tema mate.docx</b>.", how:"Selectezi dublura, Delete. Ajunge în Coș.", ok:()=>!inRoot("Copie (2) din tema mate.docx")&&bin.some(b=>b.n.name==="Copie (2) din tema mate.docx")},
+   {t:"Deschide <b>Coșul</b> și <b>restaurează</b> dublura.", how:"Butonul Coș, selectezi fișierul, Restaurează. Revine la locul lui.", ok:()=>inRoot("Copie (2) din tema mate.docx")},
+   {t:"Caută toate pozele: scrie <b>*.jpg</b> în căutare.", how:"Te întorci pe Desktop, apeși în bara de căutare (în Windows: Ctrl + E) și scrii *.jpg.", ok:()=>query.trim()==="*.jpg"&&path.length===1&&!inBin}
+  ];
+  let mi=0, inBin=false;
+  const check=()=>{ while(mi<MISS.length&&MISS[mi].ok()) mi++; if(mi>=MISS.length) ready(true); };
+  const say=t=>{msg=t;};
+  function act(a){
+    const c=cur(); const it=sel?node(sel):null;
+    if(a==="new"){ snap(); let n="Folder nou",i=2; while(c.kids.some(x=>x.name===n)) n=`Folder nou (${i++})`; const f=F(n,[]); c.kids.push(f); sel=f.id; renaming=f.id; say("Folder creat. Scrie-i numele și apasă Enter."); }
+    if(a==="ren"){ if(!it) return say("Întâi selectezi fișierul sau folderul."); renaming=it.id; }
+    if(a==="copy"||a==="cut"){ if(!it) return say("Întâi selectezi ce vrei să "+(a==="copy"?"copiezi.":"muți.")); clip={id:it.id,mode:a}; say(a==="copy"?`„${it.name}” e copiat. Intră în folderul nou și apasă Lipește (Ctrl + V).`:`„${it.name}” e tăiat (foarfeca de pe X). Intră în folderul nou și apasă Lipește (Ctrl + V).`); }
+    if(a==="paste"){ if(!clip) return say("Nu ai copiat sau tăiat nimic încă."); const src=node(clip.id); if(!src){clip=null;return say("Fișierul nu mai există.");}
+      if(src.dir&&path.includes(src.id)) return say("Un folder nu poate fi pus în el însuși.");
+      snap();
+      if(clip.mode==="copy"){ let n=src.name; if(c.kids.some(x=>x.name===n)){ n="Copie din "+n; } const cp=clone(src); const re=o=>{o.id=++uid; if(o.kids) o.kids.forEach(re);}; re(cp); cp.name=n; c.kids.push(cp); sel=cp.id; say(`Copiere: „${src.name}” există acum în două locuri.`); }
+      else { const p=parentOf(src.id); if(p===c){clip=null;return say("Fișierul e deja în acest folder.");} p.kids=p.kids.filter(x=>x.id!==src.id); c.kids.push(src); sel=src.id; clip=null; say(`Mutare: „${src.name}” a plecat din locul vechi. Există o singură dată.`); }
+    }
+    if(a==="del"){ if(!it) return say("Întâi selectezi ce vrei să ștergi."); snap(); const p=parentOf(it.id); p.kids=p.kids.filter(x=>x.id!==it.id); bin.push({n:it,from:p.id}); sel=null; say(`„${it.name}” a ajuns în Coșul de reciclare. Se poate restaura.`); }
+    if(a==="undo"){ const u=undo.pop(); if(!u) return say("Nu e nimic de anulat."); fs=u.fs; bin=u.bin; uid=u.uid; path=path.filter(id=>node(id)); if(!path.length) path=[fs.id]; sel=null; renaming=null; say("Anulat: ultima operație a fost întoarsă (Ctrl + Z)."); }
+    if(a==="bin"){ inBin=!inBin; sel=null; query=""; }
+    if(a==="restore"){ const b=bin.find(x=>x.n.id===sel); if(!b) return say("Selectează în Coș fișierul de restaurat."); snap(); bin=bin.filter(x=>x!==b); (node(b.from)||fs).kids.push(b.n); sel=null; say(`„${b.n.name}” a revenit la locul lui.`); }
+    if(a==="up"){ if(path.length>1) path.pop(); sel=null; query=""; }
+    draw();
+  }
+  function openDir(id){ path.push(id); sel=null; query=""; draw(); }
+  function finishRename(v){
+    const it=node(renaming); v=v.trim();
+    if(!v){ renaming=null; draw(); return; }
+    if(BAD.test(v)){ say(`Încă nu. Regula: în nume nu pot apărea \\ / : * ? " < > |. Încearcă alt nume.`); draw(); return; }
+    const oldExt=(it.name.match(/\.[^.]+$/)||[""])[0], newExt=(v.match(/\.[^.]+$/)||[""])[0];
+    if(!it.dir&&oldExt&&newExt.toLowerCase()!==oldExt.toLowerCase()){ say(`Încă nu. Regula: schimbi doar numele; extensia ${oldExt} rămâne neatinsă.`); draw(); return; }
+    snap(); it.name=v; renaming=null; say(`Redenumit: „${v}”.`); draw();
+  }
+  function results(){ const q=query.trim().toLowerCase(); const out=[]; const walk=(n,pre)=>{ (n.kids||[]).forEach(c=>{ const m=q.startsWith("*.")?c.name.toLowerCase().endsWith(q.slice(1)):c.name.toLowerCase().includes(q); if(m) out.push({n:c,where:pre}); if(c.dir) walk(c,pre+"\\"+c.name); }); }; walk(cur(),cur().name); return out; }
+  function draw(){
+    const c=cur();
+    const pathTxt=inBin?"Coșul de reciclare":path.map(id=>node(id).name).join(" \\ ");
+    let list;
+    if(inBin) list=bin.length?bin.map(b=>row(b.n,"")).join(""):`<p class="say" style="padding:8px">Coșul e gol.</p>`;
+    else if(query.trim()) { const r=results(); list=`<p class="say" style="padding:4px 8px">Rezultate pentru „${esc(query)}”: ${r.length}</p>`+r.map(x=>row(x.n,"în "+x.where)).join(""); }
+    else list=c.kids.length?c.kids.map(n=>row(n,"")).join(""):`<p class="say" style="padding:8px">Folder gol.</p>`;
+    function row(n,where){ const ext=n.dir?"folder":(n.name.match(/\.[^.]+$/)||["fișier"])[0]; const ic=n.dir?"📁":/\.jpg$/i.test(n.name)?"🖼️":/\.mp3$/i.test(n.name)?"🎵":"📄";
+      return `<button class="fi ${sel===n.id?"sel":""} ${clip&&clip.mode==="cut"&&clip.id===n.id?"cut":""}" data-id="${n.id}"><span>${ic}</span><span>${esc(n.name)}${where?` <small class="say">${esc(where)}</small>`:""}</span><span class="ext">${n.dir&&!inBin&&!query?"dublu-clic: deschide":esc(ext)}</span></button>`; }
+    const rn=renaming?node(renaming):null;
+    root.innerHTML=`<div class="miss">${MISS.map((m,j)=>`<div class="${j<mi?"ok":j===mi?"cur":""}"><i>${j<mi?"✓":j+1+"."}</i><span>${m.t}${j===mi?` <button class="btn sec" style="padding:2px 10px;font-size:13px" id="how">Arată-mi cum</button>`:""}</span></div>`).join("")}</div>
+     <div class="fe">
+      <div class="fetool">
+        <button data-a="new" ${inBin?"disabled":""}>📁 Folder nou <kbd>Ctrl+Shift+N</kbd></button>
+        <button data-a="ren" ${inBin?"disabled":""}>✏️ Redenumește <kbd>F2</kbd></button>
+        <button data-a="copy" ${inBin?"disabled":""}>📋 Copiază <kbd>Ctrl+C</kbd></button>
+        <button data-a="cut" ${inBin?"disabled":""}>✂️ Decupează <kbd>Ctrl+X</kbd></button>
+        <button data-a="paste" ${inBin?"disabled":""}>📌 Lipește <kbd>Ctrl+V</kbd></button>
+        <button data-a="del" ${inBin?"disabled":""}>🗑️ Șterge <kbd>Delete</kbd></button>
+        <button data-a="undo">↶ Anulează <kbd>Ctrl+Z</kbd></button>
+        <button data-a="bin">${inBin?"← Înapoi la fișiere":"♻️ Coș ("+bin.length+")"}</button>
+        ${inBin?`<button data-a="restore">↩ Restaurează</button>`:""}
+      </div>
+      <div class="fepath">${!inBin&&path.length>1?`<button class="btn sec" style="padding:3px 10px" data-a="up">↑ Sus</button>`:""}<span style="flex:1">${esc(pathTxt)}</span>${inBin?"":`<input id="srch" placeholder="🔎 Caută (Ctrl+E)" value="${esc(query)}">`}</div>
+      ${rn?`<div class="ren"><span>Nume nou:</span><input id="rnIn" value="${esc(rn.name)}"><button class="btn" id="rnOk" style="padding:6px 14px">Enter</button></div>`:""}
+      <div class="felist">${list}</div>
+      <div class="festat">${msg?esc(msg):"Atinge un fișier ca să-l selectezi. Atinge un folder selectat încă o dată ca să-l deschizi."}</div>
+     </div>`;
+    root.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>act(b.dataset.a));
+    root.querySelectorAll(".fi").forEach(b=>b.onclick=()=>{ const id=+b.dataset.id, n=inBin?bin.find(x=>x.n.id===id).n:node(id);
+      if(sel===id&&n.dir&&!inBin){ if(query.trim()){query="";} path=pathTo(id); sel=null; draw(); return; } sel=id; msg=""; draw(); });
+    const h=$("#how"); if(h) h.onclick=()=>{msg="Cum: "+MISS[mi].how; draw();};
+    const s=$("#srch"); if(s){ s.oninput=()=>{query=s.value; const p=s.selectionStart; draw(); const s2=$("#srch"); s2.focus(); s2.setSelectionRange(p,p);}; }
+    const ri=$("#rnIn"); if(ri){ ri.focus(); const dot=ri.value.lastIndexOf("."); ri.setSelectionRange(0, dot>0&&!rn.dir?dot:ri.value.length);
+      ri.onkeydown=e=>{ if(e.key==="Enter"){e.preventDefault();finishRename(ri.value);} if(e.key==="Escape"){renaming=null;draw();} };
+      $("#rnOk").onclick=()=>finishRename(ri.value); }
+    check(); if(mi>=MISS.length){ root.querySelector(".miss").insertAdjacentHTML("afterend",`<div class="fb yes"><b>Misiune îndeplinită.</b>Fiecare fișier e la locul lui, cu un nume clar. Poți mai departe.</div>`); }
+  }
+  function pathTo(id){ const out=[]; const walk=(n,acc)=>{ if(n.id===id){out.push(...acc,n.id);return true;} return (n.kids||[]).some(c=>walk(c,[...acc,n.id])); }; walk(fs,[]); return out; }
+  const onKey=e=>{
+    if(e.target&&e.target.id==="rnIn") return;
+    const inSearch=e.target&&e.target.id==="srch";
+    const k=e.key.toLowerCase();
+    if(e.ctrlKey&&k==="e"){ e.preventDefault(); const s=$("#srch"); if(s) s.focus(); return; }
+    if(inSearch) return;
+    if(e.key==="F2"){ e.preventDefault(); act("ren"); }
+    else if(e.key==="Delete"){ e.preventDefault(); act("del"); }
+    else if(e.ctrlKey&&k==="c"){ e.preventDefault(); act("copy"); }
+    else if(e.ctrlKey&&k==="x"){ e.preventDefault(); act("cut"); }
+    else if(e.ctrlKey&&k==="v"){ e.preventDefault(); act("paste"); }
+    else if(e.ctrlKey&&k==="z"){ e.preventDefault(); act("undo"); }
+  };
+  document.addEventListener("keydown",onKey); cleanup=()=>document.removeEventListener("keydown",onKey);
+  ready(false,"Termină cele 7 misiuni"); draw();
+};
+
+/* ============================================================
+   HARTA FINALĂ + MINI-TESTUL
+   ============================================================ */
+function map(){
+  setC("--red");
+  app.innerHTML=`<div class="top"><span class="tt">Totul se leagă</span><button class="btn sec" id="toHome">Harta misiunii</button></div>
+   <div class="thread"><b>Firul roșu: drumul temei tale.</b> Calculator și sistem de operare → fișiere și foldere → Internet și Web.</div>
+   <div class="map">
+    <div class="zone" style="--c:var(--l1)"><h3>1 · Calculatorul</h3><b>Sistemul de operare</b>
+      <ul><li>programul principal; coordonează hardware-ul și ne lasă să folosim celelalte programe</li><li>pornește · coordonează · pornește aplicațiile · păstrează datele · protejează</li><li>Windows, macOS, Linux · Android, iOS</li><li>desktop, pictograme, Start, bara de activități, zona de notificare</li><li>fișier = nume + extensie; folderul grupează; calea D:\\…\\tema1.docx</li></ul>
+      <div class="tp">Capcană: Chrome nu e sistem de operare, e o aplicație.</div><button class="btn sec" data-l="l1" style="margin-top:10px">Revin la nivel</button></div>
+    <div class="zone" style="--c:var(--l2)"><h3>2 · Informația în ordine</h3><b>Fișiere și foldere</b>
+      <ul><li>folder nou Ctrl+Shift+N · redenumire F2 (extensia rămâne)</li><li>copiere Ctrl+C → Ctrl+V: sunt două</li><li>mutare Ctrl+X → Ctrl+V: rămâne unul</li><li>Delete → Coș → Restaurare · Ctrl+Z anulează</li><li>căutare Ctrl+E · *.jpg · interzise \\ / : * ? " &lt; &gt; |</li></ul>
+      <div class="tp">Capcană: Shift+Delete și stick-ul nu trec prin Coș.</div><button class="btn sec" data-l="l2" style="margin-top:10px">Revin la nivel</button></div>
+    <div class="zone" style="--c:var(--l3)"><h3>3 · Informația online</h3><b>Internetul și Web-ul</b>
+      <ul><li>Internetul = rețea de rețele (drumurile)</li><li>Web-ul = paginile web, unul dintre servicii (autobuzele)</li><li>pagină · site · link (mânuța)</li><li>https:// · numele site-ului · pagina din site</li><li>browser: Chrome, Edge… · motor de căutare: Google, Bing</li><li>Ctrl+T filă · Ctrl+D favorite · F5 · Alt+←</li></ul>
+      <div class="tp">Capcană: Internetul nu e același lucru cu Web-ul.</div><button class="btn sec" data-l="l3" style="margin-top:10px">Revin la nivel</button></div>
+   </div>
+   <div class="nav"><span></span><span class="hint"></span><button class="btn" id="toTest">Mini-testul: 10 întrebări</button></div>`;
+  $("#toHome").onclick=()=>go({name:"home"});
+  app.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{S.step[b.dataset.l]=1;save();go({name:"lvl",id:b.dataset.l});});
+  $("#toTest").onclick=()=>go({name:"test"});
+}
+function test(){
+  setC("--red");
+  const qs=shuffle(FINAL);
+  app.innerHTML=`<div class="top"><span class="tt">Mini-testul</span><button class="btn sec" id="toHome">Harta misiunii</button></div>
+   <p class="say">10 întrebări amestecate din toate cele trei lecții. Fără cronometru. Aici contează prima încercare; după fiecare răspuns vezi regula.</p><div id="qs"></div><div id="res"></div>`;
+  $("#toHome").onclick=()=>go({name:"home"});
+  runQuiz($("#qs"),qs,{practice:false,onAll:ft=>{
+    const score=ft.filter(Boolean).length;
+    const per={l1:[0,0],l2:[0,0],l3:[0,0]}; qs.forEach((q,k)=>{per[q.lv][1]++; if(ft[k]) per[q.lv][0]++;});
+    const wrong=qs.filter((q,k)=>!ft[k]);
+    S.final={score,at:new Date().toISOString().slice(0,10),per}; save();
+    const rep=Object.keys(per).filter(l=>per[l][0]<per[l][1]);
+    $("#res").innerHTML=`<div class="box"><div class="kicker">La această rundă</div><div class="score">${score} din 10</div>
+      <div class="res">${Object.keys(per).map(l=>`<div><span>${LV[l].title}</span><b>${per[l][0]} din ${per[l][1]}</b></div>`).join("")}</div>
+      ${wrong.length?`<p><b>De repetat${rep.length?": "+rep.map(l=>LV[l].title).join(", "):""}.</b> Regulile de reținut:</p>${wrong.slice(0,3).map(q=>`<div class="trap" style="border-color:var(--l3)"><b>${esc(q.q)}</b><br>${esc(q.r)}</div>`).join("")}
+        <button class="btn" id="again">Reiau doar întrebările cu „încă nu”</button>`
+       :`<p>Toate zece la prima încercare, la această rundă. Testul de luni are și alte întrebări, așa că fișa de duminică rămâne de făcut.</p>`}</div>`;
+    const a=$("#again"); if(a) a.onclick=()=>{ app.innerHTML=`<div class="top"><span class="tt">Reluare</span><button class="btn sec" id="toHome2">Harta misiunii</button></div><p class="say">Doar întrebările cu „încă nu”. Aici poți încerca de mai multe ori.</p><div id="qs2"></div>`;
+      $("#toHome2").onclick=()=>go({name:"home"}); runQuiz($("#qs2"),wrong,{practice:true,onAll:()=>$("#qs2").insertAdjacentHTML("beforeend",`<div class="fb yes"><b>Gata.</b>Ai reluat toate regulile. Ce a ieșit la prima încercare rămâne scorul rundei.</div>`)}); window.scrollTo({top:0}); };
+    $("#res").scrollIntoView({behavior:"smooth"});
+  }});
+}
+
+function render(){ if(view.name==="home") home(); else if(view.name==="lvl") lvl(); else if(view.name==="map") map(); else if(view.name==="test") test(); }
+render();
+</script>
+</body>
+</html>
