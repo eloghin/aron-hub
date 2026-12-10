@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atelierul verbului</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@600;700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Atelierul verbului — lecția de română din 27 nov și 2 dec 2026 (Aron a lipsit).
+   Fir roșu: verbul își schimbă forma ca să spună CINE (persoana, numărul) și CÂND (timpul).
+   Pagină statică, fără bază de date; progresul stă în localStorage. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121419);--ink:light-dark(#17181c,#ecebe6);--mut:light-dark(#585a63,#a7a9b2);
+--band:light-dark(#2f5d50,#1f4037);--card:light-dark(#f4f6f5,#1b1f1e);--line:light-dark(#d4dcd8,#2f3a36);
+--c:light-dark(#2f5d50,#79c2aa);--cine:light-dark(#1a5fa8,#6fb2f2);--cand:light-dark(#b2560e,#f0a35e);
+--ok:light-dark(#1b7443,#62d293);--soft:light-dark(#fff4d6,#3a3220);--warn:light-dark(#a5650f,#e3b53f)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,48px)}
+h2{font-size:clamp(23px,3.2vw,30px);margin-bottom:12px}
+h3{font-size:19px;margin-bottom:6px}
+p{margin:0 0 12px;max-width:66ch}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--cand);outline-offset:2px}
+.band{padding:clamp(22px,4vw,44px) max(5vw,16px)}
+.hero{background:var(--band);color:#fff}
+.hero a{color:#fff}
+.hubl{display:inline-block;margin-bottom:14px;font-size:15px;opacity:.9}
+.hero p{color:#dcefe8;margin-top:10px}
+.wrap{max-width:1100px;margin:0 auto}
+.fir{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.fir span{background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.35);border-radius:12px;padding:8px 12px;font-weight:600}
+.days{display:grid;gap:28px}
+@media(min-width:760px){.days{grid-template-columns:1fr 1fr}}
+.dayh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.dayh span{color:var(--mut);font-size:15px}
+.st{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;width:100%;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:12px 0 0;min-height:64px}
+.st:hover{border-color:var(--c)}
+.st:disabled{opacity:.5;cursor:default}
+.st .ic{font-size:28px;text-align:center}
+.st b{display:block;font-size:17px}
+.st small{color:var(--mut);font-size:14px}
+.chip{font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--line);white-space:nowrap}
+.chip.d{border-color:var(--ok);color:var(--ok)}
+.chip.w{border-color:var(--cand)}
+.note{color:var(--mut);font-size:15px}
+.view{max-width:780px;margin:0 auto;padding:16px max(4vw,16px) 48px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.top .tt{flex:1;font-family:Spectral,Georgia,serif;font-weight:700;font-size:20px;color:var(--c)}
+.btn{min-height:44px;padding:10px 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-weight:600}
+.btn.p{background:var(--c);border-color:var(--c);color:var(--bg)}
+.btn.q{border-color:var(--c)}
+.btn:disabled{opacity:.45;cursor:default}
+.dots{display:flex;gap:6px;flex-wrap:wrap;list-style:none;padding:0;margin:0 0 14px}
+.dots span{padding:4px 10px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:13px;color:var(--mut)}
+.dots span.on{background:var(--c);border-color:var(--c);color:var(--bg)}
+.card{border:1.5px solid var(--line);border-radius:16px;padding:clamp(16px,3.5vw,28px);border-top:8px solid var(--c)}
+.kind{font-size:14px;font-weight:600;color:var(--c);margin-bottom:6px}
+.rule{background:var(--soft);border-left:5px solid var(--cand);border-radius:8px;padding:10px 12px;margin:10px 0 12px}
+.ex{font-style:italic}
+.v{font-weight:700;text-decoration:underline double;text-underline-offset:3px}
+.trio{display:grid;gap:10px;margin:8px 0 14px}
+@media(min-width:600px){.trio{grid-template-columns:repeat(3,1fr)}}
+.tc{background:var(--card);border-radius:12px;padding:12px}
+.tc b{display:block;color:var(--c);margin-bottom:4px}
+table{border-collapse:collapse;margin:6px 0 12px;width:100%}
+td,th{border:1px solid var(--line);padding:6px 10px;text-align:left}
+th{background:var(--card)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.opts{display:grid;gap:8px;margin:10px 0}
+.opt{text-align:left;min-height:48px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg)}
+.opt.sel{border-color:var(--c);background:var(--card);box-shadow:0 0 0 2px var(--c) inset}
+.opt.ok{border-color:var(--ok);color:var(--ok);font-weight:600}
+.opt.no{opacity:.6}
+.tag{float:right;font-size:13px;font-weight:600}
+.fb{margin-top:12px;border-radius:12px;padding:12px 14px;background:var(--soft)}
+.fb.y{background:color-mix(in srgb,var(--ok) 13%,var(--bg))}
+.qn{color:var(--mut);font-size:14px;margin-bottom:4px}
+.qq{font-size:18px;font-weight:600;margin-bottom:6px}
+.bins{display:grid;gap:10px;margin-top:12px}
+@media(min-width:600px){.bins.b3{grid-template-columns:repeat(3,1fr)}.bins.b2{grid-template-columns:repeat(2,1fr)}}
+.bin{border:2px dashed var(--c);border-radius:12px;padding:10px;min-height:96px;background:var(--bg);text-align:left;display:block;width:100%}
+.bin h3{font-family:Inter,sans-serif;font-size:15px;color:var(--c)}
+.bin div{font-size:14px;padding:4px 0;border-top:1px solid var(--line)}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.pool .opt{min-height:44px}
+.sent{display:flex;flex-wrap:wrap;gap:6px;font-size:21px;margin:12px 0}
+.wd{border:1.5px solid var(--line);border-radius:8px;padding:4px 10px;background:var(--bg);min-height:44px}
+.wd.ok{border-color:var(--ok);color:var(--ok);text-decoration:underline double}
+.wd.no{opacity:.55}
+.mach{background:var(--card);border-radius:16px;padding:14px;margin:10px 0}
+.mach .lbl{font-size:13px;font-weight:700;color:var(--mut);margin:8px 0 4px;text-transform:uppercase;letter-spacing:.04em}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{min-height:40px;padding:6px 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--bg);font-weight:600;font-size:15px}
+.pill.on{background:var(--c);border-color:var(--c);color:var(--bg)}
+.pill.cine.on{background:var(--cine);border-color:var(--cine)}
+.pill.cand.on{background:var(--cand);border-color:var(--cand)}
+.pill.no{border-color:var(--warn);color:var(--warn)}
+.out{background:var(--bg);border-radius:12px;padding:16px;margin-top:12px;text-align:center}
+.out .big{font-size:clamp(28px,6vw,40px);font-weight:700}
+.out .pr{color:var(--cine)}
+.out .nu{color:var(--mut)}
+.out .tg{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:15px}
+.out .tg span{border-radius:99px;padding:4px 10px}
+.tcine{background:color-mix(in srgb,var(--cine) 15%,var(--bg));color:var(--cine)}
+.tcand{background:color-mix(in srgb,var(--cand) 15%,var(--bg));color:var(--cand)}
+.twin{margin-top:10px;font-size:15px;color:var(--warn)}
+.mis{font-size:14px;color:var(--mut);margin-top:8px}
+.brow{display:grid;grid-template-columns:150px 1fr;gap:8px;align-items:center;margin:8px 0}
+@media(max-width:520px){.brow{grid-template-columns:1fr}}
+.brow>b{font-size:15px}
+.mm{display:grid;gap:10px;margin-top:10px}
+@media(min-width:600px){.mm{grid-template-columns:1fr 1fr}}
+.mmc{grid-column:1/-1;text-align:center;background:var(--c);color:var(--bg);border-radius:14px;padding:12px;font-family:Spectral,Georgia,serif;font-size:22px;font-weight:700}
+.br{background:var(--card);border-radius:12px;padding:10px 12px;border-left:5px solid var(--c)}
+.br.cine{border-left-color:var(--cine)}.br.cand{border-left-color:var(--cand)}
+.br b{display:block}
+.end{text-align:center}
+.end .ic{font-size:56px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:16px;z-index:9}
+.ovb{background:var(--bg);border-radius:16px;padding:22px;max-width:420px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const P=['eu','tu','el / ea','noi','voi','ei / ele'];
+const PERS=['persoana I','persoana a II-a','persoana a III-a','persoana I','persoana a II-a','persoana a III-a'];
+const NR=['singular','singular','singular','plural','plural','plural'];
+const ROL=['vorbitorul','ascultătorul','despre cine se vorbește','vorbitorii','ascultătorii','despre cine se vorbește'];
+const V=[
+ {inf:'a dormi',pr:['dorm','dormi','doarme','dormim','dormiți','dorm'],im:['dormeam','dormeai','dormea','dormeam','dormeați','dormeau']},
+ {inf:'a cânta',pr:['cânt','cânți','cântă','cântăm','cântați','cântă'],im:['cântam','cântai','cânta','cântam','cântați','cântau']},
+ {inf:'a citi',pr:['citesc','citești','citește','citim','citiți','citesc'],im:['citeam','citeai','citea','citeam','citeați','citeau']},
+ {inf:'a scrie',pr:['scriu','scrii','scrie','scriem','scrieți','scriu'],im:['scriam','scriai','scria','scriam','scriați','scriau']},
+ {inf:'a fi',pr:['sunt','ești','este','suntem','sunteți','sunt'],im:['eram','erai','era','eram','erați','erau']}];
+const T={pr:['prezent','acum'],im:['imperfect','atunci, în desfășurare']};
+
+const KIND={slide:'Prezentare',sort:'Joc de sortat',tap:'Găsește predicatul',mach:'Mașina verbului',quiz:'Verificare',build:'Analiza verbului',mind:'Harta verbului'};
+
+const D=[
+// ================= ZIUA 1 — lecția din 27 noiembrie =================
+{id:'ce',zi:1,ic:'🛠️',nume:'Ce exprimă verbul?',sub:'acțiune, stare, existență',steps:[
+ {t:'slide',h:'Verbul: cuvântul care „face” ceva',html:`<p><b>Verbul</b> este partea de vorbire care exprimă:</p>
+ <div class="trio"><div class="tc"><b>o acțiune</b><span class="ex">Copiii <span class="v">aleargă</span>.</span></div><div class="tc"><b>o stare</b><span class="ex">Pisica <span class="v">doarme</span>.</span></div><div class="tc"><b>existența</b><span class="ex"><span class="v">Există</span> un parc aici.</span></div></div>
+ <div class="rule">Verbul este <b>flexibil</b>: își poate schimba forma. <span class="ex">eu scriu · tu scrii · noi scriem</span></div>`},
+ {t:'sort',h:'Acțiune, stare sau existență?',p:'Atinge propoziția, apoi cutia potrivită.',bins:['acțiune','stare','existență'],items:[
+  ['Copiii <b>aleargă</b> prin curte.',0,'acțiunea e ceva ce faci; se vede mișcarea.'],
+  ['Ana <b>scrie</b> o scrisoare.',0,'a scrie e ceva ce faci, deci acțiune.'],
+  ['Tata <b>construiește</b> un raft.',0,'a construi e ceva ce faci, deci acțiune.'],
+  ['Pisica <b>doarme</b> pe pernă.',1,'starea arată cum este cineva, fără să facă o mișcare.'],
+  ['Bunicul <b>stă</b> pe bancă.',1,'a sta pe bancă e o stare: nu faci nimic, doar ești așa.'],
+  ['Bebelușul <b>se odihnește</b>.',1,'a se odihni e o stare, nu o mișcare.'],
+  ['<b>Există</b> un parc lângă școală.',2,'existența spune doar că ceva este undeva.'],
+  ['Cheile <b>se află</b> în sertar.',2,'a se afla = a exista undeva, deci existență.']]}]},
+{id:'cine',zi:1,ic:'👥',nume:'CINE face acțiunea?',sub:'persoana, numărul, afirmativ / negativ',steps:[
+ {t:'slide',h:'Verbul se schimbă după CINE face acțiunea',html:`<table><tr><th>persoana</th><th>cine este</th><th>singular</th><th>plural</th></tr>
+ <tr><td>I</td><td><b>vorbitorul</b></td><td>eu</td><td>noi</td></tr><tr><td>a II-a</td><td><b>ascultătorul</b></td><td>tu</td><td>voi</td></tr><tr><td>a III-a</td><td><b>despre cine se vorbește</b></td><td>el, ea</td><td>ei, ele</td></tr></table>
+ <p>Verbul are <b>două numere</b> (singular, plural) și <b>trei persoane</b>.</p>
+ <p>Are și <b>două forme</b>: afirmativă <span class="ex">Ioana citește.</span> și negativă, cu <b>nu</b>: <span class="ex">Ioana nu citește.</span></p>`},
+ {t:'mach',h:'Mașina verbului',p:'Alege un verb și apasă pe fiecare persoană. Uită-te cum se schimbă cuvântul.',times:['pr'],verbs:[0,1,2,4],need:6},
+ {t:'quiz',qs:[
+  {q:'Vorbesc despre fratele meu: „El citește.” Verbul e la:',o:['persoana a III-a','persoana I','persoana a II-a'],exp:'persoana a III-a e cea despre care se vorbește.'},
+  {q:'„Voi citiți.” Numărul este:',o:['plural','singular','nu are număr'],exp:'voi = mai mulți ascultători, deci plural.'},
+  {q:'Care e forma negativă pentru „Ana cântă.”?',o:['Ana nu cântă.','Nu Ana cântă.','Ana cântă nu.'],exp:'la forma negativă, „nu” stă chiar în fața verbului.'}]}]},
+{id:'pv',zi:1,ic:'🔎',nume:'Verb sau predicat?',sub:'întrebarea „ce face?”',steps:[
+ {t:'slide',h:'Același cuvânt, două întrebări',html:`<p class="ex" style="font-size:22px">Ioana <span class="v">citește</span>.</p>
+ <div class="trio" style="grid-template-columns:1fr 1fr"><div class="tc"><b>Morfologie</b>Ce parte de vorbire este?<br>→ <b>verb</b></div><div class="tc"><b>Sintaxă</b>Ce rol are în propoziție?<br>→ <b>predicat verbal</b></div></div>
+ <p>Când predicatul se exprimă printr-un verb, se numește <b>predicat verbal</b>.</p>
+ <div class="rule"><b>Cum îl găsesc?</b> Pun subiectului întrebarea <b>ce face?</b><br><span class="ex">Ce face Ioana? — citește.</span><br>În caiet, predicatul se subliniază cu <b>două linii</b>.</div>`},
+ {t:'tap',h:'Găsește predicatul',p:'Întreabă „ce face?” și atinge predicatul verbal.',sents:[
+  ['Ioana citește o carte.',[1],'Ce face Ioana? — citește.'],
+  ['Copiii aleargă prin curte.',[1],'Ce fac copiii? — aleargă.'],
+  ['Pisica doarme pe pernă.',[1],'Ce face pisica? — doarme. Și o stare poate fi predicat.'],
+  ['Mâine plecăm la munte.',[1],'Ce facem noi mâine? — plecăm.'],
+  ['În grădină există un nuc.',[2],'Ce face nucul? — există. Și existența poate fi predicat.']]},
+ {t:'quiz',qs:[
+  {q:'În „Ioana citește.”, „citește” este, ca <b>parte de vorbire</b>:',o:['verb','predicat verbal','subiect'],exp:'partea de vorbire (morfologia) răspunde la „ce fel de cuvânt e?”: verb.'},
+  {q:'În „Ioana citește.”, „citește” este, ca <b>parte de propoziție</b>:',o:['predicat verbal','verb','subiect'],exp:'rolul în propoziție (sintaxa) se află cu „ce face?”: predicat verbal.'}]}]},
+{id:'inf',zi:1,ic:'📖',nume:'Infinitivul',sub:'forma de dicționar',steps:[
+ {t:'slide',h:'Infinitivul: forma de dicționar',html:`<p>Când cauți un verb în dicționar, îl găsești așa: <span class="ex">a citi, a scrie, a mânca</span>. Asta e <b>infinitivul</b>.</p>
+ <p>Infinitivul <b>nu își schimbă forma după persoană</b>: din „a citi” nu afli cine citește. De aceea <b>nu poate fi predicat</b> și se numește <b>formă verbală nepersonală</b>.</p>
+ <div class="rule"><b>Excepție:</b> infinitivul poate apărea și <b>fără „a”</b>: <span class="ex">Pot <u>cânta</u>.</span> Alteori apare cu „a”: <span class="ex">Știu <u>a desena</u>.</span></div>`},
+ {t:'sort',h:'Poate fi predicat sau e infinitiv?',p:'Atinge cuvântul îngroșat, apoi cutia. Uită-te la toată propoziția!',bins:['își schimbă forma după persoană → poate fi predicat','infinitiv → nu poate fi predicat'],items:[
+  ['Eu <b>citesc</b>.',0,'„citesc” spune cine (eu), deci poate fi predicat.'],
+  ['<b>a citi</b>',1,'„a citi” e forma de dicționar: nu spune cine.'],
+  ['Noi <b>scriem</b>.',0,'„scriem” spune cine (noi).'],
+  ['<b>a mânca</b>',1,'„a mânca” e forma de dicționar.'],
+  ['Tu <b>mănânci</b>.',0,'„mănânci” spune cine (tu).'],
+  ['Pot <b>cânta</b>.',1,'după „pot”, verbul stă la infinitiv fără „a”: pot cânta.'],
+  ['Ea <b>cânta</b> când am intrat.',0,'aici „cânta” spune cine (ea) și când (atunci): e imperfectul, deci predicat. Propoziția decide!'],
+  ['Știu <b>a desena</b>.',1,'„a desena” are „a” în față și nu spune cine: infinitiv.']]}]},
+{id:'v1',zi:1,ic:'✅',nume:'Verificare: Ziua 1',sub:'8 întrebări',steps:[
+ {t:'quiz',qs:[
+  {q:'Verbul este o parte de vorbire:',o:['flexibilă, își schimbă forma','neflexibilă, nu se schimbă','care arată doar însușiri'],exp:'verbul e flexibil: eu scriu, tu scrii, noi scriem.'},
+  {q:'În „Bunicul stă pe bancă.”, verbul „stă” exprimă:',o:['o stare','o acțiune','existența'],exp:'a sta pe bancă e o stare, nu o mișcare.'},
+  {q:'Persoana a II-a este:',o:['ascultătorul (tu, voi)','vorbitorul (eu, noi)','despre cine se vorbește'],exp:'persoana a II-a e cel căruia îi vorbești: tu, voi.'},
+  {q:'Ce întrebare pui ca să găsești predicatul?',o:['ce face?','cine?','care?'],exp:'predicatul răspunde la „ce face?”; subiectul, la „cine?”.'},
+  {q:'Care formă este la infinitiv?',o:['a desena','desenez','desenăm'],exp:'infinitivul e forma de dicționar, de obicei cu „a” în față.'},
+  {q:'„Pot <b>dansa</b>.” Cuvântul „dansa” este:',o:['infinitiv fără „a”','verb la imperfect','subiect'],exp:'după „pot”, verbul stă la infinitiv fără „a”, ca în „Pot cânta”.'},
+  {q:'De ce nu poate fi predicat „a scrie”?',o:['nu își schimbă forma după persoană','e prea scurt','nu e verb'],exp:'infinitivul e formă nepersonală: nu spune cine face acțiunea.'},
+  {q:'Forma negativă a lui „Mihai aleargă.” este:',o:['Mihai nu aleargă.','Nu Mihai aleargă.','Mihai aleargă nu.'],exp:'„nu” stă în fața verbului.'}]}]},
+
+// ================= ZIUA 2 — lecția din 2 decembrie =================
+{id:'mod',zi:2,ic:'🧭',nume:'Modul indicativ',sub:'acțiuni sigure și reale',steps:[
+ {t:'slide',h:'Modul: cum privește vorbitorul acțiunea',html:`<p><b>Modul</b> este forma pe care o ia verbul: felul în care vorbitorul consideră acțiunea.</p>
+ <div class="rule"><b>Modul indicativ</b> arată acțiuni <b>SIGURE și REALE</b>.<br><span class="ex"><span class="v">Merg</span> acasă. Afară <span class="v">ninge</span>. Ieri <span class="v">citeam</span>.</span></div>
+ <p>Când dai un ordin — <span class="ex">Mergi acasă!</span> — verbul nu mai e la indicativ. E alt mod, imperativul, pe care îl vei învăța mai târziu.</p>
+ <p>„Merg” → <b>verb, modul indicativ, timpul prezent</b>, funcție sintactică → <b>predicat verbal</b>.</p>`},
+ {t:'sort',h:'Sigur și real sau ordin?',p:'Atinge propoziția, apoi cutia.',bins:['indicativ: sigur, real','ordin: nu e indicativ'],items:[
+  ['<b>Merg</b> acasă.',0,'spui ce se întâmplă sigur: indicativ.'],
+  ['<b>Mergi</b> acasă!',1,'e un ordin dat cuiva, cu semnul exclamării.'],
+  ['Afară <b>ninge</b>.',0,'e un lucru real, sigur: indicativ.'],
+  ['Ieri <b>citeam</b> o carte.',0,'și imperfectul e indicativ: spune ceva real, din trecut.'],
+  ['<b>Citește</b> pagina 65!',1,'e un ordin: „citește!”.'],
+  ['Noi <b>suntem</b> în clasă.',0,'e un fapt sigur: indicativ.']]}]},
+{id:'prez',zi:2,ic:'⏱️',nume:'CÂND? Prezentul',sub:'conjugarea la timpul prezent',steps:[
+ {t:'slide',h:'Timpul spune CÂND',html:`<p><b>Prezentul</b> arată o acțiune care se petrece <b>acum</b>, când vorbești.</p>
+ <p><b>Conjugarea</b> = trec verbul prin <b>toate persoanele</b> și <b>toate numerele</b>.</p>
+ <table><tr><th>persoana</th><th>singular</th><th>plural</th></tr><tr><td>I</td><td>(eu) dorm</td><td>(noi) dormim</td></tr><tr><td>a II-a</td><td>(tu) dormi</td><td>(voi) dormiți</td></tr><tr><td>a III-a</td><td>(el/ea) doarme</td><td>(ei/ele) dorm</td></tr></table>
+ <div class="rule">Imperfectul îl știi deja: <span class="ex">dormeam, dormeai, dormea…</span> = <b>atunci</b>, în desfășurare. Prezentul = <b>acum</b>.</div>`},
+ {t:'mach',h:'Mașina verbului: CINE și CÂND',p:'Acum mașina are și butonul CÂND. Schimbă persoana și timpul și găsește formele care seamănă.',times:['pr','im'],verbs:[0,1,2,3,4],need:8,needT:true},
+ {t:'quiz',qs:[
+  {q:'„a cânta”, timpul prezent, <b>noi</b>:',o:['cântăm','cântam','cântau'],exp:'prezent: noi cântăm. „cântam” e imperfectul.'},
+  {q:'„a fi”, timpul prezent, <b>tu</b>:',o:['ești','erai','este'],exp:'prezent: tu ești. „erai” e imperfectul, „este” e pentru el/ea.'},
+  {q:'„a citi”, timpul prezent, <b>ei</b>:',o:['citesc','citeau','citește'],exp:'prezent: ei citesc, la fel ca eu citesc.'}]}]},
+{id:'an',zi:2,ic:'🧩',nume:'Analiza verbului',sub:'ca la tablă, pas cu pas',steps:[
+ {t:'slide',h:'Cum analizez un verb',html:`<p class="ex" style="font-size:22px"><span class="v">Merg</span> acasă.</p>
+ <table><tr><th>parte de vorbire</th><td>verb</td></tr><tr><th>modul</th><td>indicativ (sigur, real)</td></tr><tr><th>timpul</th><td>prezent (acum)</td></tr><tr><th>persoana</th><td>I (eu)</td></tr><tr><th>numărul</th><td>singular</td></tr><tr><th>funcția sintactică</th><td>predicat verbal (Ce fac eu? — merg)</td></tr></table>
+ <div class="rule">Ordinea e mereu aceeași: <b>ce cuvânt e → mod → timp (CÂND) → persoană și număr (CINE) → ce rol are</b>.</div>`},
+ {t:'build',h:'Analizează tu',rows:[['parte de vorbire',['verb','substantiv']],['modul',['indicativ','ordin (imperativ)']],['timpul',['prezent','imperfect']],['persoana',['I','a II-a','a III-a']],['numărul',['singular','plural']],['funcția sintactică',['predicat verbal','subiect']]],
+  sents:[['Noi <span class="v">citim</span> o poveste.',[0,0,0,0,1,0],'citim: noi → persoana I, plural; acum → prezent.'],
+         ['Tu <span class="v">scrii</span> frumos.',[0,0,0,1,0,0],'scrii: tu → persoana a II-a, singular; acum → prezent.'],
+         ['<span class="v">Ploua</span> când am ajuns acasă.',[0,0,1,2,0,0],'ploua: atunci, în desfășurare → imperfect; persoana a III-a, singular.']]}]},
+{id:'v2',zi:2,ic:'🗺️',nume:'Harta verbului și verificarea',sub:'8 întrebări',steps:[
+ {t:'mind'},
+ {t:'quiz',qs:[
+  {q:'Modul indicativ arată acțiuni:',o:['sigure și reale','dorite, poate se vor întâmpla','poruncite cuiva'],exp:'indicativ = sigur și real: Merg acasă.'},
+  {q:'Ce înseamnă să conjugi un verb?',o:['îl treci prin toate persoanele și numerele','îl scrii la infinitiv, cu „a”','îi pui întrebarea „ce face?”'],exp:'conjugarea: eu dorm, tu dormi, el doarme, noi dormim, voi dormiți, ei dorm.'},
+  {q:'„a dormi”, timpul prezent, <b>el/ea</b>:',o:['doarme','dormea','dorm'],exp:'prezent: el doarme. „dormea” e imperfectul.'},
+  {q:'„cântam” este la timpul:',o:['imperfect','prezent','infinitiv'],exp:'„-am” cu „a” înainte (cânt-a-m) e semnul imperfectului; prezentul e „cântăm”, cu ă.'},
+  {q:'„citiți” este la:',o:['persoana a II-a plural','persoana I plural','persoana a II-a singular'],exp:'voi citiți: ascultătorii, deci a II-a plural.'},
+  {q:'„Eu dorm” și „Ei dorm”:',o:['au aceeași formă la prezent','sunt la timpuri diferite','una e la infinitiv'],exp:'la prezent, eu și ei au uneori aceeași formă; pronumele îți arată cine e.'},
+  {q:'În „Noi scriem o compunere.”, „scriem” este:',o:['prezent, persoana I, plural','prezent, persoana a II-a, plural','imperfect, persoana I, plural'],exp:'noi → persoana I plural; acum → prezent. Imperfectul ar fi „scriam”.'},
+  {q:'Care propoziție are verbul la indicativ prezent?',o:['Eu citesc acum.','Eu citeam atunci.','Citește acum!'],exp:'„citesc” = sigur (indicativ) și acum (prezent). „citeam” e imperfect, „Citește!” e ordin.'}]}]}
+];
+const MIND={c:'VERBUL',br:[
+ ['','Ce exprimă','acțiune (scrie) · stare (doarme) · existență (există)'],
+ ['cine','CINE: persoana','I vorbitorul · a II-a ascultătorul · a III-a despre cine se vorbește'],
+ ['cine','CINE: numărul','singular (eu citesc) · plural (noi citim)'],
+ ['cand','CÂND: timpul','prezent = acum (dorm) · imperfect = atunci (dormeam)'],
+ ['','Modul indicativ','acțiuni sigure și reale: Merg acasă.'],
+ ['','Forma','afirmativă · negativă cu „nu”'],
+ ['','Predicatul verbal','întrebarea „ce face?”; se subliniază cu două linii'],
+ ['','Infinitivul','forma de dicționar (a citi); nu poate fi predicat; uneori fără „a”: Pot cânta.']]};
+
+const KEY='atelierul-verbului-v1';
+let st={done:{},pos:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)st=Object.assign(st,s);}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
+const BY={};D.forEach(d=>BY[d.id]=d);
+const shuf=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;};
+const app=document.getElementById('app');
+let cur=null,step=0,S=null,endView=false,ov=false,lastMiss=false;
+const day1Done=()=>D.filter(d=>d.zi===1).every(d=>st.done[d.id]);
+
+function home(){
+ const day=z=>{const ds=D.filter(d=>d.zi===z),n=ds.filter(d=>st.done[d.id]).length,lock=z===2&&!day1Done();
+  return `<div><div class="dayh"><h2>Ziua ${z}</h2><span>${n} din ${ds.length} stații</span></div>
+  <p class="note">${z===1?'Lecția din 27 noiembrie: verbul, predicatul verbal, infinitivul.':'Lecția din 2 decembrie: modul indicativ, timpul prezent.'}${lock?' Se deschide după Ziua 1 (cel mai bine, mâine).':''}</p>
+  ${ds.map(d=>`<button class="st" data-a="open" data-id="${d.id}" ${lock?'disabled':''}><span class="ic">${d.ic}</span><span><b>${d.nume}</b><small>${d.sub}</small></span>${st.done[d.id]?'<span class="chip d">gata ✓</span>':st.pos[d.id]?'<span class="chip w">în lucru</span>':'<span class="chip">de început</span>'}</button>`).join('')}</div>`;};
+ const all=D.every(d=>st.done[d.id]);
+ app.innerHTML=`<header class="band hero"><div class="wrap"><a class="hubl" href="./">← înapoi în hub</a><h1>Atelierul verbului</h1>
+ <p>Lecțiile de română din 27 noiembrie și 2 decembrie, în două zile a câte 10 minute. Progresul se păstrează pe acest dispozitiv.</p>
+ <div class="fir"><span>🧵 Firul roșu: verbul își schimbă forma ca să spună</span><span style="background:var(--cine)">CINE face acțiunea</span><span style="background:var(--cand)">CÂND o face</span></div></div></header>
+ <section class="band"><div class="wrap days">${day(1)}${day(2)}</div>
+ ${all?`<div class="wrap"><div class="rule" style="margin-top:24px"><b>Ai terminat atelierul.</b> Mâine faci fișa pe hârtie, din memorie, fără să deschizi pagina asta.</div></div>`:''}</section>`;
+}
+
+function newS(s){
+ S={};if(s.t==='quiz'){S.qi=0;S.order=null;}
+ if(s.t==='sort'){S.pool=shuf(s.items.map((_,i)=>i));S.placed=s.bins.map(()=>[]);S.sel=null;S.fb=null;}
+ if(s.t==='tap'){S.si=0;S.tried=[];S.ok=false;}
+ if(s.t==='mach'){S.v=s.verbs[0];S.p=0;S.t=s.times[0];S.n=false;S.seen={};S.tseen={};mark(s);}
+ if(s.t==='build'){S.si=0;S.pick=s.rows.map(()=>null);S.bad=[];S.ok=false;}
+}
+function mark(s){S.seen[S.p+S.t+S.v]=1;S.tseen[S.t]=1;}
+function stepDone(s){
+ if(s.t==='slide'||s.t==='mind')return true;
+ if(s.t==='sort')return S.pool.length===0;
+ if(s.t==='tap')return S.si>=s.sents.length;
+ if(s.t==='mach')return Object.keys(S.seen).length>=s.need&&(!s.needT||s.times.every(t=>S.tseen[t]));
+ if(s.t==='build')return S.si>=s.sents.length;
+ if(s.t==='quiz')return false;
+}
+
+function body(d,s){
+ if(s.t==='slide')return `<h2>${s.h}</h2>${s.html}`;
+ if(s.t==='mind')return `<h2>Harta verbului</h2><p>Tot ce ai învățat, pe o singură pagină. Citește fiecare ramură.</p><div class="mm"><div class="mmc">${MIND.c}</div>${MIND.br.map(b=>`<div class="br ${b[0]}"><b>${b[1]}</b>${b[2]}</div>`).join('')}</div>`;
+ if(s.t==='sort'){
+  const fb=S.fb?`<div class="fb ${S.fb[0]?'y':''}"><b>${S.fb[0]?'Da.':'Încă nu.'}</b> Regula e: ${S.fb[1]}</div>`:'';
+  return `<h2>${s.h}</h2><p>${s.p}</p><div class="pool">${S.pool.map(i=>`<button class="opt ${S.sel===i?'sel':''}" data-a="pick" data-i="${i}">${s.items[i][0]}</button>`).join('')||'<p class="note">Toate sunt la locul lor.</p>'}</div>
+  <div class="bins b${s.bins.length}">${s.bins.map((b,k)=>`<button class="bin" data-a="bin" data-i="${k}"><h3>${b}</h3>${S.placed[k].map(i=>`<div>${s.items[i][0]}</div>`).join('')}</button>`).join('')}</div>${fb}`;}
+ if(s.t==='tap'){
+  if(S.si>=s.sents.length)return `<h2>${s.h}</h2><div class="fb y"><b>Gata.</b> Ai găsit toate predicatele. Ai observat? Predicatul poate arăta o acțiune, o stare sau existența.</div>`;
+  const [txt,ok,rule]=s.sents[S.si],w=txt.split(' ');
+  return `<h2>${s.h}</h2><p>${s.p}</p><div class="qn">Propoziția ${S.si+1} din ${s.sents.length}</div>
+  <div class="sent">${w.map((x,i)=>`<button class="wd ${S.ok&&ok.includes(i)?'ok':''} ${S.tried.includes(i)?'no':''}" data-a="word" data-i="${i}" ${S.ok?'disabled':''}>${x}</button>`).join('')}</div>
+  ${S.tried.length&&!S.ok?`<div class="fb"><b>Încă nu.</b> Regula e: pune subiectului întrebarea „ce face?”. Cuvântul care răspunde e predicatul.</div>`:''}
+  ${S.ok?`<div class="fb y"><b>Da.</b> ${rule}</div><div class="row"><button class="btn p" data-a="tnext">${S.si+1<s.sents.length?'Următoarea propoziție':'Gata'}</button></div>`:''}`;}
+ if(s.t==='mach'){
+  const vb=V[S.v],f=vb[S.t][S.p],twins=P.map((_,i)=>i).filter(i=>i!==S.p&&vb[S.t][i]===f);
+  const left=Math.max(0,s.need-Object.keys(S.seen).length);
+  return `<h2>${s.h}</h2><p>${s.p}</p><div class="mach">
+  <div class="lbl">Verbul</div><div class="pills">${s.verbs.map(i=>`<button class="pill ${S.v===i?'on':''}" data-a="mv" data-i="${i}">${V[i].inf}</button>`).join('')}</div>
+  <div class="lbl">Cine?</div><div class="pills">${P.map((x,i)=>`<button class="pill cine ${S.p===i?'on':''}" data-a="mp" data-i="${i}">${x}</button>`).join('')}</div>
+  ${s.times.length>1?`<div class="lbl">Când?</div><div class="pills">${s.times.map(t=>`<button class="pill cand ${S.t===t?'on':''}" data-a="mt" data-t="${t}">${T[t][0]} · ${T[t][1]}</button>`).join('')}</div>`:''}
+  <div class="lbl">Forma</div><div class="pills"><button class="pill ${!S.n?'on':''}" data-a="mn" data-i="0">afirmativă</button><button class="pill ${S.n?'on':''}" data-a="mn" data-i="1">negativă</button></div>
+  <div class="out"><div class="big"><span class="pr">(${P[S.p]})</span> ${S.n?'<span class="nu">nu</span> ':''}${f}</div>
+  <div class="tg"><span class="tcine">CINE: ${PERS[S.p]}, ${NR[S.p]} — ${ROL[S.p]}</span><span class="tcand">CÂND: ${T[S.t][0]} — ${T[S.t][1]}</span></div>
+  ${twins.length?`<div class="twin">Atenție: „${f}” arată la fel și pentru <b>${twins.map(i=>P[i]).join(', ')}</b>. Pronumele sau subiectul îți spune cine e.</div>`:''}</div>
+  <div class="mis">${left?`Mai încearcă ${left} ${left===1?'combinație':'combinații'} noi${s.needT&&!s.times.every(t=>S.tseen[t])?', și cu ambele timpuri':''}, apoi poți merge mai departe.`:'Ai explorat destul. Poți merge mai departe sau te mai joci.'}</div></div>`;}
+ if(s.t==='build'){
+  if(S.si>=s.sents.length)return `<h2>${s.h}</h2><div class="fb y"><b>Gata.</b> Ai analizat trei verbe, ca la tablă. Pe fișa de mâine le scrii singur.</div>`;
+  const [txt,ans,rule]=s.sents[S.si];
+  return `<h2>${s.h}</h2><div class="qn">Verbul ${S.si+1} din ${s.sents.length}</div><p class="ex" style="font-size:22px">${txt}</p>
+  ${s.rows.map((r,k)=>`<div class="brow"><b>${r[0]}</b><div class="pills">${r[1].map((o,j)=>`<button class="pill ${S.pick[k]===j?'on':''} ${S.bad.includes(k)&&S.pick[k]===j?'no':''}" data-a="bp" data-r="${k}" data-i="${j}" ${S.ok?'disabled':''}>${o}${S.bad.includes(k)&&S.pick[k]===j?' · încă nu':''}</button>`).join('')}</div></div>`).join('')}
+  ${S.ok?`<div class="fb y"><b>Da.</b> ${rule}</div><div class="row"><button class="btn p" data-a="bnext">${S.si+1<s.sents.length?'Următorul verb':'Gata'}</button></div>`:`<div class="row"><button class="btn p" data-a="bchk" ${S.pick.includes(null)?'disabled':''}>Verifică</button></div>${S.bad.length?`<div class="fb"><b>Încă nu</b> la rândurile marcate. Regula e: CINE → uită-te la subiect (eu, tu, noi…); CÂND → acum e prezent, atunci, în desfășurare, e imperfect.</div>`:''}`}`;}
+ if(s.t==='quiz')return quiz(s);
+}
+function quiz(s){
+ const q=s.qs[S.qi];if(!S.order){S.order=shuf(q.o.map((_,i)=>i));S.tried=[];S.done=false;S.miss=false;}
+ return `<div class="qn">Întrebarea ${S.qi+1} din ${s.qs.length}</div><div class="qq">${q.q}</div>
+ <div class="opts">${S.order.map(i=>{const ok=S.done&&i===0,no=S.tried.includes(i);return `<button class="opt ${ok?'ok':''} ${no?'no':''}" data-a="opt" data-i="${i}" ${S.done||no?'disabled':''}>${q.o[i]}${no?'<span class="tag">Încă nu</span>':''}${ok?'<span class="tag">✓</span>':''}</button>`;}).join('')}</div>
+ ${S.tried.length&&!S.done?`<div class="fb"><b>Încă nu.</b> Regula e: ${q.exp}</div>`:''}
+ ${S.done?`<div class="fb y"><b>Da.</b> ${q.exp}</div><div class="nav"><span></span><button class="btn p" data-a="qnext">${S.qi+1<s.qs.length?'Mai departe':'Termină stația'}</button></div>`:''}`;
+}
+
+function view(){
+ if(!cur){home();return;}
+ const d=BY[cur];
+ if(endView){const i=D.indexOf(d),nx=D[i+1],sameDay=nx&&nx.zi===d.zi;
+  app.innerHTML=`<div class="view"><div class="card end"><div class="ic">${d.ic}</div><h2>Stație terminată</h2>
+  <p style="margin:0 auto 16px">${!nx?'Ai terminat tot atelierul. Mâine: fișa pe hârtie, din memorie.':sameDay?'Urmează: <b>'+nx.nume+'</b>.':'Ziua '+d.zi+' e gata. Ziua 2 e cel mai bine mâine: așa rămâne mai mult în minte.'}</p>
+  <div class="row" style="justify-content:center">${sameDay?`<button class="btn p" data-a="open" data-id="${nx.id}">Stația următoare</button>`:''}<button class="btn ${sameDay?'':'p'}" data-a="home">La atelier</button></div></div></div>`;return;}
+ const s=d.steps[step];if(!S)newS(s);
+ const last=step===d.steps.length-1,can=s.t!=='quiz'&&stepDone(s);
+ app.innerHTML=`<div class="view"><div class="top"><button class="btn" data-a="home">← Atelier</button><span class="tt">${d.nume}</span></div>
+ ${d.steps.length>1?`<div class="dots">${d.steps.map((x,i)=>`<span class="${i===step?'on':''}">${KIND[x.t]}</span>`).join('')}</div>`:''}
+ <div class="card"><div class="kind">${KIND[s.t]}</div>${body(d,s)}
+ ${s.t!=='quiz'?`<div class="nav"><button class="btn" data-a="prev" ${step===0?'disabled':''}>Înapoi</button><button class="btn p" data-a="${last?'finish':'next'}" ${can?'':'disabled'}>${last?'Termină stația':'Mai departe'}</button></div>`:''}</div></div>
+ ${ov?`<div class="ov"><div class="ovb"><h3>Două la rând n-au ieșit încă</h3><p style="margin-top:10px">Poți continua sau te poți opri aici. Tot ce ai făcut rămâne salvat.</p><div class="row"><button class="btn p" data-a="stay">Continui</button><button class="btn" data-a="stop">Ajunge pe azi</button></div></div></div>`:''}`;
+}
+function go(id,s){cur=id;step=s;S=null;endView=false;if(id){st.pos[id]=s;save();}view();window.scrollTo(0,0);}
+function finish(){st.done[cur]=true;st.pos[cur]=0;save();endView=true;view();window.scrollTo(0,0);}
+function miss(){if(lastMiss)ov=true;lastMiss=true;}
+function hit(){lastMiss=false;}
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const a=b.dataset.a,I=+b.dataset.i;
+ const d=cur?BY[cur]:null,s=d&&!endView?d.steps[step]:null;
+ if(a==='home'){go(null,0);return;}
+ if(a==='open'){const id=b.dataset.id;go(id,st.done[id]?0:(st.pos[id]||0));return;}
+ if(a==='prev'){go(cur,step-1);return;}
+ if(a==='next'){go(cur,step+1);return;}
+ if(a==='finish'){finish();return;}
+ if(a==='stay'){ov=false;lastMiss=false;view();return;}
+ if(a==='stop'){ov=false;lastMiss=false;go(null,0);return;}
+ if(!s)return;
+ if(a==='pick'){S.sel=I;S.fb=null;view();return;}
+ if(a==='bin'){if(S.sel===null)return;const it=s.items[S.sel];
+  if(it[1]===I){S.placed[I].push(S.sel);S.pool=S.pool.filter(x=>x!==S.sel);S.fb=[1,it[2]];S.sel=null;hit();}else{S.fb=[0,it[2]];miss();}
+  view();return;}
+ if(a==='word'){const ok=s.sents[S.si][1];if(ok.includes(I)){S.ok=true;if(!S.tried.length)hit();}else{S.tried.push(I);miss();}view();return;}
+ if(a==='tnext'){S.si++;S.tried=[];S.ok=false;view();return;}
+ if(a==='mv'){S.v=I;mark(s);view();return;}
+ if(a==='mp'){S.p=I;mark(s);view();return;}
+ if(a==='mt'){S.t=b.dataset.t;mark(s);view();return;}
+ if(a==='mn'){S.n=!!I;view();return;}
+ if(a==='bp'){S.pick[+b.dataset.r]=I;S.bad=S.bad.filter(r=>r!==+b.dataset.r);view();return;}
+ if(a==='bchk'){const ans=s.sents[S.si][1];S.bad=ans.map((x,k)=>S.pick[k]===x?-1:k).filter(k=>k>=0);if(S.bad.length)miss();else{S.ok=true;hit();}view();return;}
+ if(a==='bnext'){S.si++;S.pick=s.rows.map(()=>null);S.bad=[];S.ok=false;view();return;}
+ if(a==='opt'){if(I===0){S.done=true;if(!S.tried.length)hit();}else{S.tried.push(I);miss();}view();return;}
+ if(a==='qnext'){if(S.qi+1<s.qs.length){S.qi++;S.order=null;view();window.scrollTo(0,0);}else if(step<d.steps.length-1){go(cur,step+1);}else finish();return;}
+});
+view();
+</script>
+</body>
+</html>
