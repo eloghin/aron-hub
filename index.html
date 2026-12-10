@@ -115,6 +115,11 @@ h1,h2,h3{margin:0}
 .chip.on{background:var(--v-soft);border-color:var(--v-line);color:var(--v)}
 
 /* Test list */
+.azi-it{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-bottom:9px;text-decoration:none;color:inherit}
+.azi-it .ico{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:22px;background:var(--line);flex:none}
+.azi-it .tx{flex:1;min-width:0}.azi-it .tt{font-weight:800;font-size:15px}.azi-it .mt{font-size:12.5px;color:#7A7688;margin-top:2px}
+.azi-it .bt{border:1.5px solid var(--line);background:none;border-radius:12px;padding:8px 10px;font-weight:700;font-size:13px;cursor:pointer;flex:none;color:inherit}
+.azi-it.gata{opacity:.55}.azi-it .ok{font-weight:800;color:#0E9E74;flex:none}
 .section-h{font-size:12px;font-weight:800;color:#9C98A8;text-transform:uppercase;
   letter-spacing:1.1px;margin:26px 2px 12px}
 .test{display:flex;align-items:center;gap:14px;padding:14px;margin-bottom:11px}
@@ -482,6 +487,7 @@ h1,h2,h3{margin:0}
     <div id="aTabAcasa">
       <div class="notice small hidden" id="aPas" style="margin-top:12px"></div>
       <div id="aHero"></div>
+      <div id="aAzi"></div>
 
       <!-- Jetoanele: card mic, sub banner. Recompensa nu deschide ecranul. -->
       <button class="jet hidden" id="aJetCard" style="margin-top:13px" onclick="showShop()">
@@ -743,7 +749,7 @@ var SUPABASE_URL = "PASTE_SUPABASE_URL_AICI";
 var SUPABASE_ANON_KEY = "PASTE_SUPABASE_ANON_KEY_AICI";
 /* ==================== */
 
-var APP_VERSION="2026-12-09b";
+var APP_VERSION="2026-12-10a";
 /* Versiunea se vede și pe primul ecran, fără PIN. */
 try{document.addEventListener("DOMContentLoaded",function(){var e=document.getElementById("profVer");if(e)e.textContent="versiune "+APP_VERSION;});}catch(e){}
 /* Iconițele recompenselor, încorporate ca date: se urcă un singur fișier,
@@ -1640,6 +1646,56 @@ function aronDate(){
     pasAzi:HubLogic.zileDePas(S.redemptions).indexOf(t)>=0};
 }
 
+/* PLANUL LECȚIILOR (din 10 dec 2026, cerut de Elena): pe Acasă, sub testul zilei, Aron vede tot ce
+   are de făcut AZI în afară de test — lecțiile din hub (cu partea zilei) și ce e de lucrat pe hârtie.
+   REGULĂ: orice lecție sau fișă nouă cu zile programate se adaugă AICI, cu data fiecărei zile.
+   Lecțiile sunt pe același domeniu, deci „gata” se citește din localStorage-ul lor (ls: cheia + căile).
+   O lecție neterminată rămâne pe listă până la 3 zile („rămas de ieri”); hârtia se bifează manual. */
+var PLAN_LECTII=[
+ {zi:"2026-12-10",id:"tic-n1",ico:"🧭",href:"drumul.html",tt:"TIC · Drumul informației",mt:"nivelul 01 · sistemul de operare · ~5 min",ls:["drumul-informatiei-v1",["done.l1"]]},
+ {zi:"2026-12-10",id:"verb-z1",ico:"🛠️",href:"verb.html",tt:"Română · Atelierul verbului",mt:"Ziua 1 · verbul, predicatul, infinitivul · ~10 min",ls:["atelierul-verbului-v1",["done.ce","done.cine","done.pv","done.inf","done.v1"]]},
+ {zi:"2026-12-10",id:"h-tic1",ico:"📝",tt:"Pe hârtie: TIC fișa 1",mt:"din „TIC - Pregătire test 14 dec” · ~15 min"},
+ {zi:"2026-12-11",id:"tic-n2",ico:"🧭",href:"drumul.html",tt:"TIC · Drumul informației",mt:"nivelul 02 · fișiere și foldere · ~5 min",ls:["drumul-informatiei-v1",["done.l2"]]},
+ {zi:"2026-12-11",id:"verb-z2",ico:"🛠️",href:"verb.html",tt:"Română · Atelierul verbului",mt:"Ziua 2 · modul indicativ, prezentul · ~10 min",ls:["atelierul-verbului-v1",["done.mod","done.prez","done.an","done.v2"]]},
+ {zi:"2026-12-11",id:"h-tic2",ico:"📝",tt:"Pe hârtie: TIC fișa 2",mt:"~15 min"},
+ {zi:"2026-12-11",id:"h-caiet",ico:"📒",tt:"Caiet de română: pagina „Verbul”",mt:"o lipești sau o copiezi după pagina din 26 noiembrie"},
+ {zi:"2026-12-12",id:"tic-n3",ico:"🧭",href:"drumul.html",tt:"TIC · Drumul informației",mt:"nivelul 03 · Internetul și Web-ul · ~5 min",ls:["drumul-informatiei-v1",["done.l3"]]},
+ {zi:"2026-12-12",id:"h-tic3",ico:"📝",tt:"Pe hârtie: TIC fișa 3",mt:"~15 min"},
+ {zi:"2026-12-12",id:"h-verb",ico:"📝",tt:"Pe hârtie: fișa „Verbul — din memorie”",mt:"fără caiet; la final verifici cu caietul · ~15 min"},
+ {zi:"2026-12-13",id:"tic-fin",ico:"🧭",href:"drumul.html",tt:"TIC · Drumul informației",mt:"harta și mini-testul · ~10 min",ls:["drumul-informatiei-v1",["final"]]},
+ {zi:"2026-12-13",id:"h-tictest",ico:"📝",tt:"Pe hârtie: test de antrenament TIC",mt:"pentru testul de luni · 25 min"}
+];
+var AZI_HARTIE_KEY="azi-hartie-v1";
+function aziCiteste(k){try{return JSON.parse(localStorage.getItem(k)||"null")||{};}catch(e){return {};}}
+function aziGata(it){
+  if(it.ls){var o=aziCiteste(it.ls[0]);
+    return it.ls[1].every(function(c){var v=o;c.split(".").forEach(function(p){v=v?v[p]:undefined;});return !!v;});}
+  return !!aziCiteste(AZI_HARTIE_KEY)[it.id];
+}
+function aziBifeaza(id){var o=aziCiteste(AZI_HARTIE_KEY);o[id]=!o[id];
+  try{localStorage.setItem(AZI_HARTIE_KEY,JSON.stringify(o));}catch(e){}
+  randAronAzi(todayStr());}
+function aziMinus(t,n){var p=t.split("-");var d=new Date(+p[0],+p[1]-1,+p[2]-n);
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function randAronAzi(azi){
+  var el=$("aAzi");if(!el)return;
+  azi=String(azi).slice(0,10);var lim=aziMinus(azi,3);
+  var L=PLAN_LECTII.filter(function(it){
+    if(it.zi===azi)return true;
+    return it.href&&it.zi<azi&&it.zi>=lim&&!aziGata(it);   // lecție rămasă din zilele trecute
+  });
+  if(!L.length){el.innerHTML="";return;}
+  el.innerHTML='<div class="section-h">Tot azi</div>'+L.map(function(it){
+    var g=aziGata(it),vechi=it.zi<azi;
+    var mt=(vechi?"rămas de ieri · ":"")+it.mt;
+    var dr=it.href?(g?'<span class="ok">✓</span>':'<span class="go" style="font-size:20px;color:#C6C2D0;font-weight:700">›</span>')
+      :'<button class="bt" onclick="aziBifeaza(\''+it.id+'\')">'+(g?"✓ gata":"am terminat")+'</button>';
+    var inner='<div class="ico">'+it.ico+'</div><div class="tx"><div class="tt">'+esc(it.tt)+'</div><div class="mt">'+esc(mt)+'</div></div>'+dr;
+    return it.href?'<a class="card azi-it'+(g?' gata':'')+'" href="'+it.href+'">'+inner+'</a>'
+      :'<div class="card azi-it'+(g?' gata':'')+'">'+inner+'</div>';
+  }).join("");
+}
+
 /* FILA „ACASĂ" — un singur lucru de făcut, într-un banner care nu poate fi ratat. */
 function randAronAcasa(d){
   $("aTitle").textContent="Salut, Aron";
@@ -1678,6 +1734,8 @@ function randAronAcasa(d){
       '<div class="big">Ai rezolvat tot ce era deschis</div>'+
       '<div class="foot">'+esc($("aronLockInfo").textContent||"Următorul test vine mâine.")+'</div></div>';
   }
+
+  randAronAzi(d.azi);
 
   var sold=jetoane();
   if(jetoaneActive()){
