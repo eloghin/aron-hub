@@ -749,7 +749,7 @@ var SUPABASE_URL = "PASTE_SUPABASE_URL_AICI";
 var SUPABASE_ANON_KEY = "PASTE_SUPABASE_ANON_KEY_AICI";
 /* ==================== */
 
-var APP_VERSION="2026-12-10a";
+var APP_VERSION="2026-12-14a";
 /* Versiunea se vede și pe primul ecran, fără PIN. */
 try{document.addEventListener("DOMContentLoaded",function(){var e=document.getElementById("profVer");if(e)e.textContent="versiune "+APP_VERSION;});}catch(e){}
 /* Iconițele recompenselor, încorporate ca date: se urcă un singur fișier,
@@ -1652,22 +1652,23 @@ function aronDate(){
    Lecțiile sunt pe același domeniu, deci „gata” se citește din localStorage-ul lor (ls: cheia + căile).
    O lecție neterminată rămâne pe listă până la 3 zile („rămas de ieri”); hârtia se bifează manual. */
 var PLAN_LECTII=[
- {zi:"2026-12-10",id:"tic-n1",ico:"🧭",href:"drumul.html",tt:"TIC · Drumul informației",mt:"nivelul 01 · sistemul de operare · ~5 min",ls:["drumul-informatiei-v1",["done.l1"]]},
+ {zi:"2026-12-10",id:"tic-n1",pana:"2026-12-13",ico:"🧭",href:"drumul.html",tt:"TIC · Drumul informației",mt:"nivelul 01 · sistemul de operare · ~5 min",ls:["drumul-informatiei-v1",["done.l1"]]},
  {zi:"2026-12-10",id:"verb-z1",ico:"🛠️",href:"verb.html",tt:"Română · Atelierul verbului",mt:"Ziua 1 · verbul, predicatul, infinitivul · ~10 min",ls:["atelierul-verbului-v1",["done.ce","done.cine","done.pv","done.inf","done.v1"]]},
- {zi:"2026-12-10",id:"h-tic1",ico:"📝",tt:"Pe hârtie: TIC fișa 1",mt:"din „TIC - Pregătire test 14 dec” · ~15 min"},
- {zi:"2026-12-11",id:"tic-n2",ico:"🧭",href:"drumul.html",tt:"TIC · Drumul informației",mt:"nivelul 02 · fișiere și foldere · ~5 min",ls:["drumul-informatiei-v1",["done.l2"]]},
+ {zi:"2026-12-10",id:"h-tic1",pana:"2026-12-13",ico:"📝",tt:"Pe hârtie: TIC fișa 1",mt:"din „TIC - Pregătire test 14 dec” · ~15 min"},
+ {zi:"2026-12-11",id:"tic-n2",pana:"2026-12-13",ico:"🧭",href:"drumul.html",tt:"TIC · Drumul informației",mt:"nivelul 02 · fișiere și foldere · ~5 min",ls:["drumul-informatiei-v1",["done.l2"]]},
  {zi:"2026-12-11",id:"verb-z2",ico:"🛠️",href:"verb.html",tt:"Română · Atelierul verbului",mt:"Ziua 2 · modul indicativ, prezentul · ~10 min",ls:["atelierul-verbului-v1",["done.mod","done.prez","done.an","done.v2"]]},
- {zi:"2026-12-11",id:"h-tic2",ico:"📝",tt:"Pe hârtie: TIC fișa 2",mt:"~15 min"},
+ {zi:"2026-12-11",id:"h-tic2",pana:"2026-12-13",ico:"📝",tt:"Pe hârtie: TIC fișa 2",mt:"~15 min"},
  {zi:"2026-12-11",id:"h-caiet",ico:"📒",tt:"Caiet de română: pagina „Verbul”",mt:"o lipești sau o copiezi după pagina din 26 noiembrie"},
- {zi:"2026-12-12",id:"tic-n3",ico:"🧭",href:"drumul.html",tt:"TIC · Drumul informației",mt:"nivelul 03 · Internetul și Web-ul · ~5 min",ls:["drumul-informatiei-v1",["done.l3"]]},
- {zi:"2026-12-12",id:"h-tic3",ico:"📝",tt:"Pe hârtie: TIC fișa 3",mt:"~15 min"},
+ {zi:"2026-12-12",id:"tic-n3",pana:"2026-12-13",ico:"🧭",href:"drumul.html",tt:"TIC · Drumul informației",mt:"nivelul 03 · Internetul și Web-ul · ~5 min",ls:["drumul-informatiei-v1",["done.l3"]]},
+ {zi:"2026-12-12",id:"h-tic3",pana:"2026-12-13",ico:"📝",tt:"Pe hârtie: TIC fișa 3",mt:"~15 min"},
  {zi:"2026-12-12",id:"h-verb",ico:"📝",tt:"Pe hârtie: fișa „Verbul — din memorie”",mt:"fără caiet; la final verifici cu caietul · ~15 min"},
- {zi:"2026-12-13",id:"tic-fin",ico:"🧭",href:"drumul.html",tt:"TIC · Drumul informației",mt:"harta și mini-testul · ~10 min",ls:["drumul-informatiei-v1",["final"]]},
- {zi:"2026-12-13",id:"h-tictest",ico:"📝",tt:"Pe hârtie: test de antrenament TIC",mt:"pentru testul de luni · 25 min"}
+ {zi:"2026-12-13",id:"tic-fin",pana:"2026-12-13",ico:"🧭",href:"drumul.html",tt:"TIC · Drumul informației",mt:"harta și mini-testul · ~10 min",ls:["drumul-informatiei-v1",["final"]]},
+ {zi:"2026-12-13",id:"h-tictest",pana:"2026-12-13",ico:"📝",tt:"Pe hârtie: test de antrenament TIC",mt:"pentru testul de luni · 25 min"}
 ];
 var AZI_HARTIE_KEY="azi-hartie-v1";
 function aziCiteste(k){try{return JSON.parse(localStorage.getItem(k)||"null")||{};}catch(e){return {};}}
 function aziGata(it){
+  if(aziCiteste(AZI_HARTIE_KEY)[it.id])return true;   // bifat de mână (și pentru lecții: progresul lor e salvat doar pe dispozitivul pe care au fost făcute)
   if(it.ls){var o=aziCiteste(it.ls[0]);
     return it.ls[1].every(function(c){var v=o;c.split(".").forEach(function(p){v=v?v[p]:undefined;});return !!v;});}
   return !!aziCiteste(AZI_HARTIE_KEY)[it.id];
@@ -1681,6 +1682,7 @@ function randAronAzi(azi){
   var el=$("aAzi");if(!el)return;
   azi=String(azi).slice(0,10);var lim=aziMinus(azi,3);
   var L=PLAN_LECTII.filter(function(it){
+    if(it.pana&&azi>it.pana)return false;   // după termen (ex. lecțiile TIC după testul din 14 dec) nu mai apare deloc
     if(it.zi===azi)return true;
     return it.href&&it.zi<azi&&it.zi>=lim&&!aziGata(it);   // lecție rămasă din zilele trecute
   });
@@ -1691,6 +1693,9 @@ function randAronAzi(azi){
     var dr=it.href?(g?'<span class="ok">✓</span>':'<span class="go" style="font-size:20px;color:#C6C2D0;font-weight:700">›</span>')
       :'<button class="bt" onclick="aziBifeaza(\''+it.id+'\')">'+(g?"✓ gata":"am terminat")+'</button>';
     var inner='<div class="ico">'+it.ico+'</div><div class="tx"><div class="tt">'+esc(it.tt)+'</div><div class="mt">'+esc(mt)+'</div></div>'+dr;
+    if(it.href&&vechi&&!g)
+      return '<div class="card azi-it"><a href="'+it.href+'" style="display:flex;align-items:center;gap:12px;flex:1;min-width:0;text-decoration:none;color:inherit"><div class="ico">'+it.ico+'</div><div class="tx"><div class="tt">'+esc(it.tt)+'</div><div class="mt">'+esc(mt)+'</div></div></a>'+
+        '<button class="bt" onclick="aziBifeaza(\''+it.id+'\')">am terminat</button></div>';
     return it.href?'<a class="card azi-it'+(g?' gata':'')+'" href="'+it.href+'">'+inner+'</a>'
       :'<div class="card azi-it'+(g?' gata':'')+'">'+inner+'</div>';
   }).join("");
