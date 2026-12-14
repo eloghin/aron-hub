@@ -465,6 +465,7 @@ function lvl(){
     runQuiz($("#qs"),step.qs,{practice:true,onAll:()=>ready(true)}); ready(false,"Răspunde la toate ca să mergi mai departe"); }
   if(step.t==="traps"){ renderTraps(body,step); ready(true); }
   if(step.t==="end"){
+    if(!S.done[id]){S.done[id]=true;save();}   // terminat când ajunge aici, nu abia la butonul „Înapoi la hartă”
     const nx={l1:"Mâine: nivelul 02, fișierele și folderele.",l2:"Mâine: nivelul 03, Internetul și Web-ul.",l3:"Duminică: harta care leagă tot și mini-testul."}[id];
     body.innerHTML=`<div class="kicker">Nivel terminat</div><h2>Stația ${L.n} e pe hartă</h2>
      <div class="thread"><b>Firul roșu.</b> ${{l1:"Calculatorul e pornit, sistemul de operare coordonează totul, iar tema ta e un fișier cu nume și extensie.",l2:"Tema ta stă acum în folderul potrivit, cu un nume clar. O găsești în 10 secunde.",l3:"Tema ta pleacă pe drumurile Internetului, prin serviciul de învățare online, spre Classroom."}[id]}</div>
