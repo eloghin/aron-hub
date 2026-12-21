@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arhiva grecilor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@600;700&family=Inter:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, calm and mature: a detective's archive, not a quiz
+   IDEA the archive of the Greeks (lesson by lesson): coloured cardboard folders opened one by one
+   PICTURE a large hand-drawn map of the ancient East, each people in its own colour
+   COLOUR white ground, lapis band; clay, gold, turquoise, violet for the four peoples
+   TYPE Spectral for titles, Inter for text, Patrick Hand in the comic panels
+   LAYOUT laptop: title band + map, then two columns of folders; phone: stacked, one dossier card */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121419);--ink:light-dark(#17181c,#ecebe6);--mut:light-dark(#585a63,#a7a9b2);
+--lapis:light-dark(#1d3a9a,#1f3277);--card:light-dark(#f4f5f9,#1b1e26);--line:light-dark(#d6d9e2,#2f3340);
+--land:light-dark(#ecdfbf,#4a4131);--sea:light-dark(#a9c3ee,#2b4677);--sky:light-dark(#e3edfb,#1c2a44);
+--mes:light-dark(#ad4e28,#e88a60);--egi:light-dark(#946b00,#e3b53f);--per:light-dark(#0a7577,#4cc5c7);--evr:light-dark(#6a3ea2,#b58ce8);
+--ahe:light-dark(#b0472c,#ec8a6a);--ion:light-dark(#1a6f9e,#5fb6e6);--eol:light-dark(#5e7a1e,#a9cc5e);--dor:light-dark(#7a3f9a,#c48ee6);
+--ok:light-dark(#1b7443,#62d293);--soft:light-dark(#fff4d6,#3a3220);--skin:#c69470;--clay:light-dark(#cf9465,#a8714a);--stone:light-dark(#3b3b42,#5a5a64)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,50px)}
+h2{font-size:clamp(25px,3.4vw,32px);margin-bottom:12px}
+h3{font-size:20px}
+p{margin:0 0 12px;max-width:66ch}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--egi);outline-offset:2px}
+svg{display:block;width:100%;height:auto}
+.band{padding:clamp(22px,4vw,48px) max(5vw,16px)}
+.hero{background:var(--lapis);color:#fff}
+.hero a{color:#fff}
+.hubl{display:inline-block;margin-bottom:14px;font-size:15px;opacity:.9}
+.hero p{color:#dfe6ff;margin-top:10px}
+.heroin{max-width:1180px;margin:0 auto;display:grid;gap:22px}
+@media(min-width:860px){.heroin{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center}}
+.mapcard{background:var(--land);border-radius:14px;overflow:hidden;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.mt{font:600 13px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--land);stroke-width:3px}
+.ms{font:italic 12px Inter,sans-serif;fill:light-dark(#2c4a85,#cfe0ff)}
+.days{max-width:1180px;margin:0 auto;display:grid;gap:28px}
+@media(min-width:760px){.days{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.dayh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.dayh span{color:var(--mut);font-size:15px}
+.folder{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;background:color-mix(in srgb,var(--c) 11%,var(--bg));border:1.5px solid color-mix(in srgb,var(--c) 45%,var(--bg));border-radius:4px 12px 12px 12px;padding:14px;margin:22px 0 0;min-height:64px}
+.folder::before{content:"";position:absolute;left:-1.5px;top:-15px;width:92px;height:15px;background:color-mix(in srgb,var(--c) 30%,var(--bg));border:1.5px solid color-mix(in srgb,var(--c) 45%,var(--bg));border-bottom:0;border-radius:8px 8px 0 0}
+.folder:hover{background:color-mix(in srgb,var(--c) 18%,var(--bg))}
+.folder b{display:block;font-size:17px}
+.folder small{color:var(--mut);font-size:14px}
+.sym{width:48px;height:48px;color:var(--c)}
+.chip{font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line);white-space:nowrap}
+.chip.d{background:color-mix(in srgb,var(--ok) 15%,var(--bg));border-color:var(--ok);color:var(--ok)}
+.chip.w{border-color:var(--egi)}
+.note{color:var(--mut);font-size:15px;margin-top:14px}
+.view{max-width:800px;margin:0 auto;padding:16px max(4vw,16px) 40px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.top .tt{flex:1;font-family:Spectral,Georgia,serif;font-weight:700;font-size:20px;color:var(--c)}
+.btn{min-height:44px;padding:10px 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-weight:600}
+.btn.p{background:var(--c,var(--lapis));border-color:var(--c,var(--lapis));color:#fff}
+.btn.q{border-color:var(--c)}
+.btn:disabled{opacity:.45;cursor:default}
+.dots{display:flex;gap:6px;flex-wrap:wrap;list-style:none;padding:0;margin:0 0 16px}
+.dots button{min-height:32px;padding:4px 10px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:13px;color:var(--mut)}
+.dots button.on{background:var(--c);border-color:var(--c);color:#fff}
+.dots button.seen{color:var(--ink)}
+.card{background:var(--bg);border:1.5px solid color-mix(in srgb,var(--c) 40%,var(--line));border-radius:16px;padding:clamp(16px,3.5vw,28px);border-top:10px solid var(--c)}
+.kind{font-size:14px;font-weight:600;color:var(--c);margin-bottom:6px}
+.pic{margin:4px 0 16px;border-radius:12px;overflow:hidden;background:var(--card)}
+.w{background:var(--soft);padding:1px 6px;border-radius:6px;font-weight:700;white-space:nowrap}
+.w i{font-style:normal;font-weight:400;color:var(--mut);font-size:14px;margin-left:4px}
+.rule{background:color-mix(in srgb,var(--c) 10%,var(--bg));border:1.5px dashed var(--c);border-radius:12px;padding:12px 14px;margin:12px 0}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.bd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:520px){.bd{grid-template-columns:minmax(0,1fr)}}
+.pan{border:2.5px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--bg)}
+.pan .cap{font:19px/1.3 "Patrick Hand",Inter,cursive;padding:8px 10px 10px}
+.pan .bub{display:block;background:var(--soft);border-radius:12px;padding:4px 10px;margin-bottom:6px}
+.mm{display:grid;gap:12px}
+.mmc{justify-self:center;background:var(--c);color:#fff;font:700 20px Spectral,Georgia,serif;padding:12px 22px;border-radius:99px;text-align:center}
+.mmg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:520px){.mmg{grid-template-columns:minmax(0,1fr)}}
+.br{border:1.5px solid var(--c);border-radius:12px;padding:10px 14px;background:color-mix(in srgb,var(--c) 8%,var(--bg));animation:pop .35s ease-out}
+.br b{display:block;color:var(--c);font-size:14px}
+.br.hid{border-style:dashed;background:var(--card);color:var(--mut);animation:none}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.br{animation:none}}
+.chain{display:grid;gap:8px;margin:8px 0 14px}
+.ch{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--card);animation:pop .35s ease-out}
+.ch span{width:40px;height:40px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:700}
+.ch small{display:block;color:var(--mut);font-size:15px}
+.tl{position:relative;margin:8px 0 16px 8px;padding-left:22px;border-left:3px solid var(--line)}
+.ev{position:relative;padding:6px 0}
+.ev::before{content:"";position:absolute;left:-31px;top:12px;width:15px;height:15px;border-radius:50%;background:var(--e)}
+.ev b{white-space:nowrap;color:var(--e)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fc{min-height:120px;border-radius:14px;border:2px solid var(--e);background:color-mix(in srgb,var(--e) 10%,var(--bg));padding:14px;text-align:center;font-weight:600;white-space:pre-line}
+.fc.f{background:var(--e);color:#fff}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.bc{border-radius:14px;border:1.5px solid var(--e);overflow:hidden}
+.bc h3{background:var(--e);color:#fff;padding:10px 12px;font-size:18px}
+.bc dl{margin:0;padding:10px 12px}
+.bc dt{font-size:13px;font-weight:700;color:var(--e)}
+.bc dd{margin:0 0 8px;font-size:15px}
+.qq{font-weight:700;font-size:18px;margin:4px 0 14px}
+.qn{color:var(--mut);font-size:14px;margin-bottom:2px}
+.opts{display:grid;gap:10px}
+.opt{min-height:48px;text-align:left;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card)}
+.opt:hover{border-color:var(--c)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.opt.no{opacity:.6}
+.opt .tag{float:right;font-size:13px;font-weight:600;color:var(--mut)}
+.fb{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--soft)}
+.fb.y{background:color-mix(in srgb,var(--ok) 12%,var(--bg))}
+.fb .btn{margin-top:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+input.tx,textarea{font:16px Inter,sans-serif;width:100%;padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:110px}
+.mg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.mg .opt.sel{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--bg))}
+.seq{display:grid;gap:6px;margin-bottom:12px}
+.seq div{padding:8px 12px;border-radius:10px;background:color-mix(in srgb,var(--c) 12%,var(--bg))}
+.lbr{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center;margin-top:10px}
+.lbr .n{width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{min-height:40px;padding:6px 12px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);font-size:15px}
+.pill.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 16%,var(--bg));font-weight:600}
+.pill.no{border-style:dashed}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+th{background:var(--card)}
+td .pill{width:100%}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:grid;place-items:center;padding:16px;z-index:5}
+.ovb{background:var(--bg);border-radius:16px;padding:22px;max-width:440px}
+.ret{position:fixed;right:16px;bottom:16px;z-index:4;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.end{text-align:center;padding:20px 0}
+.end svg{max-width:160px;margin:0 auto 12px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+{
+const wedges=(x,y,rows,cols,s=1)=>{let o='';for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const X=x+c*16*s,Y=y+r*18*s;o+=(r+c)%3===0?`<path d="M${X},${Y} l${4*s},${10*s} l${4*s},${-10*s}z" fill="#6b4325"/>`:`<path d="M${X},${Y} l${11*s},${3.5*s} l${-11*s},${3.5*s}z" fill="#6b4325"/>`;}return o;};
+const T=(t,x,y,a='middle')=>`<text class="mt" style="stroke:var(--card)" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
+const S=(inner,sky)=>`<svg viewBox="0 0 200 120" aria-hidden="true"><rect width="200" height="120" fill="${sky||'var(--sky)'}"/>${inner}</svg>`;
+const G='<rect y="100" width="200" height="20" fill="var(--land)"/>';
+const SUN=(x,y)=>`<circle cx="${x}" cy="${y}" r="10" fill="#f2b705"/>`;
+const SACK=x=>`<path d="M${x-7},100 Q${x-9},86 ${x},84 Q${x+9},86 ${x+7},100Z" fill="#a07a4a"/>`;
+const TAB=(x,y,s=1)=>`<rect x="${x}" y="${y}" width="${26*s}" height="${32*s}" rx="${4*s}" fill="var(--clay)"/>${wedges(x+4*s,y+5*s,3,3,.5*s)}`;
+const PYR=(x,s)=>`<path d="M${x-30*s},100 L${x},${100-36*s} L${x+30*s},100Z" fill="#dcbc74"/><path d="M${x},${100-36*s} L${x+30*s},100 L${x+6*s},100Z" fill="#b8924a"/>`;
+const SHEEP=(x,y=96)=>`<ellipse cx="${x}" cy="${y}" rx="9" ry="6" fill="#f4f1ea" stroke="#999"/><circle cx="${x+9}" cy="${y-3}" r="3.5" fill="#555"/>`;
+const STELE=(x,h=60)=>`<rect x="${x-10}" y="${100-h}" width="20" height="${h}" rx="8" fill="var(--stone)"/>${[0,1,2,3].map(i=>`<path d="M${x-6},${100-h+22+i*8} L${x+6},${100-h+22+i*8}" stroke="#aaa" stroke-width="1.5"/>`).join('')}`;
+const TEMPLE=x=>`<rect x="${x-30}" y="60" width="60" height="40" fill="#efe6d2" stroke="#b9a77d"/><path d="M${x-34},60 L${x+34},60 L${x+28},52 L${x-28},52Z" fill="#d9caa4"/><rect x="${x-8}" y="74" width="16" height="26" fill="#8a6a3a"/>`;
+const WHEAT=x=>`<path d="M${x},100 L${x},80" stroke="#8a7a2a" stroke-width="2"/><ellipse cx="${x}" cy="78" rx="3" ry="6" fill="#d9a400"/>`;
+const OX=x=>`<ellipse cx="${x}" cy="88" rx="16" ry="9" fill="#8a5a2a"/><circle cx="${x+17}" cy="82" r="6" fill="#8a5a2a"/><path d="M${x+14},76 L${x+12},70 M${x+20},76 L${x+23},70" stroke="#ddd" stroke-width="2"/>${[-10,-4,6,12].map(d=>`<path d="M${x+d},96 L${x+d},100" stroke="#8a5a2a" stroke-width="3"/>`).join('')}`;
+const SHIP=`<rect y="84" width="200" height="36" fill="var(--sea)"/><path d="M50,84 L150,84 L136,100 L64,100Z" fill="#8a5a2a"/><path d="M100,84 L100,34" stroke="#5a4026" stroke-width="3"/><path d="M102,38 L140,62 L102,76Z" fill="#f4f1ea"/>`;
+const P=(x,c,o={})=>{const s=o.s||1;return `<g transform="translate(${x},0) translate(0,100) scale(${o.f?-s:s},${s}) translate(0,-100)">
+<path d="M-9,100 L-6,73 Q0,69 6,73 L9,100Z" fill="${c}"/>${o.hair?'<circle cy="60" r="11" fill="#4a3220"/>':''}<circle cy="62" r="7" fill="var(--skin)"/>
+${o.beard?'<path d="M-5,64 Q0,76 5,64Z" fill="#3a2614"/>':''}${o.crown?'<path d="M-6,56 L-6,49 L-3,52 L0,48 L3,52 L6,49 L6,56Z" fill="#d9a400"/>':''}${o.hat?'<path d="M-11,57 L11,57 L7,51 L-7,51Z" fill="#7a5a2e"/>':''}</g>`};
+const P_ = ['eol','ahe','ion','dor'];
+const NUME = {ahe:'Aheii',ion:'Ionienii',eol:'Eolienii',dor:'Dorienii'};
+const W = (a,b)=>`<span class="w">${a}<i>${b}</i></span>`;
+
+/* ---------- harta schematică a Greciei ---------- */
+const MAP = (o={})=>{
+  const hl=o.hl||P_;
+  const Z={eol:['<ellipse cx="168" cy="70" rx="34" ry="24"/><ellipse cx="305" cy="76" rx="20" ry="16"/>',168,70],
+           ahe:['<ellipse cx="180" cy="162" rx="18" ry="12"/>',180,162],
+           ion:['<ellipse cx="238" cy="132" rx="18" ry="12"/><ellipse cx="346" cy="205" rx="14" ry="26"/>',238,132],
+           dor:['<ellipse cx="156" cy="196" rx="22" ry="16"/><ellipse cx="246" cy="266" rx="58" ry="11"/>',156,196]};
+  const zones=P_.map(k=>hl.includes(k)?`<g fill="var(--${k})" fill-opacity=".45" stroke="var(--${k})" stroke-width="2.5">${Z[k][0]}</g>`:'').join('');
+  const dot=(x,y,t,a='start')=>`<circle cx="${x}" cy="${y}" r="3.5" fill="var(--ink)"/><text class="mt" x="${x+(a==='end'?-6:6)}" y="${y+4}" text-anchor="${a}">${t}</text>`;
+  const names=o.names?`<text class="mt" x="162" y="40">Olimp</text>${dot(160,118,'Delfi','end')}${dot(172,146,'Corint','end')}${dot(184,160,'Micene')}${dot(238,138,'Atena')}${dot(160,192,'Sparta','end')}${dot(344,212,'Milet','end')}<text class="mt" x="305" y="58" text-anchor="middle">Lesbos</text><text class="mt" x="246" y="294" text-anchor="middle">Creta</text>${o.arrow?'':'<text class="mt" x="222" y="26" text-anchor="middle" style="font-size:15px;letter-spacing:3px">ELADA</text>'}<text class="mt" x="368" y="126" text-anchor="middle">Asia</text><text class="mt" x="368" y="142" text-anchor="middle">Mică</text>`:'';
+  const marks=o.marks?P_.map((k,i)=>`<circle cx="${Z[k][1]}" cy="${Z[k][2]}" r="12" fill="var(--ink)"/><text x="${Z[k][1]}" y="${Z[k][2]+5}" text-anchor="middle" style="font:700 14px Inter;fill:var(--bg)">${i+1}</text>`).join(''):'';
+  const arrow=o.arrow?`<path d="M100,2 L100,40" stroke="var(--ink)" stroke-width="3"/><path d="M92,32 L100,46 L108,32Z" fill="var(--ink)"/><text class="mt" x="110" y="18">din nord, în valuri (~2000 î.Hr.)</text>`:'';
+  return `<svg viewBox="0 0 400 300" role="img" aria-label="Harta schematică a Greciei antice"><rect width="400" height="300" fill="var(--sea)"/>
+  <path d="M40,0 L270,0 L262,30 L236,52 L222,84 L230,112 L258,140 L246,150 L218,134 L196,140 L170,140 L140,128 L112,104 L88,70 L60,40Z" fill="var(--land)"/>
+  <path d="M150,140 L180,140 L196,152 L190,175 L205,205 L188,212 L175,195 L168,222 L150,205 L138,222 L120,195 L110,170 L118,150Z" fill="var(--land)"/>
+  <path d="M330,0 L400,0 L400,300 L362,300 L352,250 L338,222 L352,200 L330,170 L340,140 L320,110 L335,80 L318,50Z" fill="var(--land)"/>
+  <path d="M190,262 L300,256 L305,268 L240,277 L188,272Z" fill="var(--land)"/>
+  <ellipse cx="305" cy="76" rx="13" ry="9" fill="var(--land)"/>
+  ${[[270,170],[285,195],[300,150],[258,204],[290,118],[278,90]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="var(--land)"/>`).join('')}
+  <path d="M142,40 L150,26 L158,40Z" fill="#9a8f80"/>
+  ${zones}
+  <text class="ms" x="282" y="236" text-anchor="middle">Marea Egee</text>
+  <text class="ms" x="62" y="190" text-anchor="middle">Marea Ionică</text>
+  <text class="ms" x="90" y="276" text-anchor="middle">Marea Mediterană</text>
+  ${names}${marks}${arrow}</svg>`;
+};
+
+/* ---------- desene ---------- */
+const OLIVE=x=>`<path d="M${x},100 C${x-3},90 ${x+4},84 ${x},72" stroke="#6b4a2a" stroke-width="5" fill="none"/><ellipse cx="${x-9}" cy="70" rx="13" ry="8" fill="#7d8f5a"/><ellipse cx="${x+9}" cy="65" rx="13" ry="8" fill="#8fa06a"/><ellipse cx="${x}" cy="58" rx="12" ry="7" fill="#7d8f5a"/>${[-9,1,10].map(d=>`<circle cx="${x+d}" cy="68" r="2.2" fill="#2f3a24"/>`).join('')}`;
+const AMF=(x,y=100,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M-4,-48 L4,-48 L4,-40 C14,-36 16,-22 10,-10 L2,0 L-2,0 L-10,-10 C-16,-22 -14,-36 -4,-40Z" fill="#c0703a"/><path d="M-4,-44 C-13,-44 -13,-33 -8,-33 M4,-44 C13,-44 13,-33 8,-33" stroke="#c0703a" stroke-width="2.5" fill="none"/><path d="M-12,-27 L12,-27" stroke="#2a1a10" stroke-width="3"/><path d="M-11,-21 L11,-21" stroke="#2a1a10" stroke-width="1.5"/></g>`;
+const MNT=(x,w,h,c='#9a8f80')=>`<path d="M${x-w},100 L${x},${100-h} L${x+w},100Z" fill="${c}"/><path d="M${x-w*.25},${100-h*.75} L${x},${100-h} L${x+w*.25},${100-h*.75}Z" fill="#f4f1ea"/>`;
+const GOAT=(x,y=96)=>`<ellipse cx="${x}" cy="${y}" rx="8" ry="5" fill="#8a6a4a"/><circle cx="${x+8}" cy="${y-4}" r="3" fill="#6a4a2a"/><path d="M${x+8},${y-7} l2,-5" stroke="#444" stroke-width="1.5"/><path d="M${x-5},${y+4} l0,4 M${x+5},${y+4} l0,4" stroke="#6a4a2a" stroke-width="2"/>`;
+const FISH=(x,y)=>`<path d="M${x},${y} q10,-7 20,0 q-10,7 -20,0z M${x+20},${y} l7,-5 l0,10z" fill="#5a86b0"/>`;
+const GRAPE=(x,y)=>[[0,0],[6,0],[12,0],[3,5],[9,5],[6,10]].map(p=>`<circle cx="${x+p[0]}" cy="${y+p[1]}" r="3.4" fill="#6a3a7a"/>`).join('');
+const HUT=x=>`<rect x="${x-7}" y="90" width="14" height="10" fill="#d9c49a"/><path d="M${x-9},90 L${x},84 L${x+9},90Z" fill="#b5532e"/>`;
+const ISL=(x,w)=>`<ellipse cx="${x}" cy="74" rx="${w}" ry="8" fill="var(--land)"/>`;
+const BOAT='<rect y="84" width="200" height="36" fill="var(--sea)"/><path d="M50,84 L150,84 L136,100 L64,100Z" fill="#8a5a2a"/><path d="M100,84 L100,34" stroke="#5a4026" stroke-width="3"/><path d="M102,38 L140,62 L102,76Z" fill="#f4f1ea"/>';
+const TEMPLU=(x,y,k=1)=>`<g transform="translate(${x},${y}) scale(${k})"><path d="M-24,-22 L0,-34 L24,-22Z" fill="#f4f1ea"/><rect x="-24" y="-22" width="48" height="4" fill="#e6e0d2"/>${[-19,-10,-1,8,17].map(c=>`<rect x="${c}" y="-18" width="3.5" height="18" fill="#f4f1ea"/>`).join('')}<rect x="-26" y="0" width="52" height="4" fill="#e6e0d2"/></g>`;
+const PIC={
+ pol:S('<path d="M58,101 Q100,38 142,101Z" fill="#b9a88a"/>'+TEMPLU(100,66,.85)+'<text x="100" y="22" text-anchor="middle" style="font:600 10px Inter;fill:var(--ink)">acropola</text>'+G+'<rect x="82" y="103" width="36" height="9" rx="2" fill="#e6d9b8"/><text x="100" y="118" text-anchor="middle" style="font:600 8px Inter;fill:var(--ink)">agora</text>'+HUT(18)+HUT(36)+HUT(170)+'<text x="27" y="116" text-anchor="middle" style="font:600 8px Inter;fill:var(--ink)">sat</text><text x="170" y="116" text-anchor="middle" style="font:600 8px Inter;fill:var(--ink)">sat</text>'),
+ adun:S(G+P(35,'var(--ion)',{beard:1})+P(68,'var(--ion)')+P(100,'var(--ion)',{beard:1})+P(132,'var(--ion)')+P(165,'var(--ion)',{beard:1})+'<text x="100" y="22" text-anchor="middle" style="font:600 12px Inter;fill:var(--ink)">Adunarea poporului</text>'),
+ sparta:S('<circle cx="100" cy="60" r="42" fill="#b5532e"/><circle cx="100" cy="60" r="35" fill="none" stroke="#e8c07a" stroke-width="3"/><text x="100" y="80" text-anchor="middle" style="font:700 50px Spectral,serif;fill:#e8c07a">Λ</text>','var(--card)'),
+ alfa:S('<rect width="200" height="120" fill="var(--sky)"/><text x="100" y="60" text-anchor="middle" style="font:600 34px Inter;fill:var(--ion)">Α Ε Ι Ο Υ</text><text x="100" y="92" text-anchor="middle" style="font:600 13px Inter;fill:var(--mut)">vocalele adăugate de greci</text>'),
+ elada:S('<rect width="200" height="120" fill="var(--soft)"/><text x="100" y="62" text-anchor="middle" style="font:700 36px Spectral,serif;fill:var(--ion)">ΕΛΛΑΣ</text><text x="100" y="92" text-anchor="middle" style="font:600 13px Inter;fill:var(--ink)">„Elada”, scris cu litere grecești</text>'),
+ relief:S(G+MNT(40,42,62)+MNT(100,44,78)+MNT(162,42,58)+HUT(68)+HUT(132)+'<text x="68" y="114" text-anchor="middle" style="font:600 10px Inter;fill:var(--ink)">oraș</text><text x="132" y="114" text-anchor="middle" style="font:600 10px Inter;fill:var(--ink)">alt oraș</text>'),
+ mare:S('<rect y="70" width="200" height="50" fill="var(--sea)"/>'+ISL(30,26)+ISL(100,14)+ISL(160,20)+'<path d="M58,94 L86,94 L82,102 L62,102Z" fill="#8a5a2a"/><path d="M72,94 L72,78" stroke="#5a4026" stroke-width="2"/><path d="M73,80 L84,88 L73,92Z" fill="#f4f1ea"/><path d="M92,98 L150,98" stroke="#fff" stroke-width="1.5" stroke-dasharray="4 4"/>'),
+ clima:`<svg viewBox="0 0 200 120" aria-hidden="true"><rect width="100" height="120" fill="#f7e3b0"/><rect x="100" width="100" height="120" fill="#c9d6e6"/><circle cx="50" cy="30" r="13" fill="#f2b705"/><rect y="96" width="100" height="24" fill="#d8b97a"/><path d="M10,104 L40,108 L60,103 L92,107" stroke="#a5824a" stroke-width="2" fill="none"/><text x="50" y="80" text-anchor="middle" style="font:700 12px Inter;fill:#5a3a10">vara: secetă</text><ellipse cx="140" cy="28" rx="20" ry="10" fill="#8a95a5"/><ellipse cx="162" cy="32" rx="18" ry="9" fill="#8a95a5"/>${[132,142,152,162,172].map(x=>`<path d="M${x},44 l-3,9" stroke="#3a6ab0" stroke-width="2"/>`).join('')}<rect x="100" y="96" width="100" height="24" fill="#8fa06a"/><text x="150" y="80" text-anchor="middle" style="font:700 12px Inter;fill:#1d3a6a">iarna: ploaie</text></svg>`,
+ agri:S(G+OLIVE(45)+OLIVE(95)+'<path d="M140,100 L140,70 M160,100 L160,70" stroke="#6b4a2a" stroke-width="3"/><path d="M134,72 L166,72" stroke="#6b4a2a" stroke-width="2"/>'+GRAPE(138,76)+GRAPE(152,78)+'<path d="M176,100 L176,82" stroke="#8a7a2a" stroke-width="2"/><ellipse cx="176" cy="80" rx="3" ry="6" fill="#d9a400"/><path d="M186,100 L186,84" stroke="#8a7a2a" stroke-width="2"/><ellipse cx="186" cy="82" rx="3" ry="6" fill="#d9a400"/>'),
+ pastori:`<svg viewBox="0 0 200 120" aria-hidden="true"><rect width="200" height="120" fill="var(--sky)"/>${MNT(55,60,80)}<rect y="100" width="110" height="20" fill="var(--land)"/>${GOAT(40,88)}${GOAT(64,94)}${GOAT(30,98)}<rect x="110" y="70" width="90" height="50" fill="var(--sea)"/>${FISH(125,92)}${FISH(160,104)}${FISH(150,82)}</svg>`,
+ olar:S(G+P(55,'#7a5a3a',{beard:1})+AMF(95,100,.7)+AMF(132)+AMF(168,100,.8)),
+ comert:`<svg viewBox="0 0 200 120" aria-hidden="true"><rect width="200" height="120" fill="var(--sky)"/>${BOAT}${AMF(66,84,.45)}${AMF(78,84,.45)}${AMF(124,84,.45)}<text x="8" y="18" style="font:700 11px Inter;fill:var(--ok)">vând: ulei, vin, vase</text><text x="8" y="32" style="font:700 11px Inter;fill:var(--ahe)">cumpără: grâu, metale, lemn</text></svg>`,
+ hrana:S('<rect x="20" y="84" width="160" height="8" fill="#8a5a2a"/><path d="M30,92 L34,112 M166,92 L162,112" stroke="#8a5a2a" stroke-width="4"/><ellipse cx="45" cy="78" rx="16" ry="7" fill="#d9a35a"/><ellipse cx="82" cy="80" rx="12" ry="4" fill="#efe6d2"/>'+[76,82,88].map(x=>`<circle cx="${x}" cy="76" r="3" fill="#3a4a24"/>`).join('')+FISH(100,78)+GRAPE(134,66)+'<rect x="158" y="62" width="14" height="22" rx="4" fill="#e0a82e"/><text x="165" y="56" text-anchor="middle" style="font:600 9px Inter;fill:var(--ink)">miere</text>'),
+ casa:`<svg viewBox="0 0 400 140" aria-hidden="true"><rect width="400" height="140" fill="var(--sky)"/><rect y="118" width="200" height="22" fill="var(--land)"/><rect x="34" y="112" width="132" height="8" fill="#8a8072"/><rect x="40" y="68" width="120" height="44" fill="#d9c49a"/><path d="M30,70 L100,44 L170,70Z" fill="#b5532e"/>${[50,70,90,110,130,150].map(x=>`<path d="M${x},68 L${x+8},58" stroke="#8a3a1e" stroke-width="1.5"/>`).join('')}<rect x="92" y="88" width="16" height="24" fill="#6b4a2a"/><rect x="60" y="78" width="9" height="7" fill="#4a3b2a"/><text x="100" y="134" text-anchor="middle" style="font:600 11px Inter;fill:var(--ink)">temelie de piatră</text><rect x="200" width="200" height="140" fill="var(--card)"/><rect x="240" y="14" width="120" height="112" fill="#d9c49a" stroke="#8a8072" stroke-width="3"/><rect x="276" y="46" width="48" height="46" fill="#efe9d8"/><circle cx="300" cy="62" r="5" fill="#6a8fbf"/><path d="M240,46 L276,46 M324,46 L360,46 M240,92 L276,92 M324,92 L360,92 M276,14 L276,46 M324,14 L324,46" stroke="#8a8072" stroke-width="2"/><rect x="292" y="122" width="16" height="6" fill="var(--card)"/><text x="300" y="84" text-anchor="middle" style="font:600 10px Inter;fill:#3a3020">curtea</text><text x="300" y="138" text-anchor="middle" style="font:600 10px Inter;fill:var(--mut)">văzută de sus</text></svg>`,
+ cuvinte:`<svg viewBox="0 0 400 190" aria-hidden="true"><rect width="400" height="190" fill="var(--card)"/>${[['','trei','mamă'],['latină','tres','mater'],['greacă veche','treis','mḗtēr'],['engleză','three','mother'],['germană','drei','Mutter']].map((r,i)=>`<text x="20" y="${34+i*34}" style="font:600 14px Inter;fill:var(--mut)">${r[0]}</text><text x="190" y="${34+i*34}" text-anchor="middle" style="font:700 ${i?20:15}px Inter;fill:${i?'var(--ion)':'var(--mut)'}">${r[1]}</text><text x="320" y="${34+i*34}" text-anchor="middle" style="font:700 ${i?20:15}px Inter;fill:${i?'var(--ahe)':'var(--mut)'}">${r[2]}</text>`).join('')}<path d="M20,44 L380,44" stroke="var(--line)"/></svg>`,
+ drum:S(G+SHEEP(30)+SHEEP(48)+P(70,'#7a5a3a',{beard:1})+P(92,'#a07a4a',{s:.8})+'<path d="M108,90 L126,90" stroke="var(--ink)" stroke-width="2.5"/><path d="M122,85 L130,90 L122,95Z" fill="var(--ink)"/>'+OLIVE(146)+'<rect x="168" y="60" width="32" height="60" fill="var(--sea)"/><text x="184" y="54" text-anchor="middle" style="font:600 10px Inter;fill:var(--ink)">marea</text>'),
+ unu:S(MNT(100,46,70)+'<text x="100" y="22" text-anchor="middle" style="font:600 11px Inter;fill:var(--ink)">Olimp, muntele zeilor</text>'+G+P(40,'var(--ahe)')+P(80,'var(--ion)')+P(120,'var(--eol)')+P(160,'var(--dor)')),
+ vas:`<svg viewBox="0 0 200 120" aria-hidden="true"><rect width="200" height="120" fill="var(--card)"/><g transform="translate(100,116) scale(2.1)"><path d="M-4,-48 L4,-48 L4,-40 C14,-36 16,-22 10,-10 L2,0 L-2,0 L-10,-10 C-16,-22 -14,-36 -4,-40Z" fill="#c0703a"/><path d="M-4,-44 C-13,-44 -13,-33 -8,-33 M4,-44 C13,-44 13,-33 8,-33" stroke="#c0703a" stroke-width="2.5" fill="none"/><circle cx="-3" cy="-31" r="2" fill="#1a1008"/><path d="M-5,-29 L-1,-29 L0,-18 L-6,-18Z" fill="#1a1008"/><path d="M0,-27 L7,-33" stroke="#1a1008" stroke-width="1.2"/><circle cx="8" cy="-34" r="2.5" fill="#3a4a24"/><path d="M-12,-16 L12,-16" stroke="#1a1008" stroke-width="1"/></g><text x="8" y="16" style="font:600 10px Inter;fill:var(--mut)">vas pictat: un om culege măsline</text></svg>`
+};
+
+const D=[
+{id:'cine',zi:1,c:'lapis',nume:'Cine erau grecii',sub:'De unde au venit și cum își spuneau',steps:[
+ {t:'slide',h:'Ce știi deja despre greci',pic:PIC.alfa,p:['I-ai întâlnit deja în arhiva Orientului: grecii au luat alfabetul fenicienilor și au adăugat vocalele.','Tot un grec, Herodot, a numit Egiptul „darul Nilului”. Acum grecii primesc dosarul lor.']},
+ {t:'slide',h:'De unde au venit',pic:MAP({hl:[],arrow:true,names:true}),p:[`Grecii erau ${W('indo-europeni','in-do-eu-ro-pe-ni')}, adică făceau parte dintr-un grup mare de popoare cu limbi înrudite.`,'Au venit din nord, în mai multe valuri, începând cam din anul 2000 î.Hr.','S-au așezat în sudul Peninsulei Balcanice, pe insulele din Marea Egee și pe coasta Asiei Mici.']},
+ {t:'slide',h:'Ce înseamnă „indo-europeni”?',pic:PIC.cuvinte,p:['Nu e numele unei țări și nici al unui singur popor. E numele unei <b>familii de limbi</b>, adică limbi înrudite, ca verii într-o familie.','Uită-te la tabel: „trei” și „mamă” seamănă în latină, greacă, engleză și germană. Asta nu e întâmplare. Toate se trag dintr-o limbă foarte veche, vorbită cu mii de ani înainte. Istoricii cred că oamenii care o vorbeau trăiau în stepele de la nord de Marea Neagră.','Cu timpul, grupuri din acești oameni s-au mutat în multe direcții: spre Europa, dar și până în India. De aici numele: indo-europeni.'],rule:'Și româna e o limbă indo-europeană, pentru că vine din latină. De aceea tu, cu româna, engleza și germana, recunoști cuvintele din tabel.'},
+ {t:'slide',h:'De ce au venit aici și de ce s-au oprit?',pic:PIC.drum,p:['Grecii din vremea aceea nu au lăsat nimic scris despre drumul lor, deci nu știm sigur. Istoricii presupun că veneau cu turmele, după <b>pășuni și pământ bun</b>, poate și pentru că erau tot mai mulți sau alte popoare îi împingeau din spate.','În sud au găsit ierni blânde, măslini și mult pește. Acolo trăiau deja alți oameni, cu care grecii s-au amestecat.','Mai departe nu se putea merge pe jos: <b>uscatul se termina în mare</b>. Dar grecii n-au rămas pe loc: au învățat să navigheze și au trecut pe insule și pe coasta Asiei Mici. Mai târziu au ajuns până la Marea Neagră, la noi.']},
+ {t:'slide',h:'Elada și elenii',pic:PIC.elada,p:['Țara lor se numea <b>Elada</b>, iar oamenii își spuneau <b>eleni</b>.','Numele de „greci” l-au primit mai târziu, de la romani.'],rule:'Elada = țara · elenii = oamenii · „greci” = numele dat de romani'},
+ {t:'slide',h:'Patru triburi',pic:MAP({names:true}),p:['<b style="color:var(--ahe)">Aheii</b>: primii veniți, în Peloponez (cetatea Micene).','<b style="color:var(--ion)">Ionienii</b>: în Atica (Atena), pe insule și pe coasta Asiei Mici (Milet).','<b style="color:var(--eol)">Eolienii</b>: în Tesalia, Beoția și pe insula Lesbos.','<b style="color:var(--dor)">Dorienii</b>: ultimii veniți, pe la 1200 î.Hr., în Peloponez (Sparta) și în Creta.']},
+ {t:'slide',h:'Patru triburi, un singur popor',pic:PIC.unu,p:['Triburile au venit în valuri diferite, dar erau rude: toate vorbeau <b>greaca</b>. Fiecare trib o vorbea puțin altfel, cu accentul lui, dar se înțelegeau între ei.','Aveau <b>aceiași zei</b>, despre care credeau că locuiesc pe muntele Olimp, și se adunau la aceleași locuri sfinte, ca Delfi și Olimpia, unde țineau Jocurile Olimpice.','Pe cei care nu vorbeau greaca îi numeau <b>barbari</b>: pentru urechea lor, limba străinilor suna ca „bar-bar”.','Totuși, grecii n-au avut o singură țară cu un singur rege. Fiecare oraș-stat avea conducerea lui și uneori se războiau între ei.'],rule:'Seamănă cu românii din Ardeal, Moldova și Muntenia: vorbesc cu alt accent, dar e aceeași limbă și același popor.'},
+ {t:'time',h:'Axa timpului',p:'Grecii au venit mult după primele scrieri din Orient. Anii se numără tot înapoi: 2000 î.Hr. e mai demult decât 1200 î.Hr.',ev:[[3200,'Primele scrieri, în Orient (cuneiforma, hieroglifele)','lapis'],[2000,'Primii greci, aheii, coboară din nord','ahe'],[1200,'Ultimii veniți: dorienii','dor'],[1000,'Alfabetul fenicienilor, pe care grecii îl vor prelua','ion']]},
+ {t:'mind',c:'Cine erau grecii',br:[['Originea','indo-europeni, veniți din nord (cam din 2000 î.Hr.)'],['Unde','sudul Peninsulei Balcanice, insulele Mării Egee, coasta Asiei Mici'],['Cum își spuneau','țara: Elada; oamenii: eleni'],['Triburi','ahei, ionieni, eolieni, dorieni'],['Ce îi unea','aceeași limbă, aceiași zei, Olimpia și Delfi']]},
+ {t:'quiz',qs:[
+  {k:'ch',q:'De unde au venit grecii?',o:['Din nord, în mai multe valuri','Din Egipt, pe Nil','Din Mesopotamia, pe Eufrat'],exp:'Regula e: indo-europenii au coborât din nord, în valuri, cam din 2000 î.Hr.',back:1},
+  {k:'ch',q:'Ce înseamnă că grecii erau indo-europeni?',o:['Vorbeau o limbă din aceeași familie cu latina, germana și engleza','Veneau din India','Erau un singur trib mare'],exp:'Regula e: indo-european = o familie de limbi înrudite. Uită-te la „trei” și „drei”.',back:2},
+  {k:'ch',q:'Ce îi făcea pe toți greci, deși erau din triburi diferite?',o:['Aceeași limbă și aceiași zei','Același rege','Toți locuiau în același oraș'],exp:'Regula e: limba greacă și zeii comuni îi uneau. Rege comun nu aveau.',back:6},
+  {k:'sp',q:'Cum își numeau grecii țara?',ans:'Elada',hint:'E-la-da: trei silabe.',exp:'Regula e: țara = Elada, oamenii = eleni.',back:4},
+  {k:'ch',q:'Cine le-a dat numele de „greci”?',o:['Romanii','Egiptenii','Perșii'],exp:'Regula e: ei își spuneau eleni; „greci” le-au spus romanii.',back:4},
+  {k:'lb',q:'Ce trib s-a așezat în fiecare loc? (1 = Tesalia, 2 = Micene, 3 = Atica, 4 = Sparta)',ans:['eol','ahe','ion','dor'],exp:'Regula e: eolienii în nord (Tesalia), aheii la Micene, ionienii în Atica, dorienii la Sparta și în Creta.',back:5}]}
+]},
+{id:'mediu',zi:1,c:'ion',nume:'Mediul natural',sub:'Mulți munți, multă mare',steps:[
+ {t:'slide',h:'Relieful: munți care despart',pic:PIC.relief,p:['Cea mai mare parte a Greciei e acoperită de munți. Câmpiile sunt mici, cu pământ sărac și pietros.',`Munții despart ținuturile între ele. Fiecare vale și-a făcut orașul ei, cu legile ei. Așa au apărut multe ${W('orașe-state','o-ra-șe sta-te')}.`],rule:'Compară cu Orientul: acolo un râu mare îi unea pe oameni. În Grecia, munții îi despărțeau.'},
+ {t:'slide',h:'Marea: drumul grecilor',pic:PIC.mare,p:['Țărmul are foarte multe golfuri, deci porturi bune.','Insulele sunt aproape una de alta, așa că poți merge cu corabia din insulă în insulă.','Peste munți drumul era greu. Pe mare era mai ușor. De aceea se spune că marea era „drumul” grecilor.']},
+ {t:'slide',h:'Clima și apele',pic:PIC.clima,p:[`Clima e ${W('mediteraneeană','me-di-te-ra-ne-e-a-nă')}: veri calde și secetoase, ierni blânde și ploioase.`,'Râurile sunt mici și vara seacă. Apa dulce era prețioasă.'],rule:'Altfel decât Nilul sau Tigrul: râurile Greciei nu puteau uda câmpii mari.'},
+ {t:'chain',h:'Firul albastru',p:'Atinge „Următorul pas”. Fiecare pas duce la următorul.',items:[['Munți mulți','câmpiile sunt mici'],['Pământ sărac și pietros','grâul nu ajunge pentru toți'],['Marea, aproape','golfuri cu porturi bune, insule apropiate'],['Marinari','grecii învață să navigheze'],['Comerț pe mare','vând ulei, vin și vase, cumpără grâu']],end:'Firul albastru: <b>munți → pământ sărac → puțin grâu → marea → comerț</b>. Îl vei regăsi la ocupații.'},
+ {t:'mind',c:'Mediul natural',br:[['Relieful','munți; câmpii mici, pământ pietros'],['Marea','golfuri, insule; „drumul grecilor”'],['Clima','mediteraneeană: veri secetoase, ierni ploioase'],['Apele','râuri mici, care seacă vara'],['Urmarea','multe orașe-state']]},
+ {t:'quiz',qs:[
+  {k:'ch',q:'De ce au apărut în Grecia multe orașe-state?',o:['Munții despărțeau ținuturile între ele','Un rege a împărțit țara','Râurile mari despărțeau orașele'],exp:'Regula e: fiecare vale dintre munți și-a făcut orașul ei.',back:0},
+  {k:'ch',q:'Cum este clima mediteraneeană?',o:['Veri calde și secetoase, ierni blânde și ploioase','Veri ploioase, ierni geroase','Ploios tot anul'],exp:'Regula e: vara secetă, iarna ploaie.',back:2},
+  {k:'ch',q:'De ce cumpărau grecii grâu de la alții?',o:['Câmpiile mici și pietroase nu dădeau destul','Nu știau să cultive grâu','Grâul era interzis în Grecia'],exp:'Regula e: pământ sărac → grâu puțin → îl aduceau pe mare.',back:3},
+  {k:'ord',q:'Pune firul albastru în ordine.',items:['Munți mulți','Pământ sărac, puțin grâu','Marea, cu porturi bune','Comerț pe mare'],exp:'Regula e: fiecare pas îl face posibil pe următorul.',back:3}]}
+]},
+{id:'ocup',zi:2,c:'ahe',nume:'Ocupațiile',sub:'Cu ce trăiau grecii',steps:[
+ {t:'slide',h:'Agricultura',pic:PIC.agri,p:['Pe dealurile pietroase cresc bine <b>măslinul</b> și <b>vița-de-vie</b>. Pe câmpiile mici: cereale, adică grâu și orz.','Din măsline se face ulei, din struguri, vin.']},
+ {t:'slide',h:'Păstori și pescari',pic:PIC.pastori,p:['Pe munți creșteau <b>oi și capre</b>: lapte, brânză, lână.','Marea le dădea <b>pește și fructe de mare</b>, din belșug.']},
+ {t:'slide',h:'Meșteșugarii',pic:PIC.olar,p:[`<b>Olăritul</b>: vase din lut, pictate. Cea mai cunoscută e ${W('amfora','am-fo-ra')}: un vas înalt, cu două toarte, pentru ulei și vin.`,'Mai lucrau <b>metalele</b> și <b>țeseau</b> stofe.']},
+ {t:'slide',h:'Comerțul pe mare',pic:PIC.comert,p:['Vindeau ce aveau mult: ulei de măsline, vin și vase.','Cumpărau ce le lipsea: grâu, metale, lemn.'],rule:'Ce ai mult vinzi, ce îți lipsește cumperi.'},
+ {t:'bd',h:'Drumul unei amfore',panels:[
+  [S(G+OLIVE(50)+OLIVE(150)+P(100,'#f4f1ea')),'Toamna, familia culege măslinele de pe dealul pietros.'],
+  [S(G+P(55,'#7a5a3a',{beard:1})+AMF(105)+AMF(140,100,.8)),'Olarul face amfore. În ele se toarnă uleiul.'],
+  [S(BOAT+AMF(70,84,.45)+AMF(82,84,.45)+AMF(120,84,.45)),'Corabia duce amforele pe mare, din insulă în insulă.'],
+  [S(G+SACK(50)+SACK(64)+P(95,'#f4f1ea')+AMF(125,100,.7)+P(160,'var(--ion)',{f:1})),'<span class="bub">— Uleiul meu pentru grâul tău?</span>În port, negustorul schimbă uleiul pe grâu.']]},
+ {t:'cards',h:'Trucul celor 3 M',p:'Atinge fiecare carte ca să vezi ce ascunde.',cards:[['eol','⛰️ Munți','păstori\n(oi și capre)'],['ion','🌊 Mare','pescari, marinari,\nnegustori'],['ahe','🫒 Măslin','ulei, hrană,\ncomerț']]},
+ {t:'mind',c:'Ocupațiile',br:[['Agricultura','măslin, viță-de-vie, grâu și orz'],['Creșterea animalelor','oi și capre, pe munți'],['Pescuitul','pește și fructe de mare'],['Meșteșugurile','olărit (amfore), metale, țesut'],['Comerțul pe mare','vând ulei, vin, vase; cumpără grâu, metale, lemn']]},
+ {t:'quiz',qs:[
+  {k:'mt',q:'Potrivește locul sau omul cu ocupația.',pairs:[['Munții','oi și capre'],['Marea','pescuit și comerț'],['Dealurile pietroase','măslini și viță-de-vie'],['Olarii','amfore pictate']],exp:'Regula e: cei 3 M — munți, mare, măslin.',back:5},
+  {k:'ch',q:'Ce vindeau grecii?',o:['Ulei de măsline, vin și vase','Grâu, metale și lemn','Papirus și tăblițe de lut'],exp:'Regula e: vindeau ce aveau mult. Grâul, metalele și lemnul le cumpărau.',back:3},
+  {k:'ch',q:'Ce este o amforă?',o:['Un vas înalt de lut, cu două toarte, pentru ulei și vin','O corabie grecească','Un fel de pâine'],exp:'Regula e: amfora = vas de lut pentru ulei și vin.',back:2}]}
+]},
+{id:'viata',zi:2,c:'eol',nume:'Hrana și locuințele',sub:'Ce mâncau și cum locuiau',steps:[
+ {t:'slide',h:'Ce mâncau grecii',pic:PIC.hrana,p:['Pâine și terci din orz sau grâu. Măsline și ulei de măsline. Brânză de oaie și de capră.','Pește, legume, smochine, struguri. <b>Miere</b> în loc de zahăr. Vin amestecat cu apă.','Carne mâncau rar, la sărbători.'],rule:'Mâncarea vine din ocupații: aproape tot ce mâncau creștea sau se prindea lângă ei.'},
+ {t:'slide',h:'Cum arăta o casă',pic:PIC.casa,p:['Pereți din cărămizi de lut uscate la soare, pe o temelie de piatră. Acoperiș din țiglă.','În mijloc, o <b>curte interioară</b>. Spre stradă, puține ferestre, ca să fie răcoare vara.','Din piatră și marmură se construiau doar templele.']},
+ {t:'src',h:'De unde știm?',pic:PIC.vas,p:['Grecii pictau pe vase scene din viața lor: culesul măslinelor, corăbii, mese cu prieteni. Un vas pictat e un <b>izvor istoric</b>.','Pe fundul mării s-au găsit corăbii scufundate, pline cu amfore. Ele arată cât de mult făceau grecii comerț.','Despre vase vei afla mai multe la studiul de caz despre ceramică.']},
+ {t:'mind',c:'Hrana și locuințele',br:[['Hrana de zi cu zi','pâine, terci, măsline, brânză, pește, fructe'],['Dulce','mierea, în loc de zahăr'],['Rar','carnea, la sărbători'],['Casa','cărămizi de lut, temelie de piatră, țiglă, curte interioară'],['Din piatră și marmură','doar templele']]},
+ {t:'quiz',qs:[
+  {k:'ch',q:'Cu ce își îndulceau grecii mâncarea?',o:['Cu miere','Cu zahăr','Cu ciocolată'],exp:'Regula e: în loc de zahăr foloseau mierea.',back:0},
+  {k:'ch',q:'De ce aveau casele puține ferestre spre stradă?',o:['Ca să fie răcoare vara','Pentru că sticla era scumpă','Pentru că nu știau să facă ferestre'],exp:'Regula e: verile erau fierbinți; puține ferestre = răcoare.',back:1},
+  {k:'ch',q:'Ce se construia din piatră și marmură?',o:['Templele','Casele oamenilor','Corăbiile'],exp:'Regula e: casele erau din cărămizi de lut; piatra și marmura erau pentru temple.',back:1},
+  {k:'op',q:'Scrie trei alimente pe care le mâncau grecii.',model:'Pâine din orz, măsline și pește.',check:'Ai scris trei alimente din lecție?'}]}
+]},
+{id:'fin',zi:2,c:'lapis',nume:'Ancheta finală',sub:'Și întrebările de pe fișa de la școală',steps:[
+ {t:'quiz',qs:[
+  {k:'tb',q:'Completează tabelul triburilor. Atinge un „?” și alege.',exp:'Regula e: aheii la Micene, ionienii în Atica, eolienii până pe Lesbos, dorienii la Sparta.',back:['cine',5]},
+  {k:'sp',q:'Grecii își numeau țara Elada, iar pe ei înșiși… (scrie cuvântul)',ans:'eleni',hint:'E-le-ni.',exp:'Regula e: Elada → eleni.',back:['cine',4]},
+  {k:'op',q:'De ce au devenit grecii buni marinari? Scrie un motiv legat de mediul natural, cu „pentru că”.',model:'Pentru că trăiau lângă mare, cu multe golfuri bune pentru porturi și cu insule apropiate. Pe uscat, munții făceau drumurile grele.',check:'Ai legat răspunsul de mare, de golfuri sau de munți?'},
+  {k:'ch',q:'Trucul celor 3 M: Măslin →',o:['ulei, hrană, comerț','oi și capre','pescari și marinari'],exp:'Regula e: Munți → păstori, Mare → marinari, Măslin → ulei.',back:['ocup',5]},
+  {k:'ch',q:'Ce legătură este între munți și orașele-state?',o:['Munții despărțeau văile, iar fiecare vale avea orașul ei','Orașele se construiau pe vârful munților','Nu este nicio legătură'],exp:'Regula e: munții despart → multe orașe-state.',back:['mediu',0]}]}
+]},
+{id:'greu',zi:2,c:'dor',greu:1,nume:'Dosar greu',sub:'Opțional. Aici nu se numără nimic.',steps:[
+ {t:'quiz',qs:[
+  {k:'ch',q:'Un negustor din Atena are mult ulei, dar orașul lui duce lipsă de grâu. Ce face?',o:['Încarcă amfore cu ulei pe corabie și le schimbă pe grâu','Cultivă grâu pe munte','Renunță la pâine'],exp:'Ce ai mult vinzi, ce îți lipsește cumperi.',back:['ocup',3]},
+  {k:'ch',q:'De ce Egiptul a fost un singur regat mare, iar Grecia s-a împărțit în multe orașe-state?',o:['Nilul îi lega pe egipteni, munții îi despărțeau pe greci','Egiptenii erau mai mulți','Grecii nu aveau regi deloc'],exp:'Râul unește, munții despart.',back:['mediu',0]},
+  {k:'ord',q:'Pune în ordine, de la cel mai vechi.',items:['Primele scrieri în Orient','Sosesc aheii','Sosesc dorienii','Alfabetul fenicienilor'],exp:'Vezi axa timpului: 3200, 2000, 1200, 1000 î.Hr.',back:['cine',7]},
+  {k:'op',q:'Ai fi preferat să trăiești ca păstor pe munte sau ca marinar? De ce?',model:'Ca marinar, pentru că aș fi văzut multe insule și porturi și aș fi făcut comerț. Dar marea era periculoasă pe furtună.',check:'Ai ales și ai dat un motiv?'}]}
+]},
+{id:'polis',zi:3,c:'lapis',nume:'Polisul',sub:'Ce era un oraș-stat',steps:[
+ {t:'slide',h:'Firul roșu: cine decide?',pic:MAP({names:true}),p:['Ții minte firul albastru: munții despărțeau văile, iar fiecare vale și-a făcut orașul ei. Orașele acestea se numesc <b>polisuri</b> (un polis, două polisuri).','Fiecare polis trebuia să răspundă la aceeași întrebare: <b>cine decide în oraș?</b> Atena și Sparta au dat două răspunsuri foarte diferite.'],rule:'Firul roșu al zilelor 3 și 4: cine decide în oraș? La Atena, mulți. La Sparta, puțini.'},
+ {t:'slide',h:'Din ce era alcătuit un polis',pic:PIC.pol,p:['Un polis nu era doar orașul. Era <b>orașul + satele și pământurile din jurul lui</b>.',`În oraș: ${W('acropola','a-cro-po-la')}, dealul înalt și întărit, cu templele zeilor; ${W('agora','a-go-ra')}, piața de jos, unde se făcea negoț și se adunau oamenii să discute.`,'În jur: satele, cu ogoarele, livezile de măslini și pășunile.'],rule:'polis = orașul (acropola + agora) + satele din jur'},
+ {t:'slide',h:'Oraș-stat: de ce „stat”?',pic:PIC.relief,p:['Fiecare polis era <b>independent</b>, ca o țară mică: avea legile lui, armata lui, banii lui și conducătorii lui.','De aceea i se spune <b>oraș-stat</b>. Atenienii și spartanii erau toți greci, dar trăiau în „țări” diferite, uneori chiar dușmane.']},
+ {t:'slide',h:'Cine locuia într-un polis',pic:S(G+P(45,'var(--ion)',{beard:1})+P(100,'#a07a4a')+P(155,'#8a8072',{s:.9})),p:['<b>Cetățenii</b>: bărbații liberi, cu părinți cetățeni. Doar ei puteau hotărî în treburile orașului.','<b>Străinii</b>: oameni liberi veniți din alte orașe, mai ales negustori și meșteșugari. Nu aveau drept de vot.','<b>Sclavii</b>: oameni care nu erau liberi, cumpărați sau prinși în război.'],rule:'Femeile, străinii și sclavii nu votau, nici la Atena, nici la Sparta.'},
+ {t:'mind',c:'Polisul',br:[['Ce era','oraș-stat: orașul + satele din jur'],['Acropola','dealul întărit, cu templele'],['Agora','piața: negoț și întâlniri'],['Independent','legi, armată, bani, conducători proprii'],['Locuitori','cetățeni, străini, sclavi']]},
+ {t:'quiz',qs:[
+  {k:'ch',q:'Din ce era alcătuit un polis?',o:['Orașul și satele cu pământurile din jur','Doar oamenii care locuiau în oraș','Doar templele de pe acropolă'],exp:'Regula e: polis = orașul (acropolă + agora) + satele din jur.',back:1},
+  {k:'mt',q:'Potrivește locul cu ce era acolo.',pairs:[['Acropola','dealul cu templele'],['Agora','piața, locul de întâlnire'],['Satele din jur','ogoare, măslini, pășuni']],exp:'Regula e: acropola sus, agora jos, satele în jur.',back:1},
+  {k:'ch',q:'De ce se numește polisul „oraș-stat”?',o:['Era independent: avea legile și conducătorii lui','Era cel mai mare oraș din Grecia','Era condus de regele tuturor grecilor'],exp:'Regula e: fiecare polis era ca o țară mică.',back:2},
+  {k:'sp',q:'Piața orașului grec, unde se adunau oamenii, se numea… (scrie cuvântul)',ans:'agora',hint:'A-go-ra.',exp:'Regula e: agora = piața.',back:1}]}
+]},
+{id:'atena',zi:3,c:'ion',nume:'Atena',sub:'Decid mulți: democrația',steps:[
+ {t:'slide',h:'Atena',pic:MAP({names:true}),p:['Atena se află în Atica, ținutul ionienilor, aproape de mare. Avea un port mare, Pireu, de unde corăbiile plecau în toată Marea Egee.','Atenienii trăiau din comerț, meșteșuguri și agricultură. Era un oraș de negustori și marinari.']},
+ {t:'slide',h:'Răspunsul Atenei: decid mulți',pic:PIC.adun,p:[`La Atena, felul de conducere s-a numit ${W('democrație','de-mo-cra-ți-e')}, din două cuvinte grecești: <b>demos</b> = popor și <b>kratos</b> = putere.`,'Deci democrație = <b>puterea poporului</b>. Cetățenii hotărau împreună legile, războiul și pacea.'],rule:'democrație = demos (popor) + kratos (putere)'},
+ {t:'slide',h:'Cum se conducea Atena',pic:PIC.pol,p:['<b>Adunarea poporului</b>: toți cetățenii bărbați. Se adunau, vorbeau și votau legile, războiul și pacea.','<b>Sfatul celor 500</b>: cetățeni trași la sorți, care pregăteau legile pentru Adunare.',`<b>Strategii</b>: 10 comandanți ai armatei, ${W('aleși','a-leși')} în fiecare an.`],rule:'Cine hotăra la Atena? Adunarea tuturor cetățenilor.'},
+ {t:'time',h:'Trei oameni care au construit democrația',p:'Anii se numără înapoi, ca la Orient: 594 î.Hr. e mai demult decât 450 î.Hr.',ev:[[594,'Solon: nimeni nu mai poate fi făcut sclav pentru datorii','ion'],[508,'Clistene: puterea trece la Adunarea poporului','ion'],[450,'Pericle: „secolul de aur” al Atenei','ion']]},
+ {t:'src',h:'De unde știm? Un text vechi',pic:PIC.adun,p:['Istoricul atenian Tucidide a scris un discurs al lui Pericle. Spus pe scurt, cu cuvintele noastre: <i>„La noi conducerea e în mâinile celor mulți, nu ale câtorva. Un om e ales într-o funcție nu pentru că e bogat, ci pentru că e priceput.”</i>','Când o întrebare spune <b>„conform textului”</b>, răspunsul se caută aici, în rânduri, nu în memorie. După ce era ales un om? Textul spune: <i>pentru că e priceput</i>.'],rule:'„Conform textului” = întâi găsești cuvintele în text, apoi scrii.'},
+ {t:'slide',h:'Copiii Atenei',pic:S(G+P(60,'#a07a4a',{s:.75})+P(100,'#a07a4a',{s:.75})+P(150,'var(--ion)',{beard:1})),p:['Băieții mergeau la școală de pe la 7 ani: scris, citit, socoteli, muzică (lira) și sport.','Scopul: un cetățean care știe să vorbească în Adunare și să judece singur.']},
+ {t:'mind',c:'Atena',br:[['Unde','Atica, lângă mare; ionieni'],['Conducerea','democrație: puterea poporului'],['Cine hotăra','Adunarea poporului, Sfatul celor 500, 10 strategi'],['Oameni','Solon, Clistene, Pericle'],['Cine nu vota','femeile, străinii, sclavii']]},
+ {t:'quiz',qs:[
+  {k:'ch',q:'Ce înseamnă democrație?',o:['Puterea poporului','Conducerea celor puțini','Conducerea unui rege'],exp:'Regula e: demos = popor, kratos = putere.',back:1},
+  {k:'ch',q:'Ce făcea Adunarea poporului?',o:['Cetățenii vorbeau și votau legile','Regii judecau sclavii','Preoții alegeau un faraon'],exp:'Regula e: în Adunare, cetățenii hotărau împreună.',back:2},
+  {k:'ch',q:'Citește: «Un om e ales într-o funcție nu pentru că e bogat, ci pentru că e priceput.» După ce era ales un om, conform textului?',o:['După cât de priceput era','După cât de bogat era','După familia din care venea'],exp:'Regula e: cauți în text: „ci pentru că e priceput”.',back:4},
+  {k:'ch',q:'Cine NU avea drept de vot la Atena?',o:['Femeile, străinii și sclavii','Cetățenii bărbați','Strategii aleși'],exp:'Regula e: votau doar cetățenii bărbați.',back:2},
+  {k:'ord',q:'Pune în ordine, de la cel mai vechi.',items:['Solon','Clistene','Pericle'],exp:'Regula e: 594, 508, 450 î.Hr.',back:3}]}
+]},
+{id:'sparta',zi:4,c:'dor',nume:'Sparta',sub:'Decid puțini: oligarhia',steps:[
+ {t:'slide',h:'Sparta',pic:MAP({names:true}),p:['Sparta se află în Peloponez, într-o câmpie fără ieșire la mare. Era ținutul dorienilor.','Spartanii au cucerit oamenii din jur și trebuiau să-i țină sub control. De aceea Sparta a devenit un oraș de soldați.'],rule:'Atena = oraș de marinari și negustori · Sparta = oraș de soldați'},
+ {t:'slide',h:'Răspunsul Spartei: decid puțini',pic:PIC.sparta,p:[`La Sparta, felul de conducere s-a numit ${W('oligarhie','o-li-gar-hi-e')}, din grecescul <b>oligoi</b> = puțini.`,'Deci oligarhie = <b>conducerea celor puțini</b>: câțiva oameni importanți hotărau pentru toți.'],rule:'oligarhie = oligoi (puțini): decid câțiva'},
+ {t:'slide',h:'Cum se conducea Sparta',pic:PIC.sparta,p:['<b>Doi regi</b>, în același timp: conduceau armata la război.','<b>Sfatul bătrânilor</b>: 28 de bărbați de peste 60 de ani, plus cei doi regi. Ei pregăteau hotărârile.',`<b>Cei 5 ${W('efori','e-fori')}</b>: aleși în fiecare an, îi supravegheau chiar și pe regi.`,'<b>Adunarea</b>: spartanii de peste 30 de ani. Nu discutau: aprobau sau respingeau prin strigăte.'],rule:'Și Sparta avea o adunare, dar hotărau cei puțini.'},
+ {t:'slide',h:'Trei feluri de oameni',pic:S(G+P(40,'#b5532e',{beard:1})+P(100,'#a07a4a')+P(160,'#8a8072',{s:.9})),p:['<b>Spartanii</b>: cetățenii, puțini la număr. Erau doar soldați: nu lucrau pământul și nu făceau negoț.',`<b>Periecii</b> (${W('perieci','pe-ri-e-ci')}, „cei care locuiesc în jur”): oameni liberi, meșteșugari și negustori, fără drept de vot.`,`<b>Hiloții</b> (${W('hiloți','hi-loți')}, scris și iloți): țărani care lucrau pământul spartanilor și le dădeau o parte din recoltă. Nu erau liberi.`],rule:'spartani = soldați · perieci = meșteșugari și negustori · hiloți = lucrau pământul'},
+ {t:'bd',h:'Viața unui băiat spartan',panels:[
+  [S(G+P(75,'#b5532e',{s:.7})+P(125,'#b5532e',{beard:1})),'La 7 ani, băiatul pleacă de acasă, în tabăra statului.'],
+  [S(G+P(60,'#b5532e',{s:.8})+P(100,'#b5532e',{s:.8})+P(140,'#b5532e',{s:.8})),'Învață să lupte și să îndure frigul și foamea. Primește puțină mâncare, ca să învețe să se descurce singur.'],
+  [S(G+P(90,'#b5532e')+'<circle cx="128" cy="72" r="17" fill="#b5532e"/><text x="128" y="80" text-anchor="middle" style="font:700 22px Spectral,serif;fill:#e8c07a">Λ</text>'),'La 20 de ani devine soldat. Rămâne în armată până la 60 de ani.'],
+  [S(G+P(70,'#7a3f9a',{s:.9})+P(125,'#b5532e')),'<span class="bub">— Cu el sau pe el!</span>Mama îi dă scutul: să se întoarcă învingător, cu scutul, sau purtat pe scut.']]},
+ {t:'mind',c:'Sparta',br:[['Unde','Peloponez, fără ieșire la mare; dorieni'],['Conducerea','oligarhie: conducerea celor puțini'],['Cine hotăra','2 regi, Sfatul bătrânilor, 5 efori'],['Locuitori','spartani, perieci, hiloți'],['Educația','de la 7 ani, în tabere: disciplină și luptă']]},
+ {t:'quiz',qs:[
+  {k:'ch',q:'Ce înseamnă oligarhie?',o:['Conducerea celor puțini','Puterea întregului popor','Conducerea unui singur rege'],exp:'Regula e: oligoi = puțini.',back:1},
+  {k:'mt',q:'Potrivește oamenii din Sparta cu ce făceau.',pairs:[['Spartanii','soldați, cetățeni'],['Periecii','meșteșugari și negustori'],['Hiloții','lucrau pământul, nu erau liberi']],exp:'Regula e: soldați, meșteșugari, țărani.',back:3},
+  {k:'ch',q:'Câți regi avea Sparta în același timp?',o:['Doi','Unul','Niciunul'],exp:'Regula e: doi regi, care conduceau armata.',back:2},
+  {k:'ch',q:'Citește: «Băiatul primește puțină mâncare, ca să învețe să se descurce singur.» De ce primea puțină mâncare, conform textului?',o:['Ca să învețe să se descurce singur','Pentru că Sparta era săracă','Ca să alerge mai repede'],exp:'Regula e: după „ca să” e răspunsul din text.',back:4}]}
+]},
+{id:'fin2',zi:4,c:'lapis',nume:'Față în față',sub:'Atena și Sparta: ancheta finală',steps:[
+ {t:'cards',h:'Atena sau Sparta?',p:'Atinge fiecare carte. Pe spate e răspunsul celor două orașe la aceeași întrebare.',cards:[['ion','Cine decide?','Atena: mulți\n(democrație)\n\nSparta: puțini\n(oligarhie)'],['dor','Din ce trăiesc?','Atena: comerț pe mare\n\nSparta: pământul\nlucrat de hiloți'],['lapis','Ce învață copiii?','Atena: carte,\nmuzică, sport\n\nSparta: luptă\nși disciplină']]},
+ {t:'quiz',qs:[
+  {k:'ch',q:'Care e firul roșu al zilelor 3 și 4?',o:['Cine decide în oraș: mulți la Atena, puțini la Sparta','Care oraș avea mai multe corăbii','Care oraș era mai vechi'],exp:'Regula e: aceeași întrebare, două răspunsuri.',back:['polis',0]},
+  {k:'ch',q:'Din ce era alcătuit un polis?',o:['Orașul și satele cu pământurile din jur','Doar oamenii din oraș','Doar acropola cu templele'],exp:'Regula e: orașul (acropolă + agora) + satele din jur.',back:['polis',1]},
+  {k:'sp',q:'Cuvântul grecesc pentru „popor”, din care vine „democrație”: (scrie cuvântul)',ans:'demos',hint:'De-mos.',exp:'Regula e: demos = popor, kratos = putere.',back:['atena',1]},
+  {k:'ch',q:'Citește: «La Atena, fiecare cetățean putea să vorbească în Adunare. Femeile, străinii și sclavii nu aveau drept de vot.» Cine putea vorbi în Adunare, conform textului?',o:['Fiecare cetățean','Femeile și străinii','Doar strategii'],exp:'Regula e: prima propoziție din text spune cine.',back:['atena',4]},
+  {k:'op',q:'De ce a devenit Sparta un oraș de soldați? Scrie un motiv cu „pentru că”.',model:'Pentru că spartanii cuceriseră oamenii din jur, iar hiloții erau mult mai mulți decât ei. Ca să-i țină sub control, toți spartanii trebuiau să fie soldați.',check:'Ai scris „pentru că” și un motiv din lecție?'}]}
+]},
+{id:'greu2',zi:4,c:'dor',greu:1,nume:'Dosar greu',sub:'Opțional. Aici nu se numără nimic.',steps:[
+ {t:'quiz',qs:[
+  {k:'ch',q:'Un periec din Sparta face cele mai bune scuturi din oraș. Poate vota?',o:['Nu: era liber, dar nu era cetățean','Da: toți oamenii liberi votau','Da, dacă era bogat'],exp:'Liber nu înseamnă cetățean.',back:['sparta',3]},
+  {k:'ord',q:'De la cei mai mulți care hotărăsc la cei mai puțini.',items:['Atena: Adunarea tuturor cetățenilor','Sparta: regii, bătrânii și eforii','Babilon: regele Hammurabi singur'],exp:'Democrație, oligarhie, un singur rege.',back:['fin2',0]},
+  {k:'op',q:'Ai fi vrut să fii copil la Atena sau la Sparta? De ce?',model:'La Atena, pentru că aș fi învățat muzică și sport și aș fi putut vorbi în Adunare când creșteam. La Sparta aș fi plecat de acasă la 7 ani.',check:'Ai ales și ai dat un motiv?'}]}
+]}
+];
+const VIITOR=[['Adevăr și legendă în Grecia antică','zei, eroi, legende'],['Războaiele grecilor','cu perșii · Bătălia de la Maraton'],['Alexandru Macedon','un imperiu uriaș'],['Frumos și cunoaștere','Acropola, arta, știința'],['Jocurile Olimpice','și ce ne-au lăsat grecii']];
+
+const BY={};D.forEach(d=>BY[d.id]=d);
+const TB={cols:['ahe','ion','eol','dor'],rows:['Unde s-a așezat','Un loc cunoscut'],cells:{ahe:['Peloponez (primii veniți)','Micene'],ion:['Atica, insulele, coasta Asiei Mici','Atena, Milet'],eol:['Tesalia, Beoția','insula Lesbos'],dor:['Peloponez, Creta (ultimii veniți)','Sparta']},blanks:[['ahe',1],['ion',0],['eol',1],['dor',1]]};
+const KIND={slide:'Prezentare',chain:'Prezentare',time:'Prezentare',bd:'Bandă desenată',src:'De unde știm?',mind:'Harta mentală',quiz:'Verificare',cards:'Recapitulare',big:'Harta mare'};
+const SYM={"cine": "<circle cx=\"24\" cy=\"15\" r=\"8\" fill=\"currentColor\"/><path d=\"M10,44 C10,28 38,28 38,44Z\" fill=\"currentColor\"/>", "mediu": "<path d=\"M2,36 L16,12 L30,36Z\" fill=\"currentColor\"/><path d=\"M0,40 Q8,34 16,40 T32,40 T48,40 L48,48 L0,48Z\" fill=\"currentColor\" opacity=\".6\"/>", "ocup": "<path d=\"M20,4 L28,4 L28,10 C40,14 40,30 32,40 L26,46 L22,46 L16,40 C8,30 8,14 20,10Z\" fill=\"currentColor\"/>", "viata": "<path d=\"M6,24 L24,8 L42,24Z\" fill=\"currentColor\"/><rect x=\"10\" y=\"24\" width=\"28\" height=\"18\" fill=\"currentColor\" opacity=\".7\"/>", "fin": "<circle cx=\"20\" cy=\"20\" r=\"13\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><path d=\"M30,30 L42,42\" stroke=\"currentColor\" stroke-width=\"6\" stroke-linecap=\"round\"/>", "greu": "<path d=\"M24,4 L29,18 L44,18 L32,27 L37,42 L24,33 L11,42 L16,27 L4,18 L19,18Z\" fill=\"currentColor\"/>", "polis": "<path d=\"M4,18 L24,6 L44,18Z\" fill=\"currentColor\"/><rect x=\"8\" y=\"21\" width=\"5\" height=\"17\" fill=\"currentColor\"/><rect x=\"18\" y=\"21\" width=\"5\" height=\"17\" fill=\"currentColor\"/><rect x=\"28\" y=\"21\" width=\"5\" height=\"17\" fill=\"currentColor\"/><rect x=\"37\" y=\"21\" width=\"5\" height=\"17\" fill=\"currentColor\"/><rect x=\"4\" y=\"40\" width=\"40\" height=\"5\" fill=\"currentColor\"/>", "atena": "<circle cx=\"12\" cy=\"14\" r=\"5\" fill=\"currentColor\"/><circle cx=\"24\" cy=\"12\" r=\"5\" fill=\"currentColor\"/><circle cx=\"36\" cy=\"14\" r=\"5\" fill=\"currentColor\"/><path d=\"M3,40 C3,24 21,24 21,40Z M15,40 C15,22 33,22 33,40Z M27,40 C27,24 45,24 45,40Z\" fill=\"currentColor\" opacity=\".85\"/>", "sparta": "<circle cx=\"24\" cy=\"24\" r=\"20\" fill=\"currentColor\"/><path d=\"M15,34 L24,12 L33,34\" fill=\"none\" stroke=\"#fff\" stroke-width=\"4\"/>", "fin2": "<circle cx=\"20\" cy=\"20\" r=\"13\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"4\"/><path d=\"M30,30 L42,42\" stroke=\"currentColor\" stroke-width=\"6\" stroke-linecap=\"round\"/>", "greu2": "<path d=\"M24,4 L29,18 L44,18 L32,27 L37,42 L24,33 L11,42 L16,27 L4,18 L19,18Z\" fill=\"currentColor\"/>"};
+
+/* ---------- stare ---------- */
+const KEY='arhiva-greci-v1';
+let st={done:{},pos:{},qi:{},seen:{}};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)st=Object.assign(st,s);}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}};
+let cur=null,step=0,rev=0,qs=null,lastMiss=false,ret=null,ov=false,endView=false,flip={},bye=false;
+const app=document.getElementById('app');
+const shuf=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;};
+const norm=s=>s.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,' ');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const status=d=>st.done[d.id]?'<span class="chip d">închis ✓</span>':(st.pos[d.id]?'<span class="chip w">în lucru</span>':'<span class="chip">de deschis</span>');
+
+function home(){
+  const day=z=>{const ds=D.filter(d=>d.zi===z);const n=ds.filter(d=>st.done[d.id]&&!d.greu).length,t=ds.filter(d=>!d.greu).length;
+   return `<div><div class="dayh"><h2>Ziua ${z}</h2><span>${n} din ${t} dosare închise</span></div>${ds.map(d=>`<button class="folder" style="--c:var(--${d.c})" data-a="open" data-id="${d.id}"><svg class="sym" viewBox="0 0 48 48">${SYM[d.id]}</svg><span><b>${d.nume}</b><small>${d.sub}</small></span>${status(d)}</button>`).join('')}
+   <p class="note">${z===1?'Cine erau grecii și ce fel de țară aveau.':z===2?'Ocupațiile, hrana, casele și ancheta finală, cu întrebările de pe fișa de la școală.':z===3?'Lecția 2: polisul și Atena. Firul roșu: cine decide în oraș?':'Sparta și ancheta finală: Atena față în față cu Sparta.'}</p></div>`;};
+  app.innerHTML=`<header class="band hero"><div class="heroin"><div><a class="hubl" href="./">← înapoi în hub</a><h1>Arhiva grecilor</h1><p>Lecția 1 (zilele 1–2): mediul natural și ocupațiile. Lecția 2 (zilele 3–4): polisul, Atena și Sparta. Fiecare dosar are povestea, dovezile și câteva întrebări la final.</p><p>Progresul se păstrează pe acest dispozitiv.</p></div><div class="mapcard">${MAP({names:true})}</div></div></header>
+  <section class="band"><div class="days">${day(1)}${day(2)}</div></section>
+  <section class="band" style="padding-top:0"><div class="days">${day(3)}${day(4)}</div></section>
+  <section class="band" style="padding-top:0"><div class="days"><div><div class="dayh"><h2>Urmează</h2><span>se deschid după ce se predau la școală</span></div>${VIITOR.map(v=>`<div class="folder" style="--c:var(--line);opacity:.6;cursor:default"><svg class="sym" viewBox="0 0 48 48"><rect x="12" y="20" width="24" height="20" rx="3" fill="currentColor"/><path d="M17,20 V14 a7,7 0 0 1 14,0 V20" fill="none" stroke="currentColor" stroke-width="4"/></svg><span><b>${v[0]}</b><small>${v[1]}</small></span><span class="chip">închis</span></div>`).join('')}<p class="note">Ordinea e cea din manual. Profesoara poate merge și altfel.</p></div></div></section>`;
+}
+function body(d,s){
+  if(s.t==='slide'||s.t==='src') return `<h2>${s.h}</h2>${s.pic?`<div class="pic">${s.pic}</div>`:''}${s.p.map(x=>`<p>${x}</p>`).join('')}${s.rule?`<div class="rule">${s.rule}</div>`:''}`;
+  if(s.t==='bd') return `<h2>${s.h}</h2><div class="bd">${s.panels.map(p=>`<div class="pan">${p[0]}<div class="cap">${p[1]}</div></div>`).join('')}</div>`;
+  if(s.t==='mind'){const n=st.seen[d.id+step]?s.br.length:rev;return `<h2>Harta mentală</h2><p>Atinge „Următoarea ramură” până se umple harta.</p><div class="mm"><div class="mmc">${s.c}</div><div class="mmg">${s.br.map((b,i)=>i<n?`<div class="br"><b>${b[0]}</b>${b[1]}</div>`:`<div class="br hid"><b>${b[0]}</b>…</div>`).join('')}</div></div>${n<s.br.length?`<div class="row"><button class="btn q" data-a="rev">Următoarea ramură</button></div>`:''}`;}
+  if(s.t==='chain'){const n=st.seen[d.id+step]?s.items.length:Math.max(rev,1);return `<h2>${s.h}</h2><p>${s.p}</p><div class="chain">${s.items.slice(0,n).map((it,i)=>`<div class="ch"><span>${i+1}</span><div><b>${it[0]}</b><small>${it[1]}</small></div></div>`).join('')}</div>${n<s.items.length?`<button class="btn q" data-a="rev">Următorul pas</button>`:(s.end?`<div class="rule">${s.end}</div>`:'')}`;}
+  if(s.t==='time'){let prev=null;return `<h2>${s.h}</h2><p>${s.p}</p><div class="tl">${s.ev.map(e=>{const gap=prev===null?0:Math.round((prev-e[0])/100*9);prev=e[0];return `<div class="ev" style="--e:var(--${e[2]});margin-top:${gap}px"><b>în jur de ${e[0]} î.Hr.</b><br>${e[1]}</div>`;}).join('')}</div><p class="note">Anii sunt aproximativi, cum îi dau și istoricii.</p>`;}
+  if(s.t==='cards') return `<h2>${s.h}</h2><p>${s.p}</p><div class="cards">${s.cards.map((c,i)=>`<button class="fc ${flip[i]?'f':''}" style="--e:var(--${c[0]})" data-a="flip" data-i="${i}">${flip[i]?c[2]:c[1]+'\n\n(atinge)'}</button>`).join('')}</div>`;
+  if(s.t==='big') return `<h2>Harta mare: patru popoare</h2><div class="pic">${MAP({names:true})}</div><div class="big">${P_.map(k=>{const m=BY[k].steps.find(x=>x.t==='mind');return `<div class="bc" style="--e:var(--${k})"><h3>${NUME[k]}</h3><dl>${m.br.map(b=>`<dt>${b[0]}</dt><dd>${b[1]}</dd>`).join('')}</dl></div>`;}).join('')}</div>`;
+  if(s.t==='quiz') return quiz(d,s);
+  return '';
+}
+
+function initQ(d,q,key){
+  qs={key,miss:false,done:false,wrong:false,tried:[],order:q.o?shuf(q.o.map((_,i)=>i)):null};
+  if(q.k==='mt'){qs.right=shuf(q.pairs.map((_,i)=>i));qs.locked=[];qs.sel=null;}
+  if(q.k==='ord'){qs.pool=shuf(q.items.map((_,i)=>i));qs.seq=[];}
+  if(q.k==='cl')qs.shown=1;
+  if(q.k==='lb'){qs.pick=[null,null,null,null];qs.bad=[];}
+  if(q.k==='tb'){qs.solved=[];qs.act=null;qs.opts=shuf(TB.blanks.map((_,i)=>i));}
+}
+function quiz(d,s){
+  const qi=st.qi[d.id]||0,q=s.qs[qi],key=d.id+':'+qi;
+  if(!qs||qs.key!==key)initQ(d,q,key);
+  let h=`<div class="qn">Întrebarea ${qi+1} din ${s.qs.length}${d.greu?' · dosar greu, nu se numără':''}</div><div class="qq">${q.q}</div>`;
+  const opts=(list,okIdx)=>`<div class="opts">${qs.order.map(i=>{const ok=qs.done&&i===okIdx,no=qs.tried.includes(i);return `<button class="opt ${ok?'ok':''} ${no?'no':''}" data-a="opt" data-i="${i}" ${qs.done||no?'disabled':''}>${list[i]}${no?'<span class="tag">Încă nu</span>':''}${ok?'<span class="tag">✓</span>':''}</button>`;}).join('')}</div>`;
+  if(q.k==='ch')h+=opts(q.o,0);
+  if(q.k==='cl')h+=`<div class="opts" style="margin-bottom:12px">${q.clues.slice(0,qs.shown).map((c,i)=>`<div class="rule" style="margin:0">Indiciul ${i+1}: ${c}</div>`).join('')}</div>${qs.shown<q.clues.length&&!qs.done?`<div class="row" style="margin:0 0 12px"><button class="btn q" data-a="clue">Încă un indiciu</button></div>`:''}${opts(q.o,0)}`;
+  if(q.k==='sp')h+=`<input class="tx" id="sp" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(qs.val||'')}" ${qs.done?'disabled':''}><div class="row">${qs.done?'':'<button class="btn p" data-a="spchk">Verifică</button>'}</div>`;
+  if(q.k==='mt')h+=`<p class="note" style="margin-top:0">Atinge un popor sau un nume în stânga, apoi perechea lui în dreapta.</p><div class="mg"><div class="opts">${q.pairs.map((p,i)=>`<button class="opt ${qs.locked.includes(i)?'ok':''} ${qs.sel===i?'sel':''}" data-a="ml" data-i="${i}" ${qs.locked.includes(i)?'disabled':''}>${p[0]}</button>`).join('')}</div><div class="opts">${qs.right.map(i=>`<button class="opt ${qs.locked.includes(i)?'ok':''}" data-a="mr" data-i="${i}" ${qs.locked.includes(i)?'disabled':''}>${q.pairs[i][1]}${qs.bad===i?'<span class="tag">Încă nu</span>':''}</button>`).join('')}</div></div>`;
+  if(q.k==='ord')h+=`<div class="seq">${qs.seq.map((i,n)=>`<div>${n+1}. ${q.items[i]}</div>`).join('')}</div><div class="opts">${qs.pool.filter(i=>!qs.seq.includes(i)).map(i=>`<button class="opt" data-a="ord" data-i="${i}">${q.items[i]}</button>`).join('')}</div>${qs.wrong?'<div class="row"><button class="btn" data-a="ordreset">Reia ordinea</button></div>':''}`;
+  if(q.k==='op')h+=`<textarea id="op" ${qs.done?'disabled':''} placeholder="Scrie aici…">${esc(qs.val||'')}</textarea><div class="row">${qs.done?'':'<button class="btn p" data-a="opdone">Gata</button>'}</div>${qs.done?`<div class="fb y"><b>Un model de răspuns:</b><br>${q.model}<br><br>${q.check}</div>`:''}`;
+  if(q.k==='lb')h+=`<div class="pic">${MAP({names:false,marks:true})}</div>${q.ans.map((a,r)=>`<div class="lbr"><span class="n">${r+1}</span><div class="pills">${P_.map(k=>`<button class="pill ${qs.pick[r]===k?'on':''} ${qs.bad.includes(r)&&qs.pick[r]===k?'no':''}" data-a="lb" data-r="${r}" data-k="${k}" ${qs.done?'disabled':''}>${NUME[k]}${qs.bad.includes(r)&&qs.pick[r]===k?' · încă nu':''}</button>`).join('')}</div></div>`).join('')}${qs.done?'':`<div class="row"><button class="btn p" data-a="lbchk" ${qs.pick.includes(null)?'disabled':''}>Verifică</button></div>`}`;
+  if(q.k==='tb'){const bi=(k,r)=>TB.blanks.findIndex(b=>b[0]===k&&b[1]===r);
+   h+=`<div class="scroll"><table><thead><tr><th></th>${TB.cols.map(k=>`<th style="color:var(--${k})">${NUME[k]}</th>`).join('')}</tr></thead><tbody>${TB.rows.map((rw,r)=>`<tr><th>${rw}</th>${TB.cols.map(k=>{const b=bi(k,r);if(b<0||qs.solved.includes(b))return `<td>${TB.cells[k][r]}</td>`;return `<td><button class="pill ${qs.act===b?'on':''}" data-a="tb" data-i="${b}">?</button></td>`;}).join('')}</tr>`).join('')}</tbody></table></div>
+   ${qs.act!==null?`<p class="note">Ce scrii în căsuța aleasă?</p><div class="pills">${qs.opts.filter(o=>!qs.solved.includes(o)).map(o=>{const[k,r]=TB.blanks[o];return `<button class="pill ${qs.tbBad===o?'no':''}" data-a="tbo" data-i="${o}">${TB.cells[k][r]}${qs.tbBad===o?' · încă nu':''}</button>`;}).join('')}</div>`:''}`;}
+  if(qs.wrong&&!qs.done&&q.k!=='op')h+=`<div class="fb"><b>Încă nu.</b> ${q.exp}${q.k==='sp'?'<br>'+q.hint:''}<br><button class="btn q" data-a="back">Arată-mi din nou partea asta</button></div>`;
+  if(qs.done&&q.k!=='op')h+=`<div class="fb y"><b>Da.</b> ${q.exp}</div>`;
+  if(qs.done)h+=`<div class="nav"><span></span><button class="btn p" data-a="qnext">${qi+1<s.qs.length?'Mai departe':'Închide dosarul'}</button></div>`;
+  return h;
+}
+
+function view(){
+  if(!cur){home();return;}
+  const d=BY[cur],c=`--c:var(--${d.c})`;
+  if(endView){
+    const nx=D[D.indexOf(d)+1];
+    app.innerHTML=`<div class="view" style="${c}"><div class="card end"><svg viewBox="0 0 48 48" style="color:var(--${d.c})">${SYM[d.id]}</svg><h2>${d.id==='fin'||d.id==='fin2'?'Ai deschis toate dosarele zilei.':'Dosar închis.'}</h2><p style="margin:0 auto 16px">${d.id==='fin'?'Mâine le mai trecem o dată prin minte, ca să rămână.':d.greu?'Ai încercat întrebările grele. Sunt de nivel mai mare, deci contează doar că le-ai gândit.':'Ai trecut prin toți pașii lui. Mâine îl mai treci o dată prin minte, ca să rămână.'}</p><div class="row" style="justify-content:center"><button class="btn" data-a="again">Mai arată-mi o dată</button><button class="btn" data-a="home">Înapoi în arhivă</button>${nx&&nx.zi===d.zi?`<button class="btn p" data-a="open" data-id="${nx.id}">Dosarul următor: ${nx.nume}</button>`:''}</div></div></div>`;return;}
+  const s=d.steps[step],last=step===d.steps.length-1;
+  const full=(s.t==='mind'&&(st.seen[d.id+step]||rev>=s.br.length))||(s.t==='chain'&&(st.seen[d.id+step]||rev>=s.items.length));
+  const canNext=!last&&s.t!=='quiz'&&(!['mind','chain'].includes(s.t)||full);
+  app.innerHTML=`<div class="view" style="${c}">
+  <div class="top"><button class="btn" data-a="home">← Arhivă</button><span class="tt">${d.nume}</span>${d.steps.length>1?'<button class="btn q" data-a="again">Mai arată-mi o dată</button>':''}</div>
+  ${d.steps.length>1?`<ol class="dots">${d.steps.map((x,i)=>`<li><button class="${i===step?'on':''} ${i<step?'seen':''}" data-a="go" data-i="${i}">${KIND[x.t]}</button></li>`).join('')}</ol>`:''}
+  <div class="card"><div class="kind">${KIND[s.t]}</div>${body(d,s)}
+  ${s.t!=='quiz'?`<div class="nav"><button class="btn" data-a="prev" ${step===0?'disabled':''}>Înapoi</button><button class="btn p" data-a="next" ${canNext?'':'disabled'}>Mai departe</button></div>`:''}</div></div>
+  ${ret&&!(ret.d===cur&&ret.s===step)?'<button class="btn p ret" data-a="ret">↩ Înapoi la întrebare</button>':''}
+  ${ov?`<div class="ov"><div class="ovb"><h3>Două întrebări la rând n-au ieșit încă</h3><p style="margin-top:10px">Poți continua sau te poți opri aici. Tot ce ai făcut rămâne salvat.</p><div class="row"><button class="btn p" data-a="stay">Continui</button><button class="btn" data-a="stop">Ajunge pe azi</button></div></div></div>`:''}
+  ${bye?'':''}`;
+}
+function go(id,s){cur=id;step=s;rev=0;endView=false;flip={};if(id){st.pos[id]=s;save();}view();window.scrollTo(0,0);}
+function markSeen(){const d=BY[cur],s=d.steps[step];if(s&&['mind','chain'].includes(s.t)){st.seen[cur+step]=1;save();}}
+function miss(){if(qs.miss)return;qs.miss=true;const d=BY[cur];if(d.greu)return;if(lastMiss){ov=true;}}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+  const d=cur?BY[cur]:null,s=d?d.steps[step]:null,q=s&&s.t==='quiz'?s.qs[st.qi[cur]||0]:null,I=+b.dataset.i;
+  if(a==='home'){ret=null;go(null,0);return;}
+  if(a==='open'){const id=b.dataset.id;ret=null;go(id,st.done[id]?0:(st.pos[id]||0));return;}
+  if(a==='again'){st.qi[cur]=0;qs=null;go(cur,0);return;}
+  if(a==='go'){markSeen();go(cur,I);return;}
+  if(a==='prev'){go(cur,step-1);return;}
+  if(a==='next'){markSeen();go(cur,step+1);return;}
+  if(a==='rev'){rev=Math.max(rev,s.t==='chain'?1:0)+1;view();return;}
+  if(a==='flip'){flip[I]=!flip[I];view();return;}
+  if(a==='back'){ret={d:cur,s:step};const t=q.back;if(Array.isArray(t))go(t[0],t[1]);else go(cur,t);return;}
+  if(a==='ret'){const r=ret;ret=null;go(r.d,r.s);return;}
+  if(a==='stay'){ov=false;lastMiss=false;view();return;}
+  if(a==='stop'){ov=false;lastMiss=false;save();go(null,0);return;}
+  if(!q)return;
+  const done=()=>{qs.done=true;qs.wrong=false;if(!d.greu)lastMiss=qs.miss;view();};
+  const wrong=()=>{qs.wrong=true;miss();view();};
+  if(a==='opt'){if(I===0)done();else{qs.tried.push(I);wrong();}return;}
+  if(a==='clue'){qs.shown++;view();return;}
+  if(a==='spchk'){const v=document.getElementById('sp').value;qs.val=v;if(norm(v)===norm(q.ans))done();else wrong();return;}
+  if(a==='ml'){qs.sel=I;qs.bad=null;view();return;}
+  if(a==='mr'){if(qs.sel===null)return;if(I===qs.sel){qs.locked.push(I);qs.sel=null;qs.bad=null;qs.wrong=false;if(qs.locked.length===q.pairs.length)done();else view();}else{qs.bad=I;wrong();}return;}
+  if(a==='ord'){qs.seq.push(I);if(qs.seq.length===q.items.length){if(qs.seq.every((x,n)=>x===n))done();else wrong();}else view();return;}
+  if(a==='ordreset'){qs.seq=[];qs.wrong=false;view();return;}
+  if(a==='opdone'){qs.val=document.getElementById('op').value;qs.done=true;view();return;}
+  if(a==='lb'){qs.pick[+b.dataset.r]=b.dataset.k;qs.bad=qs.bad.filter(r=>r!==+b.dataset.r);view();return;}
+  if(a==='lbchk'){qs.bad=q.ans.map((k,r)=>qs.pick[r]===k?-1:r).filter(r=>r>=0);if(!qs.bad.length)done();else wrong();return;}
+  if(a==='tb'){qs.act=I;qs.tbBad=null;view();return;}
+  if(a==='tbo'){if(I===qs.act){qs.solved.push(I);qs.act=null;qs.tbBad=null;qs.wrong=false;if(qs.solved.length===TB.blanks.length)done();else view();}else{qs.tbBad=I;wrong();}return;}
+  if(a==='qnext'){const qi=(st.qi[cur]||0)+1;qs=null;if(qi<s.qs.length){st.qi[cur]=qi;save();view();window.scrollTo(0,0);}else{st.qi[cur]=0;st.done[cur]=true;st.pos[cur]=0;save();endView=true;view();window.scrollTo(0,0);}return;}
+});
+document.addEventListener('input',e=>{if(qs&&(e.target.id==='sp'||e.target.id==='op'))qs.val=e.target.value;});
+view();
+}
+</script>
+</body>
+</html>
