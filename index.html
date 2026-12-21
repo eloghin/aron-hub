@@ -749,7 +749,7 @@ var SUPABASE_URL = "PASTE_SUPABASE_URL_AICI";
 var SUPABASE_ANON_KEY = "PASTE_SUPABASE_ANON_KEY_AICI";
 /* ==================== */
 
-var APP_VERSION="2026-12-14a";
+var APP_VERSION="2026-12-21a";
 /* Versiunea se vede și pe primul ecran, fără PIN. */
 try{document.addEventListener("DOMContentLoaded",function(){var e=document.getElementById("profVer");if(e)e.textContent="versiune "+APP_VERSION;});}catch(e){}
 /* Iconițele recompenselor, încorporate ca date: se urcă un singur fișier,
@@ -1663,7 +1663,12 @@ var PLAN_LECTII=[
  {zi:"2026-12-12",id:"h-tic3",pana:"2026-12-13",ico:"📝",tt:"Pe hârtie: TIC fișa 3",mt:"~15 min"},
  {zi:"2026-12-12",id:"h-verb",ico:"📝",tt:"Pe hârtie: fișa „Verbul — din memorie”",mt:"fără caiet; la final verifici cu caietul · ~15 min"},
  {zi:"2026-12-13",id:"tic-fin",pana:"2026-12-13",ico:"🧭",href:"drumul.html",tt:"TIC · Drumul informației",mt:"harta și mini-testul · ~10 min",ls:["drumul-informatiei-v1",["final"]]},
- {zi:"2026-12-13",id:"h-tictest",pana:"2026-12-13",ico:"📝",tt:"Pe hârtie: test de antrenament TIC",mt:"pentru testul de luni · 25 min"}
+ {zi:"2026-12-13",id:"h-tictest",pana:"2026-12-13",ico:"📝",tt:"Pe hârtie: test de antrenament TIC",mt:"pentru testul de luni · 25 min"},
+ {zi:"2026-12-22",id:"greci-z3",pana:"2026-12-26",ico:"🏛️",href:"greci.html",tt:"Istorie · Arhiva grecilor",mt:"Ziua 3 · polisul și Atena · ~10 min",ls:["arhiva-greci-v1",["done.polis","done.atena"]]},
+ {zi:"2026-12-22",id:"h-ger1",pana:"2026-12-22",ico:"📝",tt:"Pe hârtie: germană fișa 1 „Articolul decide”",mt:"der/die → mein/meine · ~10 min"},
+ {zi:"2026-12-23",id:"greci-z4",pana:"2026-12-27",ico:"🏛️",href:"greci.html",tt:"Istorie · Arhiva grecilor",mt:"Ziua 4 · Sparta și ancheta finală · ~10 min",ls:["arhiva-greci-v1",["done.sparta","done.fin2"]]},
+ {zi:"2026-12-24",id:"h-ger2",pana:"2026-12-24",ico:"📝",tt:"Pe hârtie: germană fișa 2 „Familie Weigel”",mt:"dein/deine, Tinas · ~10 min"},
+ {zi:"2026-12-26",id:"h-ger3",pana:"2026-12-26",ico:"📝",tt:"Pe hârtie: germană fișa 3 „Familia mea”",mt:"sein, wohnen, 5 propoziții · ~10 min"}
 ];
 var AZI_HARTIE_KEY="azi-hartie-v1";
 function aziCiteste(k){try{return JSON.parse(localStorage.getItem(k)||"null")||{};}catch(e){return {};}}
