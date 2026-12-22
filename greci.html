@@ -376,13 +376,13 @@ const app=document.getElementById('app');
 const shuf=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;};
 const norm=s=>s.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,' ');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const status=d=>st.done[d.id]?'<span class="chip d">închis ✓</span>':(st.pos[d.id]?'<span class="chip w">în lucru</span>':'<span class="chip">de deschis</span>');
+const status=d=>st.done[d.id]?'<span class="chip d">închis ✓</span>':((st.pos[d.id]||st.qi[d.id])?'<span class="chip w">în lucru</span>':'<span class="chip">de deschis</span>');
 
 function home(){
   const day=z=>{const ds=D.filter(d=>d.zi===z);const n=ds.filter(d=>st.done[d.id]&&!d.greu).length,t=ds.filter(d=>!d.greu).length;
    return `<div><div class="dayh"><h2>Ziua ${z}</h2><span>${n} din ${t} dosare închise</span></div>${ds.map(d=>`<button class="folder" style="--c:var(--${d.c})" data-a="open" data-id="${d.id}"><svg class="sym" viewBox="0 0 48 48">${SYM[d.id]}</svg><span><b>${d.nume}</b><small>${d.sub}</small></span>${status(d)}</button>`).join('')}
    <p class="note">${z===1?'Cine erau grecii și ce fel de țară aveau.':z===2?'Ocupațiile, hrana, casele și ancheta finală, cu întrebările de pe fișa de la școală.':z===3?'Lecția 2: polisul și Atena. Firul roșu: cine decide în oraș?':'Sparta și ancheta finală: Atena față în față cu Sparta.'}</p></div>`;};
-  app.innerHTML=`<header class="band hero"><div class="heroin"><div><a class="hubl" href="./">← înapoi în hub</a><h1>Arhiva grecilor</h1><p>Lecția 1 (zilele 1–2): mediul natural și ocupațiile. Lecția 2 (zilele 3–4): polisul, Atena și Sparta. Fiecare dosar are povestea, dovezile și câteva întrebări la final.</p><p>Progresul se păstrează pe acest dispozitiv.</p></div><div class="mapcard">${MAP({names:true})}</div></div></header>
+  app.innerHTML=`<header class="band hero"><div class="heroin"><div><a class="hubl" href="./">← înapoi în hub</a><h1>Arhiva grecilor</h1><p>Lecția 1 (zilele 1–2): mediul natural și ocupațiile. Lecția 2 (zilele 3–4): polisul, Atena și Sparta. Fiecare dosar are povestea, dovezile și câteva întrebări la final.</p><p>Dosarele închise se văd și pe celelalte dispozitive, după ce deschizi hub-ul.</p></div><div class="mapcard">${MAP({names:true})}</div></div></header>
   <section class="band"><div class="days">${day(1)}${day(2)}</div></section>
   <section class="band" style="padding-top:0"><div class="days">${day(3)}${day(4)}</div></section>
   <section class="band" style="padding-top:0"><div class="days"><div><div class="dayh"><h2>Urmează</h2><span>se deschid după ce se predau la școală</span></div>${VIITOR.map(v=>`<div class="folder" style="--c:var(--line);opacity:.6;cursor:default"><svg class="sym" viewBox="0 0 48 48"><rect x="12" y="20" width="24" height="20" rx="3" fill="currentColor"/><path d="M17,20 V14 a7,7 0 0 1 14,0 V20" fill="none" stroke="currentColor" stroke-width="4"/></svg><span><b>${v[0]}</b><small>${v[1]}</small></span><span class="chip">închis</span></div>`).join('')}<p class="note">Ordinea e cea din manual. Profesoara poate merge și altfel.</p></div></div></section>`;
@@ -454,7 +454,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
   const d=cur?BY[cur]:null,s=d?d.steps[step]:null,q=s&&s.t==='quiz'?s.qs[st.qi[cur]||0]:null,I=+b.dataset.i;
   if(a==='home'){ret=null;go(null,0);return;}
-  if(a==='open'){const id=b.dataset.id;ret=null;go(id,st.done[id]?0:(st.pos[id]||0));return;}
+  if(a==='open'){const id=b.dataset.id;ret=null;if(st.done[id])st.qi[id]=0;qs=null;go(id,st.done[id]?0:(st.pos[id]||0));return;}
   if(a==='again'){st.qi[cur]=0;qs=null;go(cur,0);return;}
   if(a==='go'){markSeen();go(cur,I);return;}
   if(a==='prev'){go(cur,step-1);return;}
@@ -466,7 +466,9 @@ document.addEventListener('click',e=>{
   if(a==='stay'){ov=false;lastMiss=false;view();return;}
   if(a==='stop'){ov=false;lastMiss=false;save();go(null,0);return;}
   if(!q)return;
-  const done=()=>{qs.done=true;qs.wrong=false;if(!d.greu)lastMiss=qs.miss;view();};
+  // dosarul e închis din clipa în care ultima întrebare e rezolvată, nu abia la butonul „Închide dosarul”
+  const inchis=()=>{if((st.qi[cur]||0)===s.qs.length-1){st.done[cur]=true;save();}};
+  const done=()=>{inchis();qs.done=true;qs.wrong=false;if(!d.greu)lastMiss=qs.miss;view();};
   const wrong=()=>{qs.wrong=true;miss();view();};
   if(a==='opt'){if(I===0)done();else{qs.tried.push(I);wrong();}return;}
   if(a==='clue'){qs.shown++;view();return;}
@@ -475,7 +477,7 @@ document.addEventListener('click',e=>{
   if(a==='mr'){if(qs.sel===null)return;if(I===qs.sel){qs.locked.push(I);qs.sel=null;qs.bad=null;qs.wrong=false;if(qs.locked.length===q.pairs.length)done();else view();}else{qs.bad=I;wrong();}return;}
   if(a==='ord'){qs.seq.push(I);if(qs.seq.length===q.items.length){if(qs.seq.every((x,n)=>x===n))done();else wrong();}else view();return;}
   if(a==='ordreset'){qs.seq=[];qs.wrong=false;view();return;}
-  if(a==='opdone'){qs.val=document.getElementById('op').value;qs.done=true;view();return;}
+  if(a==='opdone'){inchis();qs.val=document.getElementById('op').value;qs.done=true;view();return;}
   if(a==='lb'){qs.pick[+b.dataset.r]=b.dataset.k;qs.bad=qs.bad.filter(r=>r!==+b.dataset.r);view();return;}
   if(a==='lbchk'){qs.bad=q.ans.map((k,r)=>qs.pick[r]===k?-1:r).filter(r=>r>=0);if(!qs.bad.length)done();else wrong();return;}
   if(a==='tb'){qs.act=I;qs.tbBad=null;view();return;}
