@@ -749,7 +749,7 @@ var SUPABASE_URL = "PASTE_SUPABASE_URL_AICI";
 var SUPABASE_ANON_KEY = "PASTE_SUPABASE_ANON_KEY_AICI";
 /* ==================== */
 
-var APP_VERSION="2026-12-21a";
+var APP_VERSION="2026-12-22a";
 /* Versiunea se vede și pe primul ecran, fără PIN. */
 try{document.addEventListener("DOMContentLoaded",function(){var e=document.getElementById("profVer");if(e)e.textContent="versiune "+APP_VERSION;});}catch(e){}
 /* Iconițele recompenselor, încorporate ca date: se urcă un singur fișier,
@@ -1524,6 +1524,7 @@ async function boot(){
     sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
     await flushQueue();
     await refresh();
+    await sincronizeazaLectii();
     show("screenProfiles");
   }catch(e){
     $("loading").classList.add("hidden");
@@ -1566,6 +1567,41 @@ async function refresh(){
     if(g&&!g.error)S.nefacute=g.data||[];
   }catch(err){ /* migrația 11 nerulată — nimic marcat */ }
   HubLogic.setNefacute(S.nefacute);
+}
+/* PROGRESUL LECȚIILOR, comun pe toate dispozitivele (22 dec 2026).
+   Paginile de lecții scriu dosarele terminate doar în localStorage, deci pe alt
+   dispozitiv apăreau „de deschis". Hub-ul e pe același domeniu: la pornire trimite
+   ce e terminat aici și aduce ce s-a terminat în altă parte. Un dosar terminat nu se
+   mai pierde (doar se adaugă). Fără net sau fără migrația 12, totul merge ca înainte.
+   REGULĂ: orice lecție nouă își adaugă AICI cheia din localStorage. */
+var LECTII_CHEI=["arhiva-greci-v1","arhiva-orient-v1","atelierul-verbului-v1","drumul-informatiei-v1","tic-laptop-v1"];   // germana.html n-are dosare, are repetiție pe fiecare aparat
+function lectieTerminate(o){            // {dosar: valoare}; „final" e testul din Drumul informației
+  var out={};if(!o)return out;
+  Object.keys(o.done||{}).forEach(function(k){if(o.done[k])out[k]=o.done[k];});
+  if(o.final)out.final=o.final;
+  return out;
+}
+async function sincronizeazaLectii(){
+  try{
+    var r=await sb.from("progres_lectii").select("*");
+    if(!r||r.error)return false;
+    var dinBaza={};(r.data||[]).forEach(function(x){(dinBaza[x.lectie]=dinBaza[x.lectie]||{})[x.dosar]=x.val;});
+    var deTrimis=[];
+    LECTII_CHEI.forEach(function(k){
+      var o=aziCiteste(k),aici=lectieTerminate(o),acolo=dinBaza[k]||{},schimbat=false;
+      Object.keys(aici).forEach(function(d){if(!(d in acolo))deTrimis.push({lectie:k,dosar:d,val:aici[d]});});
+      Object.keys(acolo).forEach(function(d){
+        if(d in aici)return;
+        if(d==="final")o.final=acolo[d];else{o.done=o.done||{};o.done[d]=acolo[d];}
+        schimbat=true;});
+      if(schimbat)try{localStorage.setItem(k,JSON.stringify(o));}catch(e){}
+    });
+    if(deTrimis.length){
+      var w=await sb.from("progres_lectii").upsert(deTrimis,{onConflict:"lectie,dosar",ignoreDuplicates:true});
+      if(w&&w.error)return false;
+    }
+    return true;
+  }catch(e){return false;}
 }
 function jetoane(){return HubLogic.sold(S.attempts,S.recoveries,S.redemptions);}
 function jetoaneActive(){return (S.rewards||[]).filter(function(r){return r.activ!==false;}).length>0;}
@@ -1668,7 +1704,23 @@ var PLAN_LECTII=[
  {zi:"2026-12-22",id:"h-ger1",pana:"2026-12-22",ico:"📝",tt:"Pe hârtie: germană fișa 1 „Articolul decide”",mt:"der/die → mein/meine · ~10 min"},
  {zi:"2026-12-23",id:"greci-z4",pana:"2026-12-27",ico:"🏛️",href:"greci.html",tt:"Istorie · Arhiva grecilor",mt:"Ziua 4 · Sparta și ancheta finală · ~10 min",ls:["arhiva-greci-v1",["done.sparta","done.fin2"]]},
  {zi:"2026-12-24",id:"h-ger2",pana:"2026-12-24",ico:"📝",tt:"Pe hârtie: germană fișa 2 „Familie Weigel”",mt:"dein/deine, Tinas · ~10 min"},
- {zi:"2026-12-26",id:"h-ger3",pana:"2026-12-26",ico:"📝",tt:"Pe hârtie: germană fișa 3 „Familia mea”",mt:"sein, wohnen, 5 propoziții · ~10 min"}
+ {zi:"2026-12-26",id:"h-ger3",pana:"2026-12-26",ico:"📝",tt:"Pe hârtie: germană fișa 3 „Familia mea”",mt:"sein, wohnen, 5 propoziții · ~10 min"},
+ {zi:"2026-12-23",id:"h-vac1",pana:"2026-12-23",ico:"📝",tt:"Pe hârtie: matematică — „Reguli care scutesc calcule”",mt:"pachetul de vacanță, fișa 1 · ~10 min"},
+ {zi:"2026-12-25",id:"h-vac2",pana:"2026-12-25",ico:"📝",tt:"Pe hârtie: română — „Detectivul de Crăciun”",mt:"pachetul de vacanță, fișa 2 · ~10 min"},
+ {zi:"2026-12-27",id:"h-vac3",pana:"2026-12-27",ico:"📝",tt:"Pe hârtie: engleză — „Long action, short action”",mt:"pachetul de vacanță, fișa 3 · ~10 min"},
+ {zi:"2026-12-28",id:"h-vac4",pana:"2026-12-28",ico:"📝",tt:"Pe hârtie: geografie — „Adresa unui loc pe Pământ”",mt:"pachetul de vacanță, fișa 4 · ~10 min"},
+ {zi:"2026-12-29",id:"h-vac5",pana:"2026-12-29",ico:"📝",tt:"Pe hârtie: matematică — „Aceeași bază sau același exponent”",mt:"pachetul de vacanță, fișa 5 · ~10 min"},
+ {zi:"2026-12-30",id:"h-vac6",pana:"2026-12-30",ico:"📝",tt:"Pe hârtie: română — „Verbul: cine și când”",mt:"pachetul de vacanță, fișa 6 · ~10 min"},
+ {zi:"2026-12-31",id:"h-vac7",pana:"2026-12-31",ico:"📝",tt:"Pe hârtie: istorie — „De la peșteră la oraș”",mt:"pachetul de vacanță, fișa 7 · ~10 min"},
+ {zi:"2027-01-01",id:"h-vac8",pana:"2027-01-01",ico:"📝",tt:"Pe hârtie: engleză — „My Christmas holiday”",mt:"pachetul de vacanță, fișa 8 · ~10 min"},
+ {zi:"2027-01-02",id:"h-vac9",pana:"2027-01-02",ico:"📝",tt:"Pe hârtie: matematică — „Părți dintr-un întreg”",mt:"pachetul de vacanță, fișa 9 · ~10 min"},
+ {zi:"2027-01-03",id:"h-vac10",pana:"2027-01-03",ico:"📝",tt:"Pe hârtie: română — „Cine, ce, pe unde”",mt:"pachetul de vacanță, fișa 10 · ~10 min"},
+ {zi:"2027-01-04",id:"h-vac11",pana:"2027-01-04",ico:"📝",tt:"Pe hârtie: matematică — „Mersul invers”",mt:"pachetul de vacanță, fișa 11 · ~10 min"},
+ {zi:"2027-01-05",id:"h-vac12",pana:"2027-01-05",ico:"📝",tt:"Pe hârtie: tic — „Cât încape?”",mt:"pachetul de vacanță, fișa 12 · ~10 min"},
+ {zi:"2027-01-06",id:"h-vac13",pana:"2027-01-06",ico:"📝",tt:"Pe hârtie: română — „O zi la bunici”",mt:"pachetul de vacanță, fișa 13 · ~10 min"},
+ {zi:"2027-01-07",id:"h-vac14",pana:"2027-01-07",ico:"📝",tt:"Pe hârtie: germană — „Zahlen und wohnen”",mt:"pachetul de vacanță, fișa 14 · ~10 min"},
+ {zi:"2027-01-08",id:"h-vac15",pana:"2027-01-08",ico:"📝",tt:"Pe hârtie: matematică — „Antrenament: Gauss și puteri”",mt:"pachetul de vacanță, fișa 15 · ~10 min"},
+ {zi:"2027-01-09",id:"h-vac16",pana:"2027-01-09",ico:"📝",tt:"Pe hârtie: istorie — „Atena față în față cu Sparta”",mt:"pachetul de vacanță, fișa 16 · ~10 min"}
 ];
 var AZI_HARTIE_KEY="azi-hartie-v1";
 function aziCiteste(k){try{return JSON.parse(localStorage.getItem(k)||"null")||{};}catch(e){return {};}}
@@ -3192,6 +3244,11 @@ function showParent(){
 }
 
 window.addEventListener("DOMContentLoaded",boot);
+// întors din lecție cu butonul Înapoi al telefonului: pagina vine din memorie, fără boot
+window.addEventListener("pageshow",function(e){
+  if(!e.persisted||!sb)return;
+  sincronizeazaLectii().then(function(){try{if(session.role==="aron")randAronAzi(todayStr());}catch(x){}});
+});
 </script>
 </body>
 </html>
